@@ -1,4 +1,4 @@
-# Tusi Paia
+# Tusi Paʻia
 
 A bilingual (English / Gagana Samoa) Bible reader and historical guide.
 
@@ -16,38 +16,50 @@ Two parts, one project:
 - **Installable and offline** — `manifest.json` and `sw.js` make it installable as a home-screen app with an app icon, and cache the text for offline reading.
 - **Accessible and responsive** — semantic buttons, `aria-pressed`/`aria-current` states, visible focus, reduced-motion support and a mobile drawer for the book list.
 
-## The logo
+## Brand
 
-The Tusi Paia mark is the supplied **teuila** artwork: a red teuila (red ginger) flower with cream bracts opening above an open book, drawn in navy outline on a teal rounded square. The wordmark sets "Tusi Paia" beneath it.
+The site follows the official **Tusi Paʻia Brand Board**. The identity is monochrome by default — one ink on paper or tapa — and colour is deliberately absent except where the brand board's siapō motifs appear as neutral texture.
 
-The site palette is sampled from the artwork, so the pages and the logo share one set of colours:
+### Mark
 
-| Token | Value | Where it came from |
+A cross rising from an open book, with a teuila (Samoan national flower) bloom at the base — cross for scripture and faith, book for the Bible, teuila for Samoa. Set in ink on paper, or reversed paper-on-ink for the app icon.
+
+### Colour
+
+| Token | Value | Use |
 | --- | --- | --- |
-| Teal | `#12666c` | the icon's background field — headers, hero, footer, brand surfaces |
-| Red | `#cd2a35` | the flower bracts — accents, kickers, links |
-| Navy | `#00303c` / `#082f36` | the outline — body text and headings |
-| Cream | `#f6f0e6` / `#f3e0c2` | the book pages — page background and buttons |
-| Mint | `#7fc9c1` | leaves lightened — accents on dark surfaces |
+| Ink | `#1D1A16` | Headlines, body text, dark surfaces |
+| Tapa | `#55493D` | Secondary text, hairline accents |
+| Paper | `#EFEADF` | Page background |
+| Stone | `#CDC8BD` | Rules, chips, dividers |
 
-Both the app icon and the full lockup exist as **vectors**, produced by tracing the supplied PNG artwork onto the seven flat brand colours, so they stay crisp at any size:
+There is no teal and no red in the system: the earlier placeholder palette is gone, and the Samoa flag strip is now a stone rule.
+
+### Type
+
+Self-hosted under `assets/fonts/` (SIL Open Font License, latin + latin-ext subsets so Samoan macrons render), with `fonts.css` declaring the faces:
+
+- **Display — Fraunces 600/700:** headlines, the wordmark, book titles.
+- **Body — Lora 400:** running text and all scripture, tuned for long reading.
+- **Label — DM Sans 500:** caps with wide tracking, for eyebrows, crumbs and controls.
+
+The wordmark in `assets/logo.svg` is not an image of the type — it is the Fraunces outlines converted to vector paths, so it stays sharp at any size and matches the brand board's setting.
+
+### Assets
 
 | File | Use |
 | --- | --- |
-| `assets/logo.svg` | Vector lockup — rounded teuila mark plus "Tusi Paia" wordmark |
-| `assets/app-icon.svg` | Vector app icon, square full-bleed field |
-| `assets/favicon.svg` | Compact vector favicon |
-| `assets/icon-1024.png` | Master raster app icon (trimmed, squared, transparent margin removed) |
-| `assets/icon-512.png`, `assets/icon-192.png` | PWA and app icons |
-| `assets/icon-maskable-512.png` | Android adaptive icon — full-bleed field, art inside the safe zone |
-| `assets/apple-touch-180.png` | iOS home-screen icon |
-| `assets/favicon.ico`, `assets/favicon-32.png`, `assets/favicon-512.png` | Browser tab icons |
-| `assets/logo-teuila.png` | Raster lockup (mark + wordmark), 2× for retina |
+| `assets/logo.svg` | Stacked lockup — mark, wordmark, "The Samoan Bible" |
+| `assets/logo-horizontal.svg` | Horizontal lockup for headers and narrow spaces |
+| `assets/mark-ink.svg` | Mark alone, ink on transparent |
+| `assets/app-icon.svg` | App icon, paper mark on ink |
+| `assets/app-icon-light.svg` | App icon, ink mark on paper |
+| `assets/favicon.svg` | Vector favicon |
+| `assets/icon-1024/512/192.png`, `assets/icon-maskable-*.png`, `assets/apple-touch-180.png` | Raster icons derived from the vectors |
+| `assets/favicon.ico`, `favicon-32.png`, `favicon-64.png` | Browser tab icons |
 | `assets/social-card.png` | 1200×630 link preview |
 
-Both supplied originals are kept unchanged alongside the derived sizes. Icon edges are the artwork's own rounded square, so no corner radii are invented in CSS.
-
-The vector files are faithful traces rather than redrawings: the artwork was reduced to its seven flat colours, each region traced to bezier paths, and the wordmark rebuilt from the same outlines. If you ever have the original vector source, dropping it in will be sharper still than a trace.
+The mark was extracted from the supplied brand board at full resolution and vector-traced, so the outlines are the real artwork rather than a redraw. Every raster size is rendered from the vectors, which keeps the set consistent.
 
 ## What is included in the guide
 

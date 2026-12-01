@@ -1,13 +1,13 @@
 {
-  "name": "Tusi Paia — Bible reader (English / Gagana Samoa)",
-  "short_name": "Tusi Paia",
-  "description": "A free bilingual Bible reader: the complete King James Version with the full 1887 Samoan Bible side by side, plus search, chapter navigation and offline reading.",
+  "name": "Tusi Paʻia — The Samoan Bible",
+  "short_name": "Tusi Paʻia",
+  "description": "The Samoan Bible: the complete King James Version and the complete 1887 Samoan Bible side by side, with search, Samoan book names and offline reading.",
   "start_url": "bible.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f4f0e6",
-  "theme_color": "#12666c",
+  "background_color": "#EFEADF",
+  "theme_color": "#EFEADF",
   "lang": "en",
   "categories": [
     "books",
@@ -38,19 +38,25 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Genesis 1",
+      "name": "Kenese 1 · Genesis 1",
       "url": "bible.html#/GEN/1"
     },
     {
-      "name": "Psalms 23",
+      "name": "Salamo 23 · Psalm 23",
       "url": "bible.html#/PSA/23"
     },
     {
-      "name": "John 3",
+      "name": "Ioane 3 · John 3",
       "url": "bible.html#/JHN/3"
     }
   ]

@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v4";
+const CACHE = "tusi-paia-v5";
 const CORE = [
   "./bible.html",
   "./index.html",
@@ -7,16 +7,21 @@ const CORE = [
   "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
+  "./assets/fonts/fonts.css",
+  "./assets/fonts/fraunces-latin-600-normal.woff2",
+  "./assets/fonts/fraunces-latin-400-normal.woff2",
+  "./assets/fonts/lora-latin-400-normal.woff2",
+  "./assets/fonts/lora-latin-ext-400-normal.woff2",
+  "./assets/fonts/dm-sans-latin-500-normal.woff2",
+  "./assets/mark-ink.svg",
+  "./assets/logo.svg",
+  "./assets/logo-horizontal.svg",
+  "./assets/favicon.svg",
+  "./assets/favicon.ico",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/icon-maskable-512.png",
   "./assets/apple-touch-180.png",
-  "./assets/favicon-32.png",
-  "./assets/favicon.ico",
-  "./assets/favicon.svg",
-  "./assets/logo.svg",
-  "./assets/app-icon.svg",
-  "./assets/logo-teuila.png"
+  "./assets/social-card.png"
 ];
 
 self.addEventListener("install", (event) => {
