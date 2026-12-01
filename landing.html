@@ -25,7 +25,12 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.flag{height:5px;background:var(--stone)}
+.flag{position:relative;height:20px;background:var(--paper)}
+/* siapō band across the top, drawn from the board's triangle-and-dot motif */
+.flag{position:relative;height:20px;background:var(--paper);
+  background-image:url("assets/motifs/siao-band-tile.svg");
+  background-repeat:repeat-x;background-position:0 50%;background-size:26px 20px;opacity:1}
+.flag:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
 .wrap{max-width:1180px;margin:auto;padding:0 24px}
 header.top{position:sticky;top:0;z-index:20;background:#f4f0e6ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
@@ -43,15 +48,34 @@ nav a{text-decoration:none}nav a:hover{color:var(--rust)}
 .eyebrow{font-family:var(--sans);font-weight:500;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .kicker{font-family:var(--sans);font-weight:500;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#55493D}
 
-/* siapō motif band — used sparingly, per the brand board */
-.siapō{height:22px;background:var(--paper);border-bottom:1px solid var(--line);
-  background-image:
-    linear-gradient(135deg, var(--ink) 25%, transparent 25%),
-    linear-gradient(225deg, var(--ink) 25%, transparent 25%),
-    linear-gradient(315deg, var(--ink) 25%, transparent 25%),
-    linear-gradient(45deg, var(--ink) 25%, transparent 25%);
-  background-position: 0 0, 11px 0, 11px -11px, 0 11px;
-  background-size: 22px 22px; opacity:.14}
+/* siapō dividers — the board says use sparingly, so: one rule, one tint, one watermark */
+.rule{max-width:1180px;margin:0 auto;padding:34px 24px 0}
+.rule img{display:block;width:100%;max-width:420px;height:16px;margin:0 auto;opacity:.6}
+
+/* faint pinwheel field behind the dark timeline: tinted, never competing with text */
+.strip{position:relative;overflow:hidden}
+.strip:before{content:"";position:absolute;inset:0;background-image:url("assets/motifs/siao-pinwheel-paper.svg");
+  background-repeat:repeat;background-size:76px 76px;opacity:.045;pointer-events:none}
+.strip .wrap{position:relative;z-index:1}
+
+/* rosette watermark for the Samoan story */
+.samoa{position:relative}
+.samoa:before{content:"";position:absolute;right:-30px;top:-10px;width:290px;height:290px;
+  background-image:url("assets/motifs/siao-rosette.svg");background-repeat:repeat;
+  background-size:142px 142px;opacity:.07;pointer-events:none}
+.samoa>*{position:relative;z-index:1}
+
+/* zigzag hairline where the closing panel begins */
+.cta{position:relative}
+.cta:before{content:"";position:absolute;left:0;right:0;top:0;height:13px;
+  background-image:url("assets/motifs/siao-zigzag-paper.svg");background-repeat:repeat-x;
+  background-size:26px 13px;opacity:.22;pointer-events:none}
+
+/* grid hairline above the footer */
+footer{position:relative}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
+  background-image:url("assets/motifs/siao-grid-paper.svg");background-repeat:repeat-x;
+  background-size:20px 9px;opacity:.16;pointer-events:none}
 
 /* hero */
 .hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
@@ -138,11 +162,10 @@ footer a{color:#D6D0C3}
 </style>
 </head>
 <body>
-<div class="flag"></div>
-<div class="siapō" aria-hidden="true"></div>
+<div class="flag" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Tusi Paʻia home"><img class="logo" src="assets/mark-ink.svg" alt="" width="34" height="30">Tusi Paʻia</a>
+    <a class="brand" href="#top" aria-label="Tusi Paʻia home"><img class="logo" src="assets/mark-ink.svg" alt="" width="29" height="29">Tusi Paʻia</a>
     <nav aria-label="Primary">
       <a href="#inside">Inside</a>
       <a href="#timeline">Timeline</a>
@@ -187,7 +210,7 @@ footer a{color:#D6D0C3}
   <section id="reader" style="padding-top:0">
     <div class="wrap">
       <div class="card" style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:32px">
-        <img src="assets/logo.svg" alt="Tusi Paia — The Samoan Bible" width="132" height="150" style="display:block;height:auto">
+        <img src="assets/logo.svg" alt="Tusi Paia — The Samoan Bible" width="120" height="132" style="display:block;height:auto">
         <div>
           <div class="kicker">The Bible app</div>
           <h2 style="font-size:clamp(26px,3vw,36px);margin:8px 0 8px">Read the text, <em style="font-style:italic;color:var(--gold)">not just its history.</em></h2>
@@ -197,6 +220,8 @@ footer a{color:#D6D0C3}
       </div>
     </div>
   </section>
+
+  <div class="rule" aria-hidden="true"><img src="assets/motifs/siao-rule.svg" alt="" width="420" height="16"></div>
 
   <section id="inside">
     <div class="wrap">

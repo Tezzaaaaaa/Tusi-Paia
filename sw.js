@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v5";
+const CACHE = "tusi-paia-v6";
 const CORE = [
   "./bible.html",
   "./index.html",
@@ -21,7 +21,14 @@ const CORE = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-180.png",
-  "./assets/social-card.png"
+  "./assets/social-card.png",
+  "./assets/motifs/siao-band-tile.svg",
+  "./assets/motifs/siao-rule.svg",
+  "./assets/motifs/siao-rosette.svg",
+  "./assets/motifs/siao-pinwheel-paper.svg",
+  "./assets/motifs/siao-zigzag-paper.svg",
+  "./assets/motifs/siao-grid.svg",
+  "./assets/motifs/siao-grid-paper.svg"
 ];
 
 self.addEventListener("install", (event) => {

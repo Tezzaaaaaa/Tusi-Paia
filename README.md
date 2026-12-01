@@ -59,6 +59,21 @@ The wordmark in `assets/logo.svg` is not an image of the type — it is the Frau
 | `assets/favicon.ico`, `favicon-32.png`, `favicon-64.png` | Browser tab icons |
 | `assets/social-card.png` | 1200×630 link preview |
 
+### Siapō motifs
+
+The board's six siapō patterns live in `assets/motifs/`, rebuilt as seamless tiling geometry rather than bitmap crops, so they stay crisp at any size and can be repeated by CSS. Each has an ink version for paper and a `-paper` twin for use on ink fields.
+
+| File | Pattern | Where it is used |
+| --- | --- | --- |
+| `siao-band-tile.svg` | Triangle with dot | The 20px band across the top of all three pages |
+| `siao-rule.svg` | Line and diamond | Divider between major sections on the home and guide pages |
+| `siao-pinwheel.svg` | Four-blade pinwheel | Faint 4–5% tint inside the dark timeline and comparison panels |
+| `siao-rosette.svg` | Four-petal rosette | Watermark behind the Samoan story section |
+| `siao-zigzag.svg` | Interlocking chevrons | Hairline at the top edge of the closing panel |
+| `siao-grid.svg` | Fine lattice | Hairline above the footer |
+
+Following the board's instruction to use them sparingly, each page carries one band, one divider and at most one watermark; the tints sit at 4–7% so they never compete with text.
+
 The mark is vector-traced from the full-resolution artwork, so the outlines are the real drawing rather than a redraw. The teuila's separate petals and lens-shaped centres, the open book's two pages and the slits between them are all preserved as subpaths of one path, so the negative spaces cut through correctly at every size instead of filling in. There is no background rectangle in any file: the mark sits directly on paper or tapa, as the board requires. Every raster is rendered from the vectors.
 
 ## What is included in the guide
