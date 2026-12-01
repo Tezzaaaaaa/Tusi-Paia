@@ -1,0 +1,63 @@
+{
+  "name": "Tusi Paʻia — The Samoan Bible",
+  "short_name": "Tusi Paʻia",
+  "description": "The Samoan Bible: the complete King James Version and the complete 1887 Samoan Bible side by side, with search, Samoan book names and offline reading.",
+  "start_url": "bible.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EFEADF",
+  "theme_color": "#EFEADF",
+  "lang": "en",
+  "categories": [
+    "books",
+    "education",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kenese 1 · Genesis 1",
+      "url": "bible.html#/GEN/1"
+    },
+    {
+      "name": "Salamo 23 · Psalm 23",
+      "url": "bible.html#/PSA/23"
+    },
+    {
+      "name": "Ioane 3 · John 3",
+      "url": "bible.html#/JHN/3"
+    }
+  ]
+}
