@@ -1,7 +1,7 @@
 {
-  "name": "Tusi Paia — Bible reader",
+  "name": "Tusi Paia — Bible reader (English / Gagana Samoa)",
   "short_name": "Tusi Paia",
-  "description": "A free bilingual (Gagana Samoa / English) Bible reader with the full King James Version text, Samoan sample verses, search and offline reading.",
+  "description": "A free bilingual Bible reader: the complete King James Version with the full 1887 Samoan Bible side by side, plus search, chapter navigation and offline reading.",
   "start_url": "bible.html",
   "scope": "./",
   "display": "standalone",

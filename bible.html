@@ -77,7 +77,11 @@ h1.chapter-title{font-size:clamp(30px,4.4vw,46px);font-weight:normal;line-height
 .verse{position:relative;padding:4px 0 4px 34px;scroll-margin-top:84px;border-radius:6px}
 .verse:hover{background:#efe8da99}
 .verse .n{position:absolute;left:0;top:6px;width:26px;text-align:right;font:11px var(--sans);color:#b08b52;font-weight:600}
-.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #e6d6b4;font:italic 15px/1.65 var(--serif);color:#6d5c41}
+.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #e6d6b4;font:15px/1.7 var(--serif);color:#4f5f57}
+.verses.only-sm{--reading:20px}
+.verses.only-sm .verse{padding-left:34px}
+.verses.only-sm .verse>.en{display:none}
+.verses.only-sm .verse .sm{margin-top:0;padding-left:0;border-left:0;font-size:var(--reading);color:var(--ink);line-height:1.85}
 .verse:target{background:#e9e0cd}
 .verse[hidden]{display:none}
 .marked{background:#f6e7c4}
@@ -140,7 +144,7 @@ footer.site a{color:#4c5a53}
   <div class="in">
     <a class="brand" href="landing.html" aria-label="Tusi Paia home">
       <img src="assets/logo.png" alt="Tusi Paia logo" width="36" height="36">
-      <span>TUSI PAIA<small>Bible reader · English / Gagana Samoa</small></span>
+      <span>TUSI PAIA<small>Bible reader · Gagana Samoa / English</small></span>
     </a>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -150,8 +154,8 @@ footer.site a{color:#4c5a53}
       <input id="q" type="search" placeholder="Search books or verses…" aria-label="Search books or verses" autocomplete="off" spellcheck="false">
       <kbd>/</kbd>
     </form>
-    <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Show available Samoan verses">
-      <span aria-hidden="true">SM</span><span class="lbl">Gagana Samoa</span>
+    <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Show the Samoan text alongside English">
+      <span aria-hidden="true" id="langIcon">SM+EN</span><span class="lbl" id="langLabel">Both</span>
     </button>
     <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
       <span aria-hidden="true">A⁺</span>
@@ -177,7 +181,7 @@ footer.site a{color:#4c5a53}
     <div id="loading" class="center">
       <img src="assets/logo.png" alt="">
       <h2>Opening the reader…</h2>
-      <p>Loading the King James Version text.</p>
+      <p>Loading the English and Samoan texts — about 9 MB on first visit.</p>
       <div class="bar"><i></i></div>
     </div>
     <div id="error" class="center" hidden>
@@ -197,7 +201,7 @@ footer.site a{color:#4c5a53}
           <p class="sm-name" id="chapterSm"></p>
           <div class="chapters" id="chapterChips" role="group" aria-label="Choose a chapter"></div>
           <div class="toolbar">
-            <button class="iconbtn" id="smToggle" type="button" aria-pressed="true">Show Samoan verses</button>
+            <button class="iconbtn" id="smToggle" type="button" aria-pressed="true">Reading: English + Samoan</button>
             <span class="spacer"></span>
             <button class="iconbtn" id="prevBtn" type="button">← Previous</button>
             <button class="iconbtn" id="nextBtn" type="button">Next →</button>
@@ -225,22 +229,21 @@ footer.site a{color:#4c5a53}
 <script>
 "use strict";
 
-/* Samoan sample verses. Key: "BOOK:chapter:verse".
-   Only verses already checked against the Samoan Edited Old Version (SOV, 2017)
-   are included — the app never guesses a Samoan wording. */
-const SAMOAN = {
-  "GEN:1:1": "Na faia e le Atua le lagi ma le lalolagi i le amataga.",
-  "PSA:23:1": "O Ieova, o loʻu leoleo mamoe o ia; e leai se mea ou te mativa ai."
+/* Two complete public-domain texts are bundled and read in parallel:
+   the King James Version (English) and the 1887 BFBS Samoan Bible. */
+const TEXTS = {
+  en: { file: "bible-kjv.json", label: "King James Version (1769)", short: "KJV" },
+  sm: { file: "bible-samoan.json", label: "O le Tusi Paia, 1887 edition", short: "SM" }
 };
-const SAMOAN_EDITION = "Samoan Edited Old Version (SOV, 2017), Bible Society of the South Pacific";
 
 const state = {
-  data: null,
+  data: null,          /* { en: <kjv>, sm: <samoan> } */
+  books: [],
   bookIndex: {},
   book: "GEN",
   chapter: 1,
   testament: "OT",
-  showSamoan: true,
+  langView: "both",   /* both | sm | en */
   fontStep: 0,
   search: "",
   mode: "read"
@@ -264,31 +267,42 @@ const store = {
 /* ---------------- boot ---------------- */
 async function boot() {
   try {
-    const res = await fetch("bible-kjv.json", { cache: "force-cache" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    state.data = await res.json();
+    const [en, sm] = await Promise.all([
+      fetch(TEXTS.en.file, { cache: "force-cache" }).then(loadJson),
+      fetch(TEXTS.sm.file, { cache: "force-cache" }).then(loadJson)
+    ]);
+    state.data = { en: en, sm: sm };
   } catch (err) {
     $("loading").hidden = true;
     $("error").hidden = false;
-    $("errorText").textContent = "The reader needs to fetch bible-kjv.json, but that request failed (" +
+    $("errorText").textContent = "The reader needs to fetch bible-kjv.json and bible-samoan.json, but that request failed (" +
       (err && err.message ? err.message : "unknown error") + "). Browsers block this on file:// pages, so serve the folder over HTTP:";
     return;
   }
-  state.data.books.forEach((b) => { state.bookIndex[b.id] = b; });
-  state.showSamoan = store.get("showSamoan", true);
+  // Books come from the English file; the Samoan file uses the same ids and order.
+  state.books = state.data.en.books;
+  state.books.forEach((b) => { state.bookIndex[b.id] = b; });
+  const saved = store.get("langView", "both");
+  state.langView = LANG_ORDER.includes(saved) ? saved : "both";
   state.fontStep = store.get("fontStep", 0);
   applyFont();
 
   buildBooks();
   buildRecent();
+  syncLangButtons();
   $("loading").hidden = true;
   $("reader").hidden = false;
 
-  const last = store.get("last", null);
   const fromHash = parseHash();
+  const last = store.get("last", null);
   if (fromHash) openChapter(fromHash.book, fromHash.chapter, { push: false });
   else if (last && state.bookIndex[last.book]) openChapter(last.book, last.chapter, { push: false });
   else openChapter("GEN", 1, { push: false });
+}
+
+function loadJson(res) {
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
 }
 
 function parseHash() {
@@ -307,7 +321,7 @@ function buildBooks() {
 
   // Book-name filtering takes over the sidebar while typing.
   if (q) {
-    const matches = state.data.books.filter((b) =>
+    const matches = state.books.filter((b) =>
       b.en.toLowerCase().includes(q) || b.sm.toLowerCase().includes(q) || b.id.toLowerCase() === q);
     if (!matches.length) {
       list.appendChild(el("p", "empty", "No book with that name. Press Enter to search inside the text."));
@@ -316,7 +330,7 @@ function buildBooks() {
     matches.forEach((b) => list.appendChild(bookButton(b)));
     return;
   }
-  state.data.books.filter((b) => b.testament === state.testament).forEach((b) => list.appendChild(bookButton(b)));
+  state.books.filter((b) => b.testament === state.testament).forEach((b) => list.appendChild(bookButton(b)));
 }
 
 function bookButton(b) {
@@ -371,7 +385,7 @@ function openChapter(bookId, chapter, opts) {
 function renderChapter() {
   const book = state.bookIndex[state.book];
   const ch = state.chapter;
-  const verses = (state.data.text[state.book] || [])[ch - 1] || [];
+  const verses = (state.data.en.text[state.book] || [])[ch - 1] || [];
 
   $("searchResults").hidden = true;
   $("chapterView").hidden = false;
@@ -380,7 +394,7 @@ function renderChapter() {
     ? "Old Testament · Feagaiga Tuai"
     : "New Testament · Feagaiga Fou";
   $("chapterTitle").textContent = book.en + " " + ch;
-  $("chapterSm").textContent = book.sm + " " + ch + " · King James Version";
+  $("chapterSm").textContent = book.sm + " " + ch + " · English: King James Version · Samoan: O le Tusi Paia, 1887";
 
   // chapter chips
   const chips = $("chapterChips");
@@ -394,51 +408,64 @@ function renderChapter() {
     chips.appendChild(b);
   }
 
-  // verses
+  // verses — English and Samoan share verse numbers, so they are paired here
   const wrap = $("verses");
   wrap.textContent = "";
-  let samoanHere = 0;
+  const smVerses = ((state.data.sm.text[state.book] || [])[ch - 1] || []);
+  const smByVerse = {};
+  smVerses.forEach((v) => { smByVerse[v.v] = v.t; });
+  let paired = 0;
+
+  if (!verses.length) {
+    wrap.appendChild(el("p", "empty", "This chapter has no verses in the bundled text."));
+  }
+
+  wrap.className = "verses" + (state.langView === "sm" ? " only-sm" : "");
+
   verses.forEach((v) => {
     const row = el("div", "verse");
     row.id = "v" + v.v;
     row.appendChild(el("span", "n", String(v.v)));
-    row.appendChild(document.createTextNode(v.t + " "));
-    const smKey = state.book + ":" + ch + ":" + v.v;
-    if (SAMOAN[smKey]) {
-      samoanHere++;
-      const sm = el("span", "sm", SAMOAN[smKey]);
+    const enSpan = el("span", "en", v.t + " ");
+    if (state.langView === "sm") enSpan.hidden = true;
+    row.appendChild(enSpan);
+    const smText = smByVerse[v.v];
+    if (smText) {
+      paired++;
+      const sm = el("span", "sm", smText);
       sm.lang = "sm";
-      if (!state.showSamoan) sm.hidden = true;
+      if (state.langView === "en") sm.hidden = true;
       row.appendChild(sm);
+    } else if (state.langView === "sm") {
+      // No Samoan witness for this verse: fall back to English rather than hide it.
+      enSpan.hidden = false;
+      enSpan.classList.add("fallback");
+      row.appendChild(el("span", "sm", "— no Samoan text recorded for this verse"));
     }
     wrap.appendChild(row);
   });
 
-  // Samoan availability notice
+  // Samoan coverage notice — states the edition and any missing witnesses
   const notice = $("smNotice");
-  if (samoanHere) {
-    notice.hidden = false;
-    notice.innerHTML = "";
-    notice.append(
-      el("b", null, "Bilingual sample: "),
-      document.createTextNode(samoanHere + (samoanHere === 1 ? " verse here has" : " verses here have") +
-        " Samoan text from the " + SAMOAN_EDITION + ". A full Samoan Bible text is not bundled, so only checked sample verses are shown."));
+  notice.hidden = false;
+  notice.innerHTML = "";
+  if (!paired) {
+    notice.append(el("b", null, "Samoan text unavailable: "),
+      document.createTextNode("the 1887 Samoan edition has no verses recorded for this chapter in the bundled file."));
+  } else if (paired < verses.length) {
+    notice.append(el("b", null, "Samoan text: "),
+      document.createTextNode(paired + " of " + verses.length + " verses paired from the 1887 edition. " +
+        "This printing merges a few verses into the one before (Job 13:2, Jeremiah 42:2, Hosea 2:2), so they read as part of the preceding verse."));
   } else {
-    notice.hidden = false;
-    notice.innerHTML = "";
-    notice.append(
-      el("b", null, "English only: "),
-      document.createTextNode("no checked Samoan sample for this chapter. The full SOV text is available from the Bible Society of the South Pacific — see the "),
-      Object.assign(el("a", null, "history guide"), { href: "index.html#compare" }),
-      document.createTextNode(" for the Samoan story and sample comparisons."));
+    notice.append(el("b", null, "Bilingual chapter: "),
+      document.createTextNode("both the King James Version and the 1887 Samoan Bible are complete for this chapter. " +
+        "Use the Samoan button to hide or show the Samoan text."));
   }
-  $("smToggle").setAttribute("aria-pressed", String(state.showSamoan));
-  $("smToggle").textContent = state.showSamoan ? "Hide Samoan verses" : "Show Samoan verses";
+  syncLangButtons();
 
   // pager
-  const order = state.data.books.map((b) => b.id);
   const flat = [];
-  state.data.books.forEach((b) => { for (let i = 1; i <= b.chapters; i++) flat.push({ book: b.id, chapter: i }); });
+  state.books.forEach((b) => { for (let i = 1; i <= b.chapters; i++) flat.push({ book: b.id, chapter: i }); });
   const idx = flat.findIndex((f) => f.book === state.book && f.chapter === ch);
   const prev = flat[idx - 1], next = flat[idx + 1];
   const label = (f) => f ? state.bookIndex[f.book].en + " " + f.chapter : "";
@@ -449,9 +476,9 @@ function renderChapter() {
   $("prevChapter").onclick = () => prev && openChapter(prev.book, prev.chapter);
   $("nextChapter").onclick = () => next && openChapter(next.book, next.chapter);
 
-  $("endnote").textContent = "King James Version (1769 text), public domain. " +
-    (samoanHere ? "Samoan sample text: " + SAMOAN_EDITION + "." : "") +
-    " Italicised KJV words are shown in [brackets], as printed in the 1769 text.";
+  $("endnote").textContent = "English: King James Version (1769 text), public domain — italicised words are shown in [brackets], as printed in 1769. " +
+    "Samoan: O le Tusi Paia (1887 British and Foreign Bible Society edition, the Pratt revision), public domain — digitised from a scanned printing. " +
+    "These are two different translations made from different source texts, so they are not word-for-word equivalents.";
 
   window.scrollTo({ top: 0, behavior: "auto" });
 
@@ -488,7 +515,7 @@ function runSearch(q) {
   let refTarget = null;
   if (ref) {
     const want = ref[1].replace(/\s+/g, "").toLowerCase();
-    refTarget = state.data.books.find((b) =>
+    refTarget = state.books.find((b) =>
       b.en.toLowerCase().replace(/\s+/g, "").startsWith(want) ||
       b.sm.toLowerCase().replace(/\s+/g, "").startsWith(want));
     if (refTarget && Number(ref[2]) >= 1 && Number(ref[2]) <= refTarget.chapters) {
@@ -509,33 +536,42 @@ function runSearch(q) {
   results.hidden = false;
 
   const hits = [];
-  const books = state.data.books;
-  outer:
-  for (let bi = 0; bi < books.length; bi++) {
-    const b = books[bi];
-    const chapters = state.data.text[b.id] || [];
-    for (let ci = 0; ci < chapters.length; ci++) {
-      for (let vi = 0; vi < chapters[ci].length; vi++) {
-        const v = chapters[ci][vi];
-        const pos = v.t.toLowerCase().indexOf(needle);
-        if (pos > -1) {
-          hits.push({ book: b, chapter: ci + 1, verse: v.v, text: v.t, pos });
-          if (hits.length >= 60) break outer;
+  const scan = (which) => {
+    const books = state.books;
+    const text = state.data[which].text;
+    for (let bi = 0; bi < books.length; bi++) {
+      const b = books[bi];
+      const chapters = text[b.id] || [];
+      for (let ci = 0; ci < chapters.length; ci++) {
+        for (let vi = 0; vi < chapters[ci].length; vi++) {
+          const v = chapters[ci][vi];
+          const pos = v.t.toLowerCase().indexOf(needle);
+          if (pos > -1) hits.push({ book: b, chapter: ci + 1, verse: v.v, text: v.t, pos: pos, lang: which });
         }
       }
     }
-  }
+  };
+  scan("en");
+  // Samoan matches are worth surfacing too, but cap them so English stays primary.
+  const enCount = hits.length;
+  if (enCount < 60) scan("sm");
+  hits.sort((a, b) => (a.lang === b.lang ? 0 : a.lang === "en" ? -1 : 1));
+  const capped = hits.slice(0, 60);
 
   const head = el("p", "notice");
   head.innerHTML = "";
-  head.append(el("b", null, hits.length ? hits.length + (hits.length >= 60 ? "+ matches" : " matches") : "No matches"),
-    document.createTextNode(" for “" + q + "” in the King James text."));
+  const shown = capped.length;
+  head.append(el("b", null, shown ? shown + (hits.length > shown ? "+ matches" : " matches") : "No matches"),
+    document.createTextNode(" for “" + q + "” in the English and Samoan texts."));
   results.appendChild(head);
 
-  hits.forEach((h) => {
+  capped.forEach((h) => {
     const btn = el("button", "hit");
     btn.type = "button";
-    btn.appendChild(el("b", null, h.book.en + " " + h.chapter + ":" + h.verse));
+    const label = h.lang === "en"
+      ? h.book.en + " " + h.chapter + ":" + h.verse + " · English"
+      : h.book.sm + " " + h.chapter + ":" + h.verse + " · Gagana Samoa";
+    btn.appendChild(el("b", null, label));
     const t = h.text;
     const start = Math.max(0, h.pos - 60);
     const end = Math.min(t.length, h.pos + needle.length + 90);
@@ -569,6 +605,31 @@ function applyFont() {
   document.documentElement.style.setProperty("--reading", sizes[state.fontStep] + "px");
 }
 
+const LANG_ORDER = ["both", "sm", "en"];
+const LANG_TEXT = {
+  both: { label: "Both", button: "Reading: English + Samoan", title: "Reading English and Samoan together" },
+  sm:   { label: "Gagana Samoa", button: "Reading: Samoan only", title: "Reading the Samoan text only" },
+  en:   { label: "English", button: "Reading: English only", title: "Reading the English text only" }
+};
+
+function syncLangButtons() {
+  const meta = LANG_TEXT[state.langView];
+  $("langLabel").textContent = meta.label;
+  $("langIcon").textContent = state.langView === "both" ? "SM+EN" : state.langView.toUpperCase();
+  $("samoanBtn").title = meta.title;
+  $("samoanBtn").setAttribute("aria-pressed", String(state.langView !== "en"));
+  const t = $("smToggle");
+  t.textContent = meta.button;
+  t.setAttribute("aria-pressed", String(state.langView !== "en"));
+}
+
+function cycleLangView() {
+  state.langView = LANG_ORDER[(LANG_ORDER.indexOf(state.langView) + 1) % LANG_ORDER.length];
+  store.set("langView", state.langView);
+  syncLangButtons();
+  if (state.mode === "read") renderChapter(); else renderChapter();
+}
+
 function closeMenu() {
   $("library").classList.remove("open");
   $("scrim").classList.remove("open");
@@ -590,15 +651,9 @@ function wire() {
     });
   });
 
-  $("samoanBtn").addEventListener("click", () => {
-    state.showSamoan = !state.showSamoan;
-    store.set("showSamoan", state.showSamoan);
-    $("samoanBtn").setAttribute("aria-pressed", String(state.showSamoan));
-    document.querySelectorAll(".verse .sm").forEach((n) => { n.hidden = !state.showSamoan; });
-    if (state.mode === "read") renderChapter();
-  });
+  $("samoanBtn").addEventListener("click", cycleLangView);
 
-  $("smToggle").addEventListener("click", () => $("samoanBtn").click());
+  $("smToggle").addEventListener("click", cycleLangView);
 
   $("fontBtn").addEventListener("click", () => {
     state.fontStep = (state.fontStep + 1) % 4;
