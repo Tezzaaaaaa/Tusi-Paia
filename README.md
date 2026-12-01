@@ -1,8 +1,10 @@
 # Tusi Paʻia
 
-<p align="center">
-  <img src="assets/logo.svg" alt="Tusi Paʻia — The Samoan Bible" width="420" />
-</p>
+<table>
+<tr><td align="center" bgcolor="#55493D" style="padding:24px">
+  <img src="assets/logo-cream.svg" alt="Tusi Paʻia — The Samoan Bible" width="420" />
+</td></tr>
+</table>
 
 <p align="center">
   <strong>A bilingual Bible reader and historical companion to the Samoan Bible.</strong><br />
