@@ -1,0 +1,51 @@
+{
+  "name": "Tusi Paia — Bible reader",
+  "short_name": "Tusi Paia",
+  "description": "A free bilingual (Gagana Samoa / English) Bible reader with the full King James Version text, Samoan sample verses, search and offline reading.",
+  "start_url": "bible.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f0e6",
+  "theme_color": "#142d29",
+  "lang": "en",
+  "categories": [
+    "books",
+    "education",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Genesis 1",
+      "url": "bible.html#/GEN/1"
+    },
+    {
+      "name": "Psalms 23",
+      "url": "bible.html#/PSA/23"
+    },
+    {
+      "name": "John 3",
+      "url": "bible.html#/JHN/3"
+    }
+  ]
+}

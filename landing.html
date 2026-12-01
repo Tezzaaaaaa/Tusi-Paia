@@ -9,6 +9,11 @@
 <meta property="og:description" content="An illustrated, bilingual guide to the Bible's history, manuscripts, translations and the Samoan story.">
 <meta property="og:type" content="website">
 <title>Tusi Paia — The Bible through time</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<meta property="og:image" content="assets/logo.png">
+<link rel="manifest" href="manifest.json">
 <style>
 :root{color-scheme:light;--forest:#142d29;--forest2:#203e37;--paper:#f4f0e6;--white:#fffdf8;--gold:#b88d4d;--gold2:#d3b47b;--rust:#a9513e;--ink:#202b27;--muted:#68736d;--line:#ddd6c8;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -20,7 +25,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:#f4f0e6ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:17px;letter-spacing:.14em;font-weight:bold}
-.seal{height:34px;width:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:17px}
+.brand .logo{height:36px;width:36px;display:block}
 nav{display:flex;gap:26px;align-items:center;font:13px var(--sans);color:#52615a}
 nav a{text-decoration:none}nav a:hover{color:var(--rust)}
 .btn{display:inline-block;padding:14px 22px;text-decoration:none;font:600 13px var(--sans);letter-spacing:.03em;border:1px solid transparent;border-radius:4px;transition:transform .15s,background .15s}
@@ -108,6 +113,8 @@ footer a{color:#c5d2cc}
  .hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:72px}
  .head{flex-direction:column;align-items:flex-start;gap:16px}
  .grid3,.compare,.samoa{grid-template-columns:1fr}
+ #reader .card{grid-template-columns:1fr!important;text-align:left}
+ #reader .card img{width:64px;height:64px}
  .rail{grid-template-columns:1fr;border-top:0;border-left:1px solid #ffffff2a;margin-left:4px}
  .rail div{padding:0 0 26px 24px}.rail div:before{top:6px;left:-5px}
  section{padding:60px 0}
@@ -119,13 +126,14 @@ footer a{color:#c5d2cc}
 <div class="flag"></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Tusi Paia home"><span class="seal">✦</span>TUSI PAIA</a>
+    <a class="brand" href="#top" aria-label="Tusi Paia home"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36">TUSI PAIA</a>
     <nav aria-label="Primary">
       <a href="#inside">Inside</a>
       <a href="#timeline">Timeline</a>
       <a href="#compare">Compare</a>
       <a href="#samoa">Samoa</a>
-      <a class="btn dark" href="index.html">Open the guide</a>
+      <a href="index.html">The guide</a>
+      <a class="btn dark" href="bible.html">Open the reader</a>
     </nav>
   </div>
 </header>
@@ -138,8 +146,8 @@ footer a{color:#c5d2cc}
         <h1>The Bible, <em>through time.</em></h1>
         <p class="lead">Explore how biblical writings were composed, copied, gathered, translated and carried across languages — from the ancient eastern Mediterranean to the Samoan islands.</p>
         <div class="actions">
-          <a class="btn primary" href="index.html#history">Explore the history →</a>
-          <a class="btn ghost" href="index.html#compare">Compare English &amp; Samoan</a>
+          <a class="btn primary" href="bible.html">Open the Bible reader →</a>
+          <a class="btn ghost" href="index.html#history">Explore the history</a>
         </div>
         <div class="facts">
           <div><b>9</b>timeline milestones</div>
@@ -158,6 +166,21 @@ footer a{color:#c5d2cc}
       </aside>
     </div>
   </div>
+
+
+  <section id="reader" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:32px">
+        <img src="assets/logo.svg" alt="Tusi Paia reader logo" width="92" height="92" style="display:block">
+        <div>
+          <div class="kicker">The Bible app</div>
+          <h2 style="font-size:clamp(26px,3vw,36px);margin:8px 0 8px">Read the text, <em style="font-style:italic;color:var(--gold)">not just its history.</em></h2>
+          <p style="font:14px/1.75 var(--sans);color:var(--muted);margin:0;max-width:620px">The full King James Version in a quiet reader — 66 books, every chapter, instant search, chapter shortcuts and Samoan sample verses where a checked SOV text exists. Installable and readable offline.</p>
+        </div>
+        <a class="btn primary" href="bible.html">Open the reader →</a>
+      </div>
+    </div>
+  </section>
 
   <section id="inside">
     <div class="wrap">
@@ -246,8 +269,8 @@ footer a{color:#c5d2cc}
       <h2>Read the Bible's story, in two languages.</h2>
       <p>Plain HTML, CSS and JavaScript — open it in any modern browser.</p>
       <div class="actions">
-        <a class="btn primary" href="index.html">Open the guide →</a>
-        <a class="btn ghost" href="https://github.com/Tezzaaaaaa/Tusi-Paia">View on GitHub</a>
+        <a class="btn primary" href="bible.html">Open the reader →</a>
+        <a class="btn ghost" href="index.html">Open the history guide</a>
       </div>
     </div>
   </div>
@@ -255,8 +278,8 @@ footer a{color:#c5d2cc}
 
 <footer>
   <div class="wrap">
-    <div>Tusi Paia · A bilingual (English / Gagana Samoa) historical guide to the Bible.</div>
-    <div><a href="index.html">Guide</a> · <a href="https://github.com/Tezzaaaaaa/Tusi-Paia">GitHub</a></div>
+    <div>Tusi Paia · A bilingual (English / Gagana Samoa) Bible reader and historical guide.</div>
+    <div><a href="bible.html">Reader</a> · <a href="index.html">Guide</a> · <a href="https://github.com/Tezzaaaaaa/Tusi-Paia">GitHub</a></div>
   </div>
 </footer>
 </body>

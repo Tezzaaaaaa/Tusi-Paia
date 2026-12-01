@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tusi Paia logo">
+  <title>Tusi Paia — The Bible through time</title>
+  <defs>
+    <linearGradient id="forest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#203e37"/>
+      <stop offset="1" stop-color="#142d29"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#f4f0e6"/>
+    </linearGradient>
+  </defs>
+  <!-- outer seal -->
+  <circle cx="256" cy="256" r="248" fill="url(#forest)"/>
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#b88d4d" stroke-width="6"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#d3b47b" stroke-width="2" opacity="0.55"/>
+  <!-- star above book -->
+  <path d="M256 108 L266 138 L298 138 L272 158 L281 189 L256 170 L231 189 L240 158 L214 138 L246 138 Z" fill="#d3b47b" stroke="#b88d4d" stroke-width="2" stroke-linejoin="round"/>
+  <!-- open book -->
+  <path d="M256 210 C 210 188, 150 182, 108 196 L108 348 C 150 334, 210 340, 256 362 C 302 340, 362 334, 404 348 L404 196 C 362 182, 302 188, 256 210 Z" fill="url(#paper)" stroke="#b88d4d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M256 210 L256 362" stroke="#b88d4d" stroke-width="4"/>
+  <!-- text lines on pages -->
+  <g stroke="#68736d" stroke-width="5" stroke-linecap="round" opacity="0.85">
+    <path d="M132 228 C 170 218, 205 222, 232 234"/>
+    <path d="M132 256 C 170 246, 205 250, 232 262"/>
+    <path d="M132 284 C 170 274, 205 278, 232 290"/>
+    <path d="M132 312 C 170 302, 205 306, 232 318"/>
+    <path d="M280 234 C 307 222, 342 218, 380 228"/>
+    <path d="M280 262 C 307 250, 342 246, 380 256"/>
+    <path d="M280 290 C 307 278, 342 274, 380 284"/>
+    <path d="M280 318 C 307 306, 342 302, 380 312"/>
+  </g>
+  <!-- small flag line at base (Samoa-inspired) -->
+  <g>
+    <rect x="172" y="388" width="168" height="12" rx="6" fill="#173d35"/>
+    <path d="M228 388 h56 a6 6 0 0 1 0 12 h-56 z" fill="#ffffff"/>
+    <path d="M284 388 h50 a6 6 0 0 1 0 12 h-50 z" fill="#c9564c"/>
+    <rect x="172" y="388" width="168" height="12" rx="6" fill="none" stroke="#b88d4d" stroke-width="1.5" opacity="0.8"/>
+  </g>
+</svg>
