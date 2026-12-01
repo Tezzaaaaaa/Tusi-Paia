@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EFEADF">
+<meta name="theme-color" content="#1D1A16">
 <title>Tusi Paʻia — Bible reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader. Full King James Version text with Samoan sample verses, search, chapter navigation and offline support.">
 <link rel="manifest" href="manifest.json">
@@ -154,6 +154,38 @@ footer.site a{color:#55493D}
 #quickReferenceMessage{grid-column:1/-1;margin:0;font:11px/1.5 var(--sans);color:var(--muted)}
 #quickReferenceMessage:empty{display:none}
 @media(max-width:600px){.quick-reference{grid-template-columns:1fr 1fr}.quick-reference-heading{display:grid;gap:4px}.quick-reference label:first-of-type{grid-column:1/-1}.quick-go{grid-column:1/-1}}
+
+
+/* Search-led dark header */
+:root{color-scheme:light}
+header.top{background:#1D1A16F5;border-bottom:1px solid #ffffff20;color:#F7F4EC}
+header.top .brand,header.top .brand small{color:#F7F4EC}
+header.top .brand img{filter:brightness(0) invert(1)}
+header.top .iconbtn{background:#292621;border-color:#514b43;color:#F7F4EC}
+header.top .iconbtn:hover{background:#39332b;border-color:#8e806d}
+header.top .search{flex:0 1 min(620px,52vw);width:min(620px,52vw);max-width:620px;margin:0 auto}
+header.top .search input{min-height:48px;padding:13px 48px 13px 46px;border:1px solid #5b554b;border-radius:999px;background:#292621;color:#fff;font:500 15px var(--sans);box-shadow:0 5px 22px #0003;caret-color:#EFEADF}
+header.top .search input::placeholder{color:#c2bbae;opacity:1}
+header.top .search input:focus{background:#302c26;border-color:#d4c7b2;box-shadow:0 0 0 3px #efeadd30,0 8px 28px #0005}
+header.top .search svg{stroke:#d8d0c3;width:18px;height:18px;left:17px}
+header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:#e5ded2}
+@media(max-width:880px){
+ header.top .in{position:relative;gap:9px}
+ header.top .search{flex:1 1 auto;width:auto;min-width:0;margin:0 2px}
+ header.top .search input{min-height:44px;font-size:16px;padding-left:40px;padding-right:12px}
+ header.top .search:focus-within{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;width:auto;max-width:none;margin:0;z-index:80;border-radius:16px;box-shadow:0 0 0 100vmax #090807df}
+ header.top .search:focus-within input{min-height:54px;padding:15px 16px 15px 46px;font-size:16px;background:#292621;color:#fff;border:1px solid #d4c7b2;box-shadow:0 0 0 2px #efeadd25}
+ header.top .search:focus-within svg{left:17px}
+ header.top .search:focus-within kbd{display:none}
+}
+@media(max-width:420px){
+ header.top .in{padding:0 10px;gap:7px}
+ header.top .brand{font-size:14px;gap:6px}
+ header.top .brand img{width:30px;height:30px}
+ header.top .search input{padding-left:34px;font-size:16px}
+ header.top .search svg{left:12px;width:15px;height:15px}
+ header.top .iconbtn{padding:8px}
+}
 
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
