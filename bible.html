@@ -187,6 +187,46 @@ header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:
  header.top .iconbtn{padding:8px}
 }
 
+
+/* Reader day/night themes — the navigation stays dark in both modes */
+body.night-reader{color-scheme:dark;background:#12110f;color:#e9e3d8;--ink:#e9e3d8;--paper:#12110f;--paper-hi:#211f1b;--white:#24221e;--muted:#b2a99b;--line:#403b33;--stone:#5b5449;--tapa:#c8b79d;--gold:#c8b79d;--forest:#e9e3d8}
+body.night-reader .flag{background-color:#12110f;border-color:#403b33;filter:brightness(.65)}
+body.night-reader main{background:#12110f;color:#e9e3d8}
+body.night-reader aside{background:#1b1916;border-color:#403b33;color:#e9e3d8}
+body.night-reader aside h2{color:#c8b79d}
+body.night-reader .book{color:#e9e3d8}
+body.night-reader .book:hover,body.night-reader .recent button:hover{background:#302c26;color:#fff}
+body.night-reader .book[aria-current=true]{background:#e9e3d8;color:#1d1a16}
+body.night-reader .book[aria-current=true] em{color:#55493d}
+body.night-reader .recent button{color:#d4c7b2}
+body.night-reader .tabs button{background:#24221e;border-color:#514a40;color:#c9c0b3}
+body.night-reader .tabs button[aria-pressed=true],body.night-reader .chapters button[aria-current=true]{background:#e9e3d8;border-color:#e9e3d8;color:#1d1a16}
+body.night-reader .chapters{border-color:#403b33}
+body.night-reader .chapters button,body.night-reader .pager button{background:#24221e;border-color:#494238;color:#e9e3d8}
+body.night-reader .chapters button:hover,body.night-reader .pager button:hover{border-color:#c8b79d}
+body.night-reader .crumb,body.night-reader .pager button span{color:#c8b79d}
+body.night-reader .chapter-title em{color:#c8b79d}
+body.night-reader .sm-name,body.night-reader .endnote{color:#b2a99b}
+body.night-reader .verse{color:#e9e3d8}
+body.night-reader .verse:hover,body.night-reader .verse:target,body.night-reader .verse.marked{background:#292620}
+body.night-reader .verse .n{color:#a69b8a}
+body.night-reader .verse .sm{color:#d1c5b2;border-color:#655b4c}
+body.night-reader .notice,body.night-reader .quick-reference{background:#211f1b;border-color:#494238;color:#d5cdbf}
+body.night-reader .notice b,body.night-reader #quickReferenceMessage{color:#d5cdbf}
+body.night-reader .quick-reference-heading span,body.night-reader .quick-reference label{color:#b2a99b}
+body.night-reader .quick-reference select,body.night-reader .quick-reference input{background:#151411;border-color:#514a40;color:#f3eee5;color-scheme:dark}
+body.night-reader .quick-go{background:#e9e3d8;border-color:#e9e3d8;color:#1d1a16}
+body.night-reader .results .hit{background:#24221e;border-color:#494238;color:#e9e3d8}
+body.night-reader .results .hit b{color:#c8b79d}
+body.night-reader .results .hit mark{background:#685b47;color:#fff}
+body.night-reader footer.site{background:#1b1916;border-color:#403b33}
+body.night-reader footer.site .in,body.night-reader footer.site a{color:#c8c0b3}
+body.night-reader .center p{color:#b2a99b}
+body.night-reader .center code{background:#302c26;color:#e9e3d8}
+#themeBtn{white-space:nowrap}
+@media(max-width:880px){body.night-reader aside{box-shadow:0 20px 40px #0009}#themeBtn{padding:8px 9px}}
+@media(max-width:420px){#themeBtn{padding:8px 7px}.theme-toggle #themeLabel{display:none}}
+
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
 </head>
@@ -211,6 +251,9 @@ header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:
     </button>
     <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
       <span aria-hidden="true">A⁺</span>
+    </button>
+    <button class="iconbtn theme-toggle" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to night reading mode" title="Switch to night reading mode">
+      <span aria-hidden="true" id="themeIcon">☾</span><span class="lbl" id="themeLabel">Night</span>
     </button>
   </div>
 </header>
@@ -702,6 +745,16 @@ function resetSearchInput(clearValue) {
 }
 
 /* ---------------- controls ---------------- */
+function applyReaderTheme() {
+  const night = store.get("readerTheme", "day") === "night";
+  document.body.classList.toggle("night-reader", night);
+  $("themeBtn").setAttribute("aria-pressed", String(night));
+  $("themeBtn").setAttribute("aria-label", night ? "Switch to day reading mode" : "Switch to night reading mode");
+  $("themeBtn").title = night ? "Switch to day reading mode" : "Switch to night reading mode";
+  $("themeIcon").textContent = night ? "☀" : "☾";
+  $("themeLabel").textContent = night ? "Day" : "Night";
+}
+
 function applyFont() {
   const sizes = [20, 22, 24, 26];
   document.documentElement.style.setProperty("--reading", sizes[state.fontStep] + "px");
@@ -739,6 +792,12 @@ function closeMenu() {
 }
 
 function wire() {
+  applyReaderTheme();
+  $("themeBtn").addEventListener("click", () => {
+    const night = !document.body.classList.contains("night-reader");
+    store.set("readerTheme", night ? "night" : "day");
+    applyReaderTheme();
+  });
   $("quickReference").addEventListener("submit", jumpToReference);
   $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
   $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
