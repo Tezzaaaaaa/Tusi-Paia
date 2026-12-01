@@ -143,6 +143,18 @@ footer.site a{color:#55493D}
 }
 @media(min-width:881px){.scrim{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.quick-reference{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(90px,.6fr) minmax(90px,.6fr) auto;gap:10px;align-items:end;margin:0 0 22px;padding:18px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.quick-reference-heading{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+.quick-reference-heading strong{font:600 18px var(--display)}
+.quick-reference-heading span{font:11px var(--sans);color:var(--muted)}
+.quick-reference label{display:grid;gap:6px;font:10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.quick-reference select,.quick-reference input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);font:13px var(--sans)}
+.quick-go{min-height:42px;padding:10px 17px;border:1px solid var(--ink);border-radius:var(--radius);background:var(--ink);color:var(--paper);font:600 12px var(--sans);cursor:pointer}
+#quickReferenceMessage{grid-column:1/-1;margin:0;font:11px/1.5 var(--sans);color:var(--muted)}
+#quickReferenceMessage:empty{display:none}
+@media(max-width:600px){.quick-reference{grid-template-columns:1fr 1fr}.quick-reference-heading{display:grid;gap:4px}.quick-reference label:first-of-type{grid-column:1/-1}.quick-go{grid-column:1/-1}}
+
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
 </head>
@@ -202,6 +214,14 @@ footer.site a{color:#55493D}
 
     <div id="reader" hidden>
       <div class="reader">
+        <form class="quick-reference" id="quickReference" aria-label="Jump directly to a Bible verse">
+          <div class="quick-reference-heading"><strong>Quick verse lookup</strong><span>Go straight to a book, chapter and verse</span></div>
+          <label>Book<select id="quickBook" required aria-label="Bible book"></select></label>
+          <label>Chapter<input id="quickChapter" type="number" min="1" value="1" required aria-label="Chapter number"></label>
+          <label>Verse<input id="quickVerse" type="number" min="1" value="1" required aria-label="Verse number"></label>
+          <button class="quick-go" type="submit">Go to verse →</button>
+          <p id="quickReferenceMessage" role="status" aria-live="polite"></p>
+        </form>
         <div id="searchResults" hidden></div>
         <article id="chapterView">
           <div class="crumb" id="crumb"></div>
@@ -290,6 +310,7 @@ async function boot() {
   // Books come from the English file; the Samoan file uses the same ids and order.
   state.books = state.data.en.books;
   state.books.forEach((b) => { state.bookIndex[b.id] = b; });
+  populateQuickBooks();
   const saved = store.get("langView", "both");
   state.langView = LANG_ORDER.includes(saved) ? saved : "both";
   state.fontStep = store.get("fontStep", 0);
@@ -319,6 +340,47 @@ function parseHash() {
   const ch = Number(m[2]);
   const max = state.bookIndex[m[1]].chapters;
   return { book: m[1], chapter: Math.min(Math.max(ch, 1), max) };
+}
+
+function populateQuickBooks() {
+  const select = $("quickBook");
+  select.textContent = "";
+  state.books.forEach((book) => {
+    const option = el("option", null, book.en + " · " + book.sm);
+    option.value = book.id;
+    select.appendChild(option);
+  });
+  select.value = state.book;
+}
+function jumpToReference(event) {
+  event.preventDefault();
+  const bookId = $("quickBook").value;
+  const chapter = Number($("quickChapter").value);
+  const verse = Number($("quickVerse").value);
+  const book = state.bookIndex[bookId];
+  const message = $("quickReferenceMessage");
+  if (!book || !Number.isInteger(chapter) || chapter < 1 || chapter > book.chapters) {
+    message.textContent = "Choose a valid chapter for this book.";
+    return;
+  }
+  const verses = ((state.data.en.text[bookId] || [])[chapter - 1] || []);
+  if (!Number.isInteger(verse) || verse < 1 || !verses.some((item) => item.v === verse)) {
+    message.textContent = "That verse number is not available in " + book.en + " " + chapter + ".";
+    return;
+  }
+  message.textContent = "";
+  $("q").value = "";
+  state.search = "";
+  openChapter(bookId, chapter);
+  requestAnimationFrame(() => {
+    const target = $("v" + verse);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("marked");
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  });
 }
 
 /* ---------------- library ---------------- */
@@ -645,6 +707,9 @@ function closeMenu() {
 }
 
 function wire() {
+  $("quickReference").addEventListener("submit", jumpToReference);
+  $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
+  $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
   $("q").addEventListener("input", onSearchInput);
   $("q").addEventListener("search", onSearchInput);
 
