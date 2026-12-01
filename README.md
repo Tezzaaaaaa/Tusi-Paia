@@ -59,7 +59,7 @@ The wordmark in `assets/logo.svg` is not an image of the type — it is the Frau
 | `assets/favicon.ico`, `favicon-32.png`, `favicon-64.png` | Browser tab icons |
 | `assets/social-card.png` | 1200×630 link preview |
 
-The mark was extracted from the supplied brand board at full resolution and vector-traced, so the outlines are the real artwork rather than a redraw. Every raster size is rendered from the vectors, which keeps the set consistent.
+The mark was extracted from the supplied brand board at full resolution and vector-traced, so the outlines are the real artwork rather than a redraw. The trace is ink shapes on a transparent field — there is no background rectangle in any file, so the mark sits directly on paper or tapa as the board requires, and it is never boxed in a dark tile. Every raster size is rendered from the vectors, which keeps the set consistent and keeps the flower and page edges open at small sizes.
 
 ## What is included in the guide
 
