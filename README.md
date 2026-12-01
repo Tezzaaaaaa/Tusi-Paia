@@ -30,17 +30,24 @@ The site palette is sampled from the artwork, so the pages and the logo share on
 | Cream | `#f6f0e6` / `#f3e0c2` | the book pages — page background and buttons |
 | Mint | `#7fc9c1` | leaves lightened — accents on dark surfaces |
 
+Both the app icon and the full lockup exist as **vectors**, produced by tracing the supplied PNG artwork onto the seven flat brand colours, so they stay crisp at any size:
+
 | File | Use |
 | --- | --- |
-| `assets/icon-1024.png` | Master app icon (trimmed, squared, transparent margin removed) |
+| `assets/logo.svg` | Vector lockup — rounded teuila mark plus "Tusi Paia" wordmark |
+| `assets/app-icon.svg` | Vector app icon, square full-bleed field |
+| `assets/favicon.svg` | Compact vector favicon |
+| `assets/icon-1024.png` | Master raster app icon (trimmed, squared, transparent margin removed) |
 | `assets/icon-512.png`, `assets/icon-192.png` | PWA and app icons |
 | `assets/icon-maskable-512.png` | Android adaptive icon — full-bleed field, art inside the safe zone |
 | `assets/apple-touch-180.png` | iOS home-screen icon |
 | `assets/favicon.ico`, `assets/favicon-32.png`, `assets/favicon-512.png` | Browser tab icons |
-| `assets/logo-teuila.png` | Full lockup (mark + wordmark), 2× for retina |
+| `assets/logo-teuila.png` | Raster lockup (mark + wordmark), 2× for retina |
 | `assets/social-card.png` | 1200×630 link preview |
 
 Both supplied originals are kept unchanged alongside the derived sizes. Icon edges are the artwork's own rounded square, so no corner radii are invented in CSS.
+
+The vector files are faithful traces rather than redrawings: the artwork was reduced to its seven flat colours, each region traced to bezier paths, and the wordmark rebuilt from the same outlines. If you ever have the original vector source, dropping it in will be sharper still than a trace.
 
 ## What is included in the guide
 

@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v3";
+const CACHE = "tusi-paia-v4";
 const CORE = [
   "./bible.html",
   "./index.html",
@@ -13,6 +13,9 @@ const CORE = [
   "./assets/apple-touch-180.png",
   "./assets/favicon-32.png",
   "./assets/favicon.ico",
+  "./assets/favicon.svg",
+  "./assets/logo.svg",
+  "./assets/app-icon.svg",
   "./assets/logo-teuila.png"
 ];
 
