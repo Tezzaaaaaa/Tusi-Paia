@@ -1,8 +1,18 @@
 # Tusi Paʻia
 
 <p align="center">
+  <img src="assets/logo.svg" alt="Tusi Paʻia — The Samoan Bible" width="420" />
+</p>
+
+<p align="center">
   <strong>A bilingual Bible reader and historical companion to the Samoan Bible.</strong><br />
   <em>English · Gagana Samoa · Scripture · History · Heritage</em>
+</p>
+
+<p align="center">
+  <a href="landing.html">Project home</a> ·
+  <a href="bible.html">Read the Bible</a> ·
+  <a href="index.html">Explore the history</a>
 </p>
 
 ---
@@ -11,12 +21,10 @@
 
 **Tusi Paʻia** brings the King James Version and the 1887 Samoan Bible together in a bilingual reading experience, alongside an illustrated guide to the history of the Bible and its translation into Samoan.
 
-The project includes two connected experiences:
-
 | Experience | Description |
 | --- | --- |
 | **Bible Reader** | Read the complete English and Samoan texts, search either language, navigate by book and chapter, and continue reading offline. |
-| **Historical Guide** | Explore the history of scripture, manuscripts, translation, and the Samoan Bible through illustrations, timelines, and comparisons. |
+| **Historical Guide** | Explore scripture, manuscripts, translation, and the Samoan Bible through illustrations, timelines, and comparisons. |
 
 ## Features
 
@@ -47,51 +55,110 @@ The project includes two connected experiences:
 | [`bible-kjv.json`](bible-kjv.json) | King James Version text |
 | [`bible-samoan.json`](bible-samoan.json) | 1887 Samoan Bible text |
 
-## Visual Identity
+---
 
-The design follows the **Tusi Paʻia Brand Board**: a restrained monochrome identity inspired by ink, paper, and siapō.
+## Official Identity
 
-### Palette
+The visual identity is based on the official **Tusi Paʻia Brand Board**: a monochromatic system inspired by ink, paper, and Samoan siapō. Use the supplied marks and patterns as the source artwork—do not redraw, distort, recolour, or add effects.
 
-| Name | Hex | Application |
+### Official Marks
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="assets/tusi-paia-mark-ink.svg" alt="Official ink Tusi Paʻia mark" width="160" /><br />
+<strong>Ink mark</strong><br />
+<sub>For light/paper surfaces</sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/tusi-paia-mark-cream.svg" alt="Official cream Tusi Paʻia mark" width="160" /><br />
+<strong>Cream mark</strong><br />
+<sub>For dark/ink surfaces</sub>
+</td>
+</tr>
+</table>
+
+The mark represents the **cross** (scripture and faith), **teuila** (Samoa's national flower), and **open book** (the Bible). The official vector files preserve the cut-out/negative-space construction and are scalable without loss.
+
+### Colour Palette
+
+<table>
+<tr>
+<td align="center"><img src="https://placehold.co/120x64/1D1A16/1D1A16.png" alt="Ink swatch" /><br /><strong>Ink</strong><br /><code>#1D1A16</code></td>
+<td align="center"><img src="https://placehold.co/120x64/55493D/55493D.png" alt="Tapa swatch" /><br /><strong>Tapa</strong><br /><code>#55493D</code></td>
+<td align="center"><img src="https://placehold.co/120x64/EFEADF/EFEADF.png" alt="Paper swatch" /><br /><strong>Paper</strong><br /><code>#EFEADF</code></td>
+<td align="center"><img src="https://placehold.co/120x64/CDC8BD/CDC8BD.png" alt="Stone swatch" /><br /><strong>Stone</strong><br /><code>#CDC8BD</code></td>
+</tr>
+</table>
+
+| Token | Hex | Use |
 | --- | --- | --- |
 | Ink | `#1D1A16` | Headlines, text, dark surfaces |
 | Tapa | `#55493D` | Secondary text and accents |
 | Paper | `#EFEADF` | Main background |
 | Stone | `#CDC8BD` | Rules, dividers, and UI details |
 
-The identity intentionally avoids teal and red. The Samoa flag strip has been replaced by a neutral stone rule.
+**Default:** monochrome, one ink on paper or tapa. No teal or red. Keep contrast and negative space intentional.
 
 ### Typography
 
 Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Latin Extended support for Samoan diacritics.
 
-- **Fraunces** — display typography, headings, wordmark, and book titles.
-- **Lora** — scripture and long-form reading.
-- **DM Sans** — labels, navigation, and interface controls.
+- **Fraunces 600/700** — display headlines, wordmark, and book titles.
+- **Lora 400** — scripture and long-form reading.
+- **DM Sans 500** — labels, navigation, and interface controls.
 
-### Logo
+### Logo Lockups & App Icons
 
-The identity combines a cross, an open book, and a teuila flower. The wordmark is converted to vector paths for consistent, scalable rendering.
+<p align="center">
+  <img src="assets/logo.svg" alt="Stacked logo" width="300" />
+  &nbsp;&nbsp;
+  <img src="assets/logo-horizontal.svg" alt="Horizontal logo" width="420" />
+</p>
 
-### Siapō Pattern System
+<p align="center">
+  <img src="assets/app-icon.svg" alt="Dark app icon" width="120" />
+  &nbsp;&nbsp;
+  <img src="assets/app-icon-light.svg" alt="Light app icon" width="120" />
+</p>
 
-Six geometric siapō motifs are recreated as seamless SVG tiles in `assets/motifs/`. They are used sparingly as bands, dividers, and subtle watermarks to support the identity without distracting from reading.
-
-### Key Assets
-
-| Asset | Description |
+| Asset | Intended use |
 | --- | --- |
-| `assets/logo.svg` | Primary stacked logo |
-| `assets/logo-horizontal.svg` | Horizontal logo |
-| `assets/mark-ink.svg` | Standalone mark |
-| `assets/app-icon.svg` | App icon |
-| `assets/app-icon-light.svg` | Light app icon |
+| `assets/logo.svg` | Primary stacked lockup |
+| `assets/logo-horizontal.svg` | Horizontal lockup for headers and compact spaces |
+| `assets/tusi-paia-mark-ink.svg` | Official ink mark |
+| `assets/tusi-paia-mark-cream.svg` | Official cream mark |
+| `assets/mark-ink.svg` | Existing project mark |
+| `assets/app-icon.svg`, `assets/app-icon-light.svg` | App icon variants |
 | `assets/favicon.svg` | Vector favicon |
-| `assets/motifs/` | Siapō pattern library |
-| `assets/social-card.png` | Social preview image |
+| `assets/social-card.png` | Social/link preview |
+| `assets/motifs/` | Seamless siapō SVG pattern library |
 
-Additional raster icons are derived from the SVG artwork.
+### Siapō Motifs
+
+Six geometric motifs are recreated as seamless SVG tiles and used sparingly—bands, dividers, and subtle watermarks rather than decorative wallpaper.
+
+<p align="center">
+  <img src="assets/motifs/siao-band-tile.svg" alt="Band motif" width="100" />
+  <img src="assets/motifs/siao-rule.svg" alt="Rule motif" width="150" />
+  <img src="assets/motifs/siao-pinwheel-paper.svg" alt="Pinwheel motif" width="100" />
+  <img src="assets/motifs/siao-rosette-paper.svg" alt="Rosette motif" width="100" />
+  <img src="assets/motifs/siao-zigzag-paper.svg" alt="Zigzag motif" width="100" />
+  <img src="assets/motifs/siao-grid-paper.svg" alt="Grid motif" width="100" />
+</p>
+
+| Pattern | Application |
+| --- | --- |
+| Triangle-and-dot band | Page header band |
+| Line and diamond | Section dividers |
+| Pinwheel | Low-opacity background texture |
+| Rosette | Watermark |
+| Interlocking zigzag | Closing panel detail |
+| Fine lattice | Footer detail |
+
+**Keep motifs restrained:** one band, one divider, and at most one watermark per page; low-opacity textures must never compete with scripture or body text.
+
+---
 
 ## Text Editions & Editorial Notes
 
