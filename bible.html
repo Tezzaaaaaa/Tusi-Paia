@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142d29">
+<meta name="theme-color" content="#12666c">
 <title>Tusi Paia — Bible reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader. Full King James Version text with Samoan sample verses, search, chapter navigation and offline support.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tusi Paia">
 <style>
-:root{color-scheme:light;--forest:#142d29;--forest2:#203e37;--paper:#f4f0e6;--white:#fffdf8;--gold:#b88d4d;--gold2:#d3b47b;--rust:#a9513e;--ink:#202b27;--muted:#68736d;--line:#ddd6c8;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--reading:20px}
+:root{color-scheme:light;--forest:#12666c;--forest2:#0d565b;--paper:#f4f0e6;--white:#fffdf8;--gold:#7fc9c1;--gold2:#f3e0c2;--rust:#cd2a35;--ink:#082f36;--muted:#55696b;--line:#d9d6c9;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--reading:20px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.flag{height:5px;background:linear-gradient(90deg,#173d35 0 33.33%,#fff 33.33% 66.66%,#b34b43 66.66%)}
+.flag{height:5px;background:linear-gradient(90deg,#12666c 0 33.33%,#fffdf8 33.33% 66.66%,#cd2a35 66.66%)}
 
 /* ---------- top bar ---------- */
 header.top{position:sticky;top:0;z-index:30;background:#f4f0e6f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -38,59 +39,59 @@ header.top .in{max-width:1400px;margin:auto;padding:0 20px;height:66px;display:f
 
 /* ---------- shell ---------- */
 .shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}
-aside{position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:18px 16px 60px;background:#f7f3ea}
-aside h2{font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9a7541;margin:20px 0 10px}
+aside{position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:18px 16px 60px;background:#f2f1e8}
+aside h2{font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#146e68;margin:20px 0 10px}
 aside h2:first-child{margin-top:4px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tabs button{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:6px;font:600 11px var(--sans);letter-spacing:.08em;background:var(--white);color:var(--muted)}
 .tabs button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
 .books{display:grid;gap:3px}
 .book{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 9px;border-radius:6px;text-align:left;font:14px var(--serif);width:100%}
-.book:hover{background:#efe8da}
+.book:hover{background:#e8ecea}
 .book[aria-current="true"]{background:var(--forest);color:#fff}
 .book em{font:10px var(--sans);font-style:normal;color:var(--muted);white-space:nowrap}
 .book[aria-current="true"] em{color:#c8d5cf}
 .empty{font:12px var(--sans);color:var(--muted);padding:8px 4px}
 .recent{display:grid;gap:4px}
-.recent button{text-align:left;font:13px var(--sans);padding:7px 9px;border-radius:6px;color:#4c5a53}
-.recent button:hover{background:#efe8da;color:var(--forest)}
+.recent button{text-align:left;font:13px var(--sans);padding:7px 9px;border-radius:6px;color:#3f5b5e}
+.recent button:hover{background:#e8ecea;color:var(--forest)}
 
 main{min-height:calc(100vh - 66px);padding:0 0 90px}
 .reader{max-width:760px;margin:auto;padding:34px 24px 0}
 .crumb{font:600 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
 h1.chapter-title{font-size:clamp(30px,4.4vw,46px);font-weight:normal;line-height:1.06;letter-spacing:-.03em;margin:10px 0 4px}
-.chapter-title em{font-style:italic;color:#8a6a37}
+.chapter-title em{font-style:italic;color:#0f6a70}
 .sm-name{font:14px var(--sans);color:var(--muted);margin:0 0 20px}
 
 .chapters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.chapters button{min-width:34px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--white);font:13px var(--sans);color:#4c5a53}
+.chapters button{min-width:34px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--white);font:13px var(--sans);color:#3f5b5e}
 .chapters button:hover{border-color:var(--gold)}
 .chapters button[aria-current="true"]{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:600}
 
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .toolbar .spacer{flex:1}
-.notice{border:1px solid #e6d6b4;background:#fbf3e2;border-radius:8px;padding:14px 16px;font:13px/1.7 var(--sans);color:#6b5b3c;margin:0 0 24px}
-.notice b{color:#8a6a37}
+.notice{border:1px solid #bfd8d2;background:#f4f1e4;border-radius:8px;padding:14px 16px;font:13px/1.7 var(--sans);color:#3f5a56;margin:0 0 24px}
+.notice b{color:#0f6a70}
 .notice a{color:var(--rust)}
 
 .verses{font-size:var(--reading);line-height:1.85}
 .verse{position:relative;padding:4px 0 4px 34px;scroll-margin-top:84px;border-radius:6px}
-.verse:hover{background:#efe8da99}
-.verse .n{position:absolute;left:0;top:6px;width:26px;text-align:right;font:11px var(--sans);color:#b08b52;font-weight:600}
-.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #e6d6b4;font:15px/1.7 var(--serif);color:#4f5f57}
+.verse:hover{background:#e8ecea99}
+.verse .n{position:absolute;left:0;top:6px;width:26px;text-align:right;font:11px var(--sans);color:#4b9c96;font-weight:600}
+.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #bfd8d2;font:15px/1.7 var(--serif);color:#4f5f57}
 .verses.only-sm{--reading:20px}
 .verses.only-sm .verse{padding-left:34px}
 .verses.only-sm .verse>.en{display:none}
 .verses.only-sm .verse .sm{margin-top:0;padding-left:0;border-left:0;font-size:var(--reading);color:var(--ink);line-height:1.85}
-.verse:target{background:#e9e0cd}
+.verse:target{background:#d5eae4}
 .verse[hidden]{display:none}
-.marked{background:#f6e7c4}
+.marked{background:#d8efe9}
 p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
 
 .pager{display:flex;justify-content:space-between;gap:10px;margin:28px 0 0}
 .pager button{flex:1;border:1px solid var(--line);background:var(--white);border-radius:8px;padding:14px;font:12px var(--sans);color:var(--forest);text-align:left}
 .pager button:hover{border-color:var(--gold)}
-.pager button span{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:#9a7541;text-transform:uppercase;margin-bottom:3px}
+.pager button span{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:#146e68;text-transform:uppercase;margin-bottom:3px}
 .pager button:last-child{text-align:right}
 .pager button[disabled]{opacity:.4;cursor:default}
 
@@ -98,14 +99,14 @@ p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(
 .results .hit{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--white);margin-bottom:8px;font:15px/1.7 var(--serif)}
 .results .hit:hover{border-color:var(--gold)}
 .results .hit b{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:var(--rust);text-transform:uppercase;margin-bottom:5px}
-.results .hit mark{background:#f0dca8;color:inherit;border-radius:2px}
+.results .hit mark{background:#b7e4dc;color:inherit;border-radius:2px}
 
 /* ---------- states ---------- */
 .center{max-width:640px;margin:0 auto;padding:80px 24px;text-align:center}
 .center img{width:84px;height:84px;margin-bottom:18px}
 .center h2{font-size:30px;font-weight:normal;margin:0 0 10px}
 .center p{font:14px/1.8 var(--sans);color:var(--muted);margin:0 0 18px}
-.center code{font:12px var(--sans);background:#e8e1d2;padding:2px 6px;border-radius:4px}
+.center code{font:12px var(--sans);background:#e2e8e5;padding:2px 6px;border-radius:4px}
 .btn{display:inline-block;padding:12px 18px;border-radius:6px;text-decoration:none;font:600 12px var(--sans);letter-spacing:.03em;background:var(--forest);color:#fff}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--forest)}
 .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;max-width:220px;margin:18px auto 0}
@@ -114,7 +115,7 @@ p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(
 
 footer.site{border-top:1px solid var(--line);background:var(--white)}
 footer.site .in{max-width:1400px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:12px/1.7 var(--sans);color:var(--muted)}
-footer.site a{color:#4c5a53}
+footer.site a{color:#3f5b5e}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -143,7 +144,7 @@ footer.site a{color:#4c5a53}
 <header class="top">
   <div class="in">
     <a class="brand" href="landing.html" aria-label="Tusi Paia home">
-      <img src="assets/logo.png" alt="Tusi Paia logo" width="36" height="36">
+      <img src="assets/icon-192.png" alt="Tusi Paia logo" width="36" height="36">
       <span>TUSI PAIA<small>Bible reader · Gagana Samoa / English</small></span>
     </a>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library">
@@ -179,13 +180,13 @@ footer.site a{color:#4c5a53}
 
   <main id="main">
     <div id="loading" class="center">
-      <img src="assets/logo.png" alt="">
+      <img src="assets/icon-192.png" alt="">
       <h2>Opening the reader…</h2>
       <p>Loading the English and Samoan texts — about 9 MB on first visit.</p>
       <div class="bar"><i></i></div>
     </div>
     <div id="error" class="center" hidden>
-      <img src="assets/logo.png" alt="">
+      <img src="assets/icon-192.png" alt="">
       <h2>The text didn't load</h2>
       <p id="errorText">The reader needs to fetch <code>bible-kjv.json</code>. Browsers block that on <code>file://</code> pages, so serve the folder over HTTP:</p>
       <p><code>python3 -m http.server 8000</code> then open <code>http://localhost:8000/bible.html</code></p>

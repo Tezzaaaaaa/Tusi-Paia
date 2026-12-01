@@ -18,15 +18,29 @@ Two parts, one project:
 
 ## The logo
 
-The Tusi Paia mark is an open book under a star inside a gold seal, with a Samoa-inspired tricolour band — the same palette and typography as the guide (`--forest #142d29`, `--gold #b88d4d`, `--paper #f4f0e6`).
+The Tusi Paia mark is the supplied **teuila** artwork: a red teuila (red ginger) flower with cream bracts opening above an open book, drawn in navy outline on a teal rounded square. The wordmark sets "Tusi Paia" beneath it.
+
+The site palette is sampled from the artwork, so the pages and the logo share one set of colours:
+
+| Token | Value | Where it came from |
+| --- | --- | --- |
+| Teal | `#12666c` | the icon's background field — headers, hero, footer, brand surfaces |
+| Red | `#cd2a35` | the flower bracts — accents, kickers, links |
+| Navy | `#00303c` / `#082f36` | the outline — body text and headings |
+| Cream | `#f6f0e6` / `#f3e0c2` | the book pages — page background and buttons |
+| Mint | `#7fc9c1` | leaves lightened — accents on dark surfaces |
 
 | File | Use |
 | --- | --- |
-| `assets/logo.svg` | Primary mark, vector — used in both site headers |
-| `assets/logo.png` | 1024 px raster of the same mark |
-| `assets/favicon.svg` | Simplified favicon mark |
-| `assets/favicon.ico`, `favicon-192.png`, `favicon-512.png` | Browser tab and home-screen icons |
-| `assets/icon-maskable-512.png` | Android maskable app icon |
+| `assets/icon-1024.png` | Master app icon (trimmed, squared, transparent margin removed) |
+| `assets/icon-512.png`, `assets/icon-192.png` | PWA and app icons |
+| `assets/icon-maskable-512.png` | Android adaptive icon — full-bleed field, art inside the safe zone |
+| `assets/apple-touch-180.png` | iOS home-screen icon |
+| `assets/favicon.ico`, `assets/favicon-32.png`, `assets/favicon-512.png` | Browser tab icons |
+| `assets/logo-teuila.png` | Full lockup (mark + wordmark), 2× for retina |
+| `assets/social-card.png` | 1200×630 link preview |
+
+Both supplied originals are kept unchanged alongside the derived sizes. Icon edges are the artwork's own rounded square, so no corner radii are invented in CSS.
 
 ## What is included in the guide
 
