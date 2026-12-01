@@ -188,41 +188,60 @@ header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:
 }
 
 
-/* Reader day/night themes — the navigation stays dark in both modes */
-body.night-reader{color-scheme:dark;background:#12110f;color:#e9e3d8;--ink:#e9e3d8;--paper:#12110f;--paper-hi:#211f1b;--white:#24221e;--muted:#b2a99b;--line:#403b33;--stone:#5b5449;--tapa:#c8b79d;--gold:#c8b79d;--forest:#e9e3d8}
-body.night-reader .flag{background-color:#12110f;border-color:#403b33;filter:brightness(.65)}
-body.night-reader main{background:#12110f;color:#e9e3d8}
-body.night-reader aside{background:#1b1916;border-color:#403b33;color:#e9e3d8}
-body.night-reader aside h2{color:#c8b79d}
-body.night-reader .book{color:#e9e3d8}
-body.night-reader .book:hover,body.night-reader .recent button:hover{background:#302c26;color:#fff}
-body.night-reader .book[aria-current=true]{background:#e9e3d8;color:#1d1a16}
-body.night-reader .book[aria-current=true] em{color:#55493d}
-body.night-reader .recent button{color:#d4c7b2}
-body.night-reader .tabs button{background:#24221e;border-color:#514a40;color:#c9c0b3}
-body.night-reader .tabs button[aria-pressed=true],body.night-reader .chapters button[aria-current=true]{background:#e9e3d8;border-color:#e9e3d8;color:#1d1a16}
-body.night-reader .chapters{border-color:#403b33}
-body.night-reader .chapters button,body.night-reader .pager button{background:#24221e;border-color:#494238;color:#e9e3d8}
-body.night-reader .chapters button:hover,body.night-reader .pager button:hover{border-color:#c8b79d}
-body.night-reader .crumb,body.night-reader .pager button span{color:#c8b79d}
-body.night-reader .chapter-title em{color:#c8b79d}
-body.night-reader .sm-name,body.night-reader .endnote{color:#b2a99b}
-body.night-reader .verse{color:#e9e3d8}
-body.night-reader .verse:hover,body.night-reader .verse:target,body.night-reader .verse.marked{background:#292620}
-body.night-reader .verse .n{color:#a69b8a}
-body.night-reader .verse .sm{color:#d1c5b2;border-color:#655b4c}
-body.night-reader .notice,body.night-reader .quick-reference{background:#211f1b;border-color:#494238;color:#d5cdbf}
-body.night-reader .notice b,body.night-reader #quickReferenceMessage{color:#d5cdbf}
-body.night-reader .quick-reference-heading span,body.night-reader .quick-reference label{color:#b2a99b}
-body.night-reader .quick-reference select,body.night-reader .quick-reference input{background:#151411;border-color:#514a40;color:#f3eee5;color-scheme:dark}
-body.night-reader .quick-go{background:#e9e3d8;border-color:#e9e3d8;color:#1d1a16}
-body.night-reader .results .hit{background:#24221e;border-color:#494238;color:#e9e3d8}
-body.night-reader .results .hit b{color:#c8b79d}
-body.night-reader .results .hit mark{background:#685b47;color:#fff}
-body.night-reader footer.site{background:#1b1916;border-color:#403b33}
-body.night-reader footer.site .in,body.night-reader footer.site a{color:#c8c0b3}
-body.night-reader .center p{color:#b2a99b}
-body.night-reader .center code{background:#302c26;color:#e9e3d8}
+/* Reader themes — the Tusi Paʻia ink, tapa, paper and stone palette */
+body.night-reader{
+ color-scheme:dark;
+ --ink:#EFEADF;
+ --tapa:#8A7967;
+ --paper:#1D1A16;
+ --stone:#CDC8BD;
+ --paper-hi:#302A23;
+ --white:#29241F;
+ --muted:#CDC8BD;
+ --line:#55493D;
+ --forest:#EFEADF;
+ --forest2:#CDC8BD;
+ --gold:#CDC8BD;
+ --gold2:#55493D;
+ --rust:#CDC8BD;
+ background:var(--paper);
+ color:var(--ink);
+}
+body.night-reader .flag{background-color:var(--paper);border-color:var(--line);filter:brightness(.72)}
+body.night-reader main{background:var(--paper);color:var(--ink)}
+body.night-reader aside{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader aside h2{color:var(--stone)}
+body.night-reader .book{color:var(--ink)}
+body.night-reader .book:hover,body.night-reader .recent button:hover{background:#3A342C;color:var(--paper)}
+body.night-reader .book[aria-current=true]{background:var(--paper-hi);color:var(--paper)}
+body.night-reader .book[aria-current=true] em{color:var(--stone)}
+body.night-reader .recent button{color:var(--stone)}
+body.night-reader .tabs button{background:#29241F;border-color:var(--line);color:var(--stone)}
+body.night-reader .tabs button[aria-pressed=true],body.night-reader .chapters button[aria-current=true]{background:var(--paper-hi);border-color:var(--stone);color:var(--paper)}
+body.night-reader .chapters{border-color:var(--line)}
+body.night-reader .chapters button,body.night-reader .pager button{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader .chapters button:hover,body.night-reader .pager button:hover{border-color:var(--stone)}
+body.night-reader .crumb,body.night-reader .pager button span{color:var(--stone)}
+body.night-reader .chapter-title em{color:var(--stone)}
+body.night-reader .sm-name,body.night-reader .endnote{color:var(--muted)}
+body.night-reader .verse{color:var(--ink)}
+body.night-reader .verse:hover,body.night-reader .verse:target,body.night-reader .verse.marked{background:#302A23}
+body.night-reader .verse .n{color:var(--stone)}
+body.night-reader .verse .sm{color:var(--paper);border-color:var(--tapa)}
+body.night-reader .notice,body.night-reader .quick-reference{background:#29241F;border-color:var(--line);color:var(--paper)}
+body.night-reader .notice b,body.night-reader #quickReferenceMessage{color:var(--stone)}
+body.night-reader .quick-reference-heading span,body.night-reader .quick-reference label{color:var(--muted)}
+body.night-reader .quick-reference select,body.night-reader .quick-reference input{background:var(--paper);border-color:var(--line);color:var(--ink);color-scheme:dark}
+body.night-reader .quick-go{background:var(--paper-hi);border-color:var(--stone);color:var(--paper)}
+body.night-reader .results .hit{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader .results .hit b{color:var(--stone)}
+body.night-reader .results .hit mark{background:var(--tapa);color:var(--paper)}
+body.night-reader footer.site{background:#29241F;border-color:var(--line)}
+body.night-reader footer.site .in,body.night-reader footer.site a{color:var(--stone)}
+body.night-reader .center p{color:var(--muted)}
+body.night-reader .center code{background:#3A342C;color:var(--paper)}
+body.night-reader .iconbtn{background:#29241F;border-color:var(--line);color:var(--paper)}
+body.night-reader .iconbtn:hover{border-color:var(--stone)}
 #themeBtn{white-space:nowrap}
 @media(max-width:880px){body.night-reader aside{box-shadow:0 20px 40px #0009}#themeBtn{padding:8px 9px}}
 @media(max-width:420px){#themeBtn{padding:8px 7px}.theme-toggle #themeLabel{display:none}}
