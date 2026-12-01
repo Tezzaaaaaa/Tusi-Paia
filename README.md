@@ -84,10 +84,10 @@ The mark represents the **cross** (scripture and faith), **teuila** (Samoa's nat
 
 <table>
 <tr>
-<td align="center"><img src="https://placehold.co/120x64/1D1A16/1D1A16.png" alt="Ink swatch" /><br /><strong>Ink</strong><br /><code>#1D1A16</code></td>
-<td align="center"><img src="https://placehold.co/120x64/55493D/55493D.png" alt="Tapa swatch" /><br /><strong>Tapa</strong><br /><code>#55493D</code></td>
-<td align="center"><img src="https://placehold.co/120x64/EFEADF/EFEADF.png" alt="Paper swatch" /><br /><strong>Paper</strong><br /><code>#EFEADF</code></td>
-<td align="center"><img src="https://placehold.co/120x64/CDC8BD/CDC8BD.png" alt="Stone swatch" /><br /><strong>Stone</strong><br /><code>#CDC8BD</code></td>
+<td bgcolor="#1D1A16" align="center" width="25%"><font color="#EFEADF"><strong>INK</strong><br />#1D1A16</font></td>
+<td bgcolor="#55493D" align="center" width="25%"><font color="#EFEADF"><strong>TAPA</strong><br />#55493D</font></td>
+<td bgcolor="#EFEADF" align="center" width="25%"><strong>PAPER</strong><br />#EFEADF</td>
+<td bgcolor="#CDC8BD" align="center" width="25%"><strong>STONE</strong><br />#CDC8BD</td>
 </tr>
 </table>
 
