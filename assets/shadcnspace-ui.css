@@ -1,0 +1,74 @@
+/* Tusi Paʻia — ShadcnSpace-inspired UI refinement
+   Adapted for the static HTML/CSS/JS architecture; no framework or runtime added. */
+:root{
+ --radius:12px;--surface:var(--white);--surface-muted:var(--paper-hi);
+ --border:var(--line);--shadow-sm:0 1px 2px #1d1a1608;
+ --shadow-md:0 8px 24px #1d1a1610;--focus:0 0 0 3px #55493d25;
+}
+body{-webkit-font-smoothing:antialiased}
+button,a,input{ -webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--focus);border-color:var(--tapa)!important}
+.btn,.iconbtn,.lang,.passage-switch button,.chapters button,.pager button,.tabs button{
+ border-radius:var(--radius);transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease
+}
+.btn{font-weight:600}
+.btn:hover,.iconbtn:hover,.lang:hover,.chapters button:hover,.pager button:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn.primary{background:var(--paper-hi);color:var(--ink);border-color:var(--paper-hi)}
+.btn.primary:hover{background:#fff}
+.btn.ghost{border-color:#ffffff45}
+.btn.dark{border-radius:var(--radius)}
+.card,.history-card,.artifact,.passage,.panel,.translation article,.source-list a,.notice,.commentary,.verse,.results .hit,.pager button,.iconbtn,.search input,.chapters button,.tabs button{
+ border-radius:var(--radius)
+}
+.card,.history-card,.artifact,.passage,.panel,.translation article,.source-list a,.notice,.commentary,.results .hit{
+ box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease
+}
+.card:hover,.history-card:hover,.artifact:hover,.source-list a:hover,.results .hit:hover{transform:translateY(-2px);border-color:#b9afa0;box-shadow:var(--shadow-md)}
+nav a{transition:color .15s ease}
+nav a:hover{text-decoration:none}
+.hero .wrap,.hero-inner{isolation:isolate}
+.hero .verse,.hero-actions .btn,.hero .btn{border-radius:var(--radius)}
+.hero .verse{box-shadow:0 12px 32px #0002;backdrop-filter:blur(8px)}
+.hero-actions .btn,.actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.card,.history-card,.artifact,.passage,.panel,.translation article{padding:clamp(20px,3vw,30px)}
+.card,.history-card,.artifact,.passage,.panel,.translation article{border-color:var(--border)}
+.kicker,.eyebrow,.crumb,.tag,.lab,.langlabel{letter-spacing:.16em}
+.section-head,.head{gap:24px}
+.history-grid,.grid3,.visual-grid,.source-list{gap:16px}
+.history-card,.card{min-height:unset}
+.history-card .date,.card .n{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#e9e2d4;padding:6px 9px}
+.passage-switch button[aria-pressed=true],.tabs button[aria-pressed=true]{box-shadow:var(--shadow-sm)}
+.passage-switch button{border-radius:999px;padding-inline:15px}
+.passage blockquote,.panel q{line-height:1.55}
+.toolbar{gap:10px}
+.iconbtn{min-height:38px;padding:8px 12px;background:var(--surface);border-color:var(--border)}
+.search input{min-height:42px;padding-block:10px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.search input:focus{box-shadow:var(--focus)}
+aside{background:var(--surface-muted)}
+.book{border-radius:9px;transition:background .15s,color .15s}
+.book[aria-current=true]{border-radius:9px}
+.tabs button{border-radius:9px}
+.chapters button{min-height:36px;min-width:36px}
+.chapters button[aria-current=true]{box-shadow:var(--shadow-sm)}
+.notice{border-left-width:3px}
+.verse{padding-top:7px;padding-bottom:7px;transition:background-color .14s}
+.verse .sm{border-color:var(--stone)}
+.verse:target,.marked{background:#e7e1d5}
+.pager button{min-height:60px}
+footer.site,footer{border-top-color:var(--border)}
+@media(max-width:880px){
+ header.top .in{height:64px}
+ .reader{padding-top:24px}
+ .chapters{gap:7px}
+ .toolbar{position:sticky;top:68px;background:var(--paper);padding:8px 0;z-index:4}
+}
+@media(max-width:600px){
+ .hero-actions,.actions{gap:9px}
+ .hero-actions .btn,.actions .btn{width:100%}
+ .passage-switch{gap:6px}
+ .passage-switch button{padding:9px 12px}
+ .pager{gap:8px}
+ .pager button{padding:12px}
+ .iconbtn{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
