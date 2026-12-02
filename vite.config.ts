@@ -7,7 +7,7 @@ export default defineConfig({
     closeBundle(){
       mkdirSync("dist/assets",{recursive:true});
       cpSync("assets","dist/assets",{recursive:true});
-      for(const file of ["bible-kjv.json","bible-samoan.json","manifest.json","sw.js"]) cpSync(file,"dist/"+file);
+      for(const file of ["bible-kjv.json","bible-samoan.json","manifest.json","sw.js","landing.html","bible.html"]) cpSync(file,"dist/"+file);
     }
   }],
   base:"./",
