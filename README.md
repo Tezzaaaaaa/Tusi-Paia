@@ -178,6 +178,14 @@ The bundled editions are public domain. They are separate translations and shoul
 ### Historical accuracy
 Dates are identified as approximate where sources differ. The guide acknowledges the discrepancy in accounts of the early Samoan Bible project (including 1860 and 1862) and distinguishes historical documentation from theological interpretation.
 
+## Interface Layer
+
+`assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
+
+The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on paper or tapa, in Fraunces 600/700 display, Lora 400 body and DM Sans 500 labels, with the mark and the siapō motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
+
+Light and night reading both work from the same block. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
+
 ## Run Locally
 
 This is a static site built with HTML, CSS, and JavaScript. There is no build process or external runtime dependency.
