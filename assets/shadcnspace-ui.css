@@ -122,3 +122,10 @@ footer.site .in{padding-top:26px;padding-bottom:26px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 body.night-reader .card:before,body.night-reader .history-card:before,body.night-reader .artifact:before,body.night-reader .notice:before,body.night-reader .quick-reference:before,body.night-reader .pager button:before,body.night-reader .results .hit:before{opacity:.28}
 body.night-reader :where(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--white);border-color:var(--line);color:var(--ink);color-scheme:dark}
+
+/* Preserve the image-led card layouts while using the shared component tokens. */
+.history-card{padding:0;display:flex;flex-direction:column}
+.artifact{padding:0}
+.history-copy{padding:clamp(20px,2.5vw,28px)}
+body.night-reader .card:before,body.night-reader .history-card:before,body.night-reader .artifact:before,body.night-reader .notice:before,body.night-reader .quick-reference:before,body.night-reader .pager button:before,body.night-reader .results .hit:before{filter:invert(1);opacity:.34}
+@media(max-width:600px){.history-copy{padding:20px}}
