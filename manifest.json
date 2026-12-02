@@ -2,7 +2,7 @@
   "name": "Tusi Paʻia — The Samoan Bible",
   "short_name": "Tusi Paʻia",
   "description": "The Samoan Bible: the complete King James Version and the complete 1887 Samoan Bible side by side, with search, Samoan book names and offline reading.",
-  "start_url": "bible.html",
+  "start_url": "./index.html#reader",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -48,16 +48,12 @@
   ],
   "shortcuts": [
     {
-      "name": "Kenese 1 · Genesis 1",
-      "url": "bible.html#/GEN/1"
+      "name": "Open Bible reader",
+      "url": "./index.html#reader"
     },
     {
-      "name": "Salamo 23 · Psalm 23",
-      "url": "bible.html#/PSA/23"
-    },
-    {
-      "name": "Ioane 3 · John 3",
-      "url": "bible.html#/JHN/3"
+      "name": "Historical guide",
+      "url": "./index.html#guide"
     }
   ]
 }
