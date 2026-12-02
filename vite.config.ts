@@ -1,3 +1,15 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-export default defineConfig({plugins:[react()],base:"./",publicDir:"."});
+import { cpSync, mkdirSync } from "node:fs";
+export default defineConfig({
+  plugins:[react(),{
+    name:"copy-tusi-paia-public-assets",
+    closeBundle(){
+      mkdirSync("dist/assets",{recursive:true});
+      cpSync("assets","dist/assets",{recursive:true});
+      for(const file of ["bible-kjv.json","bible-samoan.json","manifest.json","sw.js"]) cpSync(file,"dist/"+file);
+    }
+  }],
+  base:"./",
+  publicDir:false
+});
