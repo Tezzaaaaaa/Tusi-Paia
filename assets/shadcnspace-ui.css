@@ -191,6 +191,37 @@ h3 { line-height: 1.25; }
 /* card internals */
 .card-title, .card h3, .history-card h3, .artifact h3, .translation h3 { margin: 0 0 0.5rem; }
 
+/* ---------- icons (Lucide) -------------------------------------------- */
+/* All icons are <use> references into assets/icons/lucide-sprite.svg, drawn at
+   the optical size of their context and inheriting currentColor. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke-width: 2;
+  vertical-align: -0.125em;
+  color: currentColor;
+}
+.btn .icon { width: 1.0625rem; height: 1.0625rem; margin-inline-start: -0.125rem; }
+.btn .icon:only-child { margin: 0; }
+.btn .icon + .icon,
+.btn .icon:last-child:not(:only-child) { margin-inline: 0.125rem -0.125rem; }
+.iconbtn .icon,
+.lang .icon { width: 1.125rem; height: 1.125rem; }
+.theme-icon { display: inline-flex; align-items: center; }
+.search .icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.pager .icon { width: 1rem; height: 1rem; }
+
 /* ---------- badge ----------------------------------------------------- */
 .card .n,
 .history-card .date,
@@ -418,6 +449,101 @@ body.night-reader .history-card .date,
 body.night-reader .event time,
 body.night-reader .panel .lab,
 body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone); border-color: var(--line); }
+
+/* ---------- readability: typography and contrast, both themes ---------- */
+/* Measured against WCAG AA: 4.5:1 for body text, 3:1 for large text and UI
+   borders. Values below were failing or sitting just under the threshold. */
+
+/* day: the verse number was 3.57:1 on cream — too dim for an 11px label */
+.verse .n { color: var(--muted-foreground); }
+
+/* day: Samoan reading was set in a fixed green-grey that ignored the tokens */
+.verse .sm { color: color-mix(in srgb, var(--ink) 82%, var(--tapa)); }
+
+/* keep reading measure comfortable and the two languages distinguishable */
+.verses { text-wrap: pretty; }
+.verse .en { color: var(--ink); }
+.verse + .verse { margin-top: 0.125rem; }
+
+/* small caps labels need a touch more weight to stay legible at 10-11px */
+.label, .kicker, .card .n, .history-card .date, .event time, .panel .lab {
+  font-weight: 600;
+}
+
+/* the muted token is the single source for secondary copy; page rules that
+   hard-code their own grey are normalised here so both themes follow it */
+.section-head p, .intro p, .card p, .history-card p, .artifact p,
+.translation p, .note, .caution, .footer-note, .hero-aside, .eyebrow,
+.rail p, .steps p, .samoa p, .facts, .panel small {
+  color: var(--muted-foreground);
+}
+
+/* ink fields keep their own light copy, explicitly */
+.hero p, .hero .facts, .strip p, .strip .rail p, .cta p, .compare .section-head p {
+  color: #D6D0C3;
+}
+.hero .eyebrow, .strip .kicker, .cta .eyebrow { color: var(--paper); opacity: .78; }
+
+/* ---------- readability: night theme ----------------------------------- */
+body.night-reader {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: var(--paper-hi);
+  --accent-foreground: var(--ink);
+  --input: #65594A;
+  --ring: var(--stone);
+  /* borders at 3:1 against the card, so an edge is actually visible in the
+     dark theme instead of dissolving into the panel */
+  --line: #7A6A56;
+  --border: #7A6A56;
+}
+
+/* verse text and numbers in the dark reading pane */
+body.night-reader .verse .n { color: var(--stone); }
+body.night-reader .verse .sm {
+  color: color-mix(in srgb, var(--ink) 88%, var(--stone));
+  border-color: #7A6A56;
+}
+body.night-reader .verse:hover { background: color-mix(in srgb, var(--paper-hi) 70%, transparent); }
+
+/* the search highlight must be legible, not decorative: 3.95:1 was too low
+   for body text, so the mark is inverted instead of tinted */
+body.night-reader .results .hit mark {
+  background: var(--stone);
+  color: #171512;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* category labels sit on cards in the dark theme; keep them above 4.5 */
+body.night-reader .card .n,
+body.night-reader .history-card .date,
+body.night-reader .event time,
+body.night-reader .panel .lab,
+body.night-reader .verse .tag {
+  background: var(--paper-hi);
+  border-color: var(--line);
+  color: #D5C9B7;
+}
+
+/* muted copy must not inherit a light-theme grey on a dark card */
+body.night-reader .card p,
+body.night-reader .history-card p,
+body.night-reader .artifact p,
+body.night-reader .translation p,
+body.night-reader .section-head p,
+body.night-reader .intro p,
+body.night-reader .note,
+body.night-reader .caution {
+  color: var(--muted);
+}
+
+/* preview images sit on dark cards; soften only slightly so captions stay legible */
+body.night-reader .history-photo,
+body.night-reader .artifact-photo { filter: saturate(.9) brightness(.92); }
 
 /* ---------- edge and radius normalisation ------------------------------ */
 /* Page styles set some of these inside font/border shorthands; one grouped
