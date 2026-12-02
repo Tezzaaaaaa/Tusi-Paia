@@ -3,7 +3,6 @@ const CACHE = "tusi-paia-shadcn-v1";
 const CORE = [
   "./index.html",
   "./manifest.json",
-  "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
   "./assets/fonts/fonts.css",
@@ -65,7 +64,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match("./bible.html"));
+        .catch(() => caches.match("./index.html"));
     })
   );
 });
