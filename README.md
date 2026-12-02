@@ -1,121 +1,210 @@
 # Tusi Paʻia
 
-A bilingual (English / Gagana Samoa) Bible reader and historical guide.
+<table>
+<tr><td align="center" bgcolor="#55493D" style="padding:24px">
+  <img src="assets/logo-cream.svg" alt="Tusi Paʻia — The Samoan Bible" width="420" />
+</td></tr>
+</table>
 
-Two parts, one project:
+<p align="center">
+  <strong>A bilingual Bible reader and historical companion to the Samoan Bible.</strong><br />
+  <em>English · Gagana Samoa · Scripture · History · Heritage</em>
+</p>
 
-- **The reader** — `bible.html`, a full bilingual Bible app with the complete King James Version and the complete 1887 Samoan Bible side by side, search in both languages, chapter navigation and offline support.
-- **The guide** — `index.html`, an illustrated historical companion covering manuscripts, translation history and the Samoan Bible story, plus `landing.html` as its landing page.
+<p align="center">
+  <a href="landing.html">Project home</a> ·
+  <a href="bible.html">Read the Bible</a> ·
+  <a href="index.html">Explore the history</a>
+</p>
 
-## The Bible app (`bible.html`)
+---
 
-- **The whole Bible in both languages** — all 66 books, 1,189 chapters and 31,102 verses of the King James Version (`bible-kjv.json`) with the complete 1887 Samoan Bible (`bible-samoan.json`) aligned verse by verse. Both files are bundled, so the app works without a network.
-- **Search** — full-text search across both languages, plus direct reference jumps (`john 3:16`, `1 cor 13`, `sal 23`). Press `/` anywhere to focus search.
-- **Three reading modes** — English + Samoan side by side, Samoan only, or English only. Samoan-only mode sets the Samoan text as the main reading text with the Samoan book names.
-- **Reading controls** — old/new testament browsing with Samoan book names, chapter chips, previous/next chapter, keyboard arrows, four text sizes, and a "jump back in" list of recently opened chapters.
-- **Installable and offline** — `manifest.json` and `sw.js` make it installable as a home-screen app with an app icon, and cache the text for offline reading.
-- **Accessible and responsive** — semantic buttons, `aria-pressed`/`aria-current` states, visible focus, reduced-motion support and a mobile drawer for the book list.
+## Overview
 
-## Brand
+**Tusi Paʻia** brings the King James Version and the 1887 Samoan Bible together in a bilingual reading experience, alongside an illustrated guide to the history of the Bible and its translation into Samoan.
 
-The site follows the official **Tusi Paʻia Brand Board**. The identity is monochrome by default — one ink on paper or tapa — and colour is deliberately absent except where the brand board's siapō motifs appear as neutral texture.
-
-### Mark
-
-A cross rising from an open book, with a teuila (Samoan national flower) bloom at the base — cross for scripture and faith, book for the Bible, teuila for Samoa. Set in ink on paper, or reversed paper-on-ink for the app icon.
-
-### Colour
-
-| Token | Value | Use |
-| --- | --- | --- |
-| Ink | `#1D1A16` | Headlines, body text, dark surfaces |
-| Tapa | `#55493D` | Secondary text, hairline accents |
-| Paper | `#EFEADF` | Page background |
-| Stone | `#CDC8BD` | Rules, chips, dividers |
-
-There is no teal and no red in the system: the earlier placeholder palette is gone, and the Samoa flag strip is now a stone rule.
-
-### Type
-
-Self-hosted under `assets/fonts/` (SIL Open Font License, latin + latin-ext subsets so Samoan macrons render), with `fonts.css` declaring the faces:
-
-- **Display — Fraunces 600/700:** headlines, the wordmark, book titles.
-- **Body — Lora 400:** running text and all scripture, tuned for long reading.
-- **Label — DM Sans 500:** caps with wide tracking, for eyebrows, crumbs and controls.
-
-The wordmark in `assets/logo.svg` is not an image of the type — it is the Fraunces outlines converted to vector paths, so it stays sharp at any size and matches the brand board's setting.
-
-### Assets
-
-| File | Use |
+| Experience | Description |
 | --- | --- |
-| `assets/logo.svg` | Stacked lockup — mark, wordmark, "The Samoan Bible" |
-| `assets/logo-horizontal.svg` | Horizontal lockup for headers and narrow spaces |
-| `assets/mark-ink.svg` | Mark alone, ink on transparent |
-| `assets/app-icon.svg` | App icon, paper mark on ink |
-| `assets/app-icon-light.svg` | App icon, ink mark on paper |
-| `assets/favicon.svg` | Vector favicon |
-| `assets/icon-1024/512/192.png`, `assets/icon-maskable-*.png`, `assets/apple-touch-180.png` | Raster icons derived from the vectors |
-| `assets/favicon.ico`, `favicon-32.png`, `favicon-64.png` | Browser tab icons |
-| `assets/social-card.png` | 1200×630 link preview |
+| **Bible Reader** | Read the complete English and Samoan texts, search either language, navigate by book and chapter, and continue reading offline. |
+| **Historical Guide** | Explore scripture, manuscripts, translation, and the Samoan Bible through illustrations, timelines, and comparisons. |
 
-### Siapō motifs
+## Features
 
-The board's six siapō patterns live in `assets/motifs/`, rebuilt as seamless tiling geometry rather than bitmap crops, so they stay crisp at any size and can be repeated by CSS. Each has an ink version for paper and a `-paper` twin for use on ink fields.
+### Bible Reader
+- **Complete Bible:** all 66 books, 1,189 chapters and 31,102 verses of the King James Version, alongside the 1887 Samoan Bible.
+- **Bilingual reading:** English and Samoan side by side, or either language on its own.
+- **Search:** full-text search in both languages and direct scripture references (for example, `John 3:16`, `1 Cor 13`, or `Sal 23`).
+- **Reading navigation:** testament and book browsing, chapter navigation, keyboard shortcuts, four text sizes, and recently opened chapters.
+- **Offline access:** bundled scripture text and service-worker caching.
+- **Installable:** add the reader to your device's home screen.
+- **Responsive and accessible:** mobile navigation, semantic controls, visible focus, and reduced-motion support.
 
-| File | Pattern | Where it is used |
+### Historical Guide
+- An illustrated timeline of scripture, manuscripts, translation, printing, and major milestones.
+- Visual explanations of scrolls and codices.
+- English–Samoan passage comparisons with translation notes.
+- The history of the Samoan Bible, including the London Missionary Society's translation work, early editions, revisions, and later translation efforts.
+- An introduction to differences between Jewish, Protestant, Catholic, and Eastern Orthodox biblical canons.
+- References to scholarly, museum, university-library, and Bible Society sources.
+
+## Project Pages
+
+| File | Purpose |
+| --- | --- |
+| [`landing.html`](landing.html) | Project landing page |
+| [`bible.html`](bible.html) | Bilingual Bible reader |
+| [`index.html`](index.html) | Illustrated historical guide |
+| [`bible-kjv.json`](bible-kjv.json) | King James Version text |
+| [`bible-samoan.json`](bible-samoan.json) | 1887 Samoan Bible text |
+
+---
+
+## Official Identity
+
+The visual identity is based on the official **Tusi Paʻia Brand Board**: a monochromatic system inspired by ink, paper, and Samoan siapō. Use the supplied marks and patterns as the source artwork—do not redraw, distort, recolour, or add effects.
+
+### Official Marks
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="assets/tusi-paia-mark-ink.svg" alt="Official ink Tusi Paʻia mark" width="160" /><br />
+<strong>Ink mark</strong><br />
+<sub>For light/paper surfaces</sub>
+</td>
+<td align="center" width="50%">
+<img src="assets/tusi-paia-mark-cream.svg" alt="Official cream Tusi Paʻia mark" width="160" /><br />
+<strong>Cream mark</strong><br />
+<sub>For dark/ink surfaces</sub>
+</td>
+</tr>
+</table>
+
+The mark represents the **cross** (scripture and faith), **teuila** (Samoa's national flower), and **open book** (the Bible). The official vector files preserve the cut-out/negative-space construction and are scalable without loss.
+
+### Colour Palette
+
+<table>
+<tr>
+<td bgcolor="#1D1A16" align="center" width="25%"><font color="#EFEADF"><strong>INK</strong><br />#1D1A16</font></td>
+<td bgcolor="#55493D" align="center" width="25%"><font color="#EFEADF"><strong>TAPA</strong><br />#55493D</font></td>
+<td bgcolor="#EFEADF" align="center" width="25%"><strong>PAPER</strong><br />#EFEADF</td>
+<td bgcolor="#CDC8BD" align="center" width="25%"><strong>STONE</strong><br />#CDC8BD</td>
+</tr>
+</table>
+
+| Token | Hex | Use |
 | --- | --- | --- |
-| `siao-band-tile.svg` | Triangle with dot | The 20px band across the top of all three pages |
-| `siao-rule.svg` | Line and diamond | Divider between major sections on the home and guide pages |
-| `siao-pinwheel.svg` | Four-blade pinwheel | Faint 4–5% tint inside the dark timeline and comparison panels |
-| `siao-rosette.svg` | Four-petal rosette | Watermark behind the Samoan story section |
-| `siao-zigzag.svg` | Interlocking chevrons | Hairline at the top edge of the closing panel |
-| `siao-grid.svg` | Fine lattice | Hairline above the footer |
+| Ink | `#1D1A16` | Headlines, text, dark surfaces |
+| Tapa | `#55493D` | Secondary text and accents |
+| Paper | `#EFEADF` | Main background |
+| Stone | `#CDC8BD` | Rules, dividers, and UI details |
 
-Following the board's instruction to use them sparingly, each page carries one band, one divider and at most one watermark; the tints sit at 4–7% so they never compete with text.
+**Default:** monochrome, one ink on paper or tapa. No teal or red. Keep contrast and negative space intentional.
 
-The mark is vector-traced from the full-resolution artwork, so the outlines are the real drawing rather than a redraw. The teuila's separate petals and lens-shaped centres, the open book's two pages and the slits between them are all preserved as subpaths of one path, so the negative spaces cut through correctly at every size instead of filling in. There is no background rectangle in any file: the mark sits directly on paper or tapa, as the board requires. Every raster is rendered from the vectors.
+### Typography
 
-## What is included in the guide
+Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Latin Extended support for Samoan diacritics.
 
-- A historical timeline covering the Hebrew scriptures, Greek translations, early Christian writings, manuscripts, the Latin Vulgate, printing and major English translation milestones.
-- Illustrated diagrams explaining the difference between scrolls and codices.
-- A side-by-side English and Samoan passage comparison, with selectable examples and translation commentary.
-- A Samoan Bible history section covering the London Missionary Society translation work, early printed portions, complete editions, revisions and contemporary translation work.
-- Context on canon differences between Jewish, Protestant, Catholic and Eastern Orthodox traditions.
-- Links to museum, university-library, scholarly and Bible Society sources.
+- **Fraunces 600/700** — display headlines, wordmark, and book titles.
+- **Lora 400** — scripture and long-form reading.
+- **DM Sans 500** — labels, navigation, and interface controls.
 
-## Accuracy and scope
+### Logo Lockups & App Icons
 
-Dates are approximate where scholarship or catalogues differ. In particular, sources describe different stages of the early Samoan Bible project (translation, printing, complete edition and later revision), so the pages note the 1860/1862 discrepancy rather than presenting a false certainty.
+<p align="center">
+  <img src="assets/logo.svg" alt="Stacked logo" width="300" />
+  &nbsp;&nbsp;
+  <img src="assets/logo-horizontal.svg" alt="Horizontal logo" width="420" />
+</p>
 
-The passage comparison identifies its editions: King James Version (English) and Samoan Edited Old Version (SOV, 2017). The site distinguishes historical evidence from theological interpretation.
+<p align="center">
+  <img src="assets/app-icon.svg" alt="Dark app icon" width="120" />
+  &nbsp;&nbsp;
+  <img src="assets/app-icon-light.svg" alt="Light app icon" width="120" />
+</p>
 
-Both bundled texts are public domain, and they are different translations rather than word-for-word equivalents:
+| Asset | Intended use |
+| --- | --- |
+| `assets/logo.svg` | Primary stacked lockup |
+| `assets/logo-horizontal.svg` | Horizontal lockup for headers and compact spaces |
+| `assets/tusi-paia-mark-ink.svg` | Official ink mark |
+| `assets/tusi-paia-mark-cream.svg` | Official cream mark |
+| `assets/mark-ink.svg` | Existing project mark |
+| `assets/app-icon.svg`, `assets/app-icon-light.svg` | App icon variants |
+| `assets/favicon.svg` | Vector favicon |
+| `assets/social-card.png` | Social/link preview |
+| `assets/motifs/` | Seamless siapō SVG pattern library |
 
-- **English** — King James Version (1769 text). Italicised KJV words appear in [brackets], as printed in the 1769 text.
-- **Samoan** — *O le Tusi Paia* (1887 British and Foreign Bible Society edition, the revision associated with George Pratt). It was digitised from a scan, so the transcription carries the marks of a printed page: OCR paragraph markers and English editorial notes were stripped out, and italics markers were flattened to plain text. Three verses (Job 13:2, Jeremiah 42:2, Hosea 2:2) are printed as part of the preceding verse in that edition and are merged here; the reader says so when a chapter has fewer Samoan verses than English ones.
+### Siapō Motifs
 
-The modern **Samoan Edited Old Version (SOV, 2017)** is in copyright and published by the Bible Society of the South Pacific, so it is not bundled — the history guide quotes two checked SOV verses for comparison, and links to the publisher.
+Six geometric motifs are recreated as seamless SVG tiles and used sparingly—bands, dividers, and subtle watermarks rather than decorative wallpaper.
 
-## Pages
+<p align="center">
+  <img src="assets/motifs/siao-band-tile.svg" alt="Band motif" width="100" />
+  <img src="assets/motifs/siao-rule.svg" alt="Rule motif" width="150" />
+  <img src="assets/motifs/siao-pinwheel-paper.svg" alt="Pinwheel motif" width="100" />
+  <img src="assets/motifs/siao-rosette-paper.svg" alt="Rosette motif" width="100" />
+  <img src="assets/motifs/siao-zigzag-paper.svg" alt="Zigzag motif" width="100" />
+  <img src="assets/motifs/siao-grid-paper.svg" alt="Grid motif" width="100" />
+</p>
 
-- `bible.html` — the bilingual Bible reader app.
-- `bible-kjv.json`, `bible-samoan.json` — the bundled English and Samoan texts.
-- `landing.html` — the project landing page, linking into the reader and the guide.
-- `index.html` — the full historical guide.
+| Pattern | Application |
+| --- | --- |
+| Triangle-and-dot band | Page header band |
+| Line and diamond | Section dividers |
+| Pinwheel | Low-opacity background texture |
+| Rosette | Watermark |
+| Interlocking zigzag | Closing panel detail |
+| Fine lattice | Footer detail |
 
-## Run locally
+**Keep motifs restrained:** one band, one divider, and at most one watermark per page; low-opacity textures must never compete with scripture or body text.
 
-Open `index.html` for the guide, but serve the folder over HTTP for the reader (browsers block `fetch` of the bundled text on `file://` pages):
+---
 
-```sh
+## Text Editions & Editorial Notes
+
+### English
+**King James Version (1769 text).** Italicised words in the source edition are represented in brackets.
+
+### Samoan
+**O le Tusi Paʻia (1887 edition)**, associated with George Pratt and published by the British and Foreign Bible Society. The text was digitised from a scan; OCR artefacts and English editorial notes were removed, and italic styling was flattened to plain text. Three verses—Job 13:2, Jeremiah 42:2, and Hosea 2:2—are printed within the preceding verse in this edition and are merged in the data. The reader flags chapters where Samoan verse counts differ from the KJV.
+
+### Modern Samoan translation
+The **Samoan Edited Old Version (SOV, 2017)** is copyrighted and is not bundled. The guide includes a small number of checked quotations and links to the publisher.
+
+The bundled editions are public domain. They are separate translations and should not be treated as word-for-word equivalents.
+
+### Historical accuracy
+Dates are identified as approximate where sources differ. The guide acknowledges the discrepancy in accounts of the early Samoan Bible project (including 1860 and 1862) and distinguishes historical documentation from theological interpretation.
+
+## Run Locally
+
+This is a static site built with HTML, CSS, and JavaScript. There is no build process or external runtime dependency.
+
+The historical guide can be opened directly. The reader should be served over HTTP because browsers restrict fetching local JSON files from `file://`.
+
+```bash
 python3 -m http.server 8000
-# then open http://localhost:8000/bible.html
 ```
 
-The site uses plain HTML, CSS and JavaScript; it has no build step or external runtime dependencies.
+Then open:
 
-### Bundled text files
+- Reader: http://localhost:8000/bible.html
+- Landing page: http://localhost:8000/landing.html
+- Historical guide: http://localhost:8000/index.html
 
-`bible-kjv.json` and `bible-samoan.json` share one shape: `books` (id, English name, Samoan name, testament, chapter count) and `text`, keyed by book id, then chapter, then a list of `{ "v": verse, "t": "text" }`. Verse numbers are the KJV's, and both files use them, which is what lets the reader align the two languages without a lookup table.
+## Data Format
+
+Both bundled JSON files share the same structure:
+
+- `books`: book ID, English and Samoan names, testament, and chapter count.
+- `text`: scripture organised by book ID, chapter, and verse entries (`v` for verse number, `t` for text).
+
+Verse numbering follows the KJV in both files, enabling the reader to align passages without a separate mapping table.
+
+---
+
+<p align="center">
+  <em>Scripture in two languages. A history carried forward.</em>
+</p>

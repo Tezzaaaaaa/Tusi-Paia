@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EFEADF">
+<meta name="theme-color" content="#1D1A16">
 <title>Tusi Paʻia — Bible reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader. Full King James Version text with Samoan sample verses, search, chapter navigation and offline support.">
 <link rel="manifest" href="manifest.json">
@@ -143,7 +143,157 @@ footer.site a{color:#55493D}
 }
 @media(min-width:881px){.scrim{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.quick-reference{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(90px,.6fr) minmax(90px,.6fr) auto;gap:10px;align-items:end;margin:0 0 22px;padding:18px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.quick-reference-heading{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+.quick-reference-heading strong{font:600 18px var(--display)}
+.quick-reference-heading span{font:11px var(--sans);color:var(--muted)}
+.quick-reference label{display:grid;gap:6px;font:10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.quick-reference select,.quick-reference input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);font:13px var(--sans)}
+.quick-go{min-height:42px;padding:10px 17px;border:1px solid var(--ink);border-radius:var(--radius);background:var(--ink);color:var(--paper);font:600 12px var(--sans);cursor:pointer}
+#quickReferenceMessage{grid-column:1/-1;margin:0;font:11px/1.5 var(--sans);color:var(--muted)}
+#quickReferenceMessage:empty{display:none}
+@media(max-width:600px){.quick-reference{grid-template-columns:1fr 1fr}.quick-reference-heading{display:grid;gap:4px}.quick-reference label:first-of-type{grid-column:1/-1}.quick-go{grid-column:1/-1}}
+
+
+/* Search-led dark header */
+:root{color-scheme:light}
+header.top{background:#1D1A16F5;border-bottom:1px solid #ffffff20;color:#F7F4EC}
+header.top .brand,header.top .brand small{color:#F7F4EC}
+header.top .brand img{filter:brightness(0) invert(1)}
+header.top .iconbtn{background:#292621;border-color:#514b43;color:#F7F4EC}
+header.top .iconbtn:hover{background:#39332b;border-color:#8e806d}
+header.top .search{flex:0 1 min(620px,52vw);width:min(620px,52vw);max-width:620px;margin:0 auto}
+header.top .search input{min-height:48px;padding:13px 48px 13px 46px;border:1px solid #5b554b;border-radius:999px;background:#292621;color:#fff;font:500 15px var(--sans);box-shadow:0 5px 22px #0003;caret-color:#EFEADF}
+header.top .search input::placeholder{color:#c2bbae;opacity:1}
+header.top .search input:focus{background:#302c26;border-color:#d4c7b2;box-shadow:0 0 0 3px #efeadd30,0 8px 28px #0005}
+header.top .search svg{stroke:#d8d0c3;width:18px;height:18px;left:17px}
+header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:#e5ded2}
+@media(max-width:880px){
+ header.top .in{position:relative;gap:9px}
+ header.top .search{flex:1 1 auto;width:auto;min-width:0;margin:0 2px}
+ header.top .search input{min-height:44px;font-size:16px;padding-left:40px;padding-right:12px}
+ header.top .search:focus-within{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;width:auto;max-width:none;margin:0;z-index:80;border-radius:16px;box-shadow:0 0 0 100vmax #090807df}
+ header.top .search:focus-within input{min-height:54px;padding:15px 16px 15px 46px;font-size:16px;background:#292621;color:#fff;border:1px solid #d4c7b2;box-shadow:0 0 0 2px #efeadd25}
+ header.top .search:focus-within svg{left:17px}
+ header.top .search:focus-within kbd{display:none}
+}
+@media(max-width:420px){
+ header.top .in{padding:0 10px;gap:7px}
+ header.top .brand{font-size:14px;gap:6px}
+ header.top .brand img{width:30px;height:30px}
+ header.top .search input{padding-left:34px;font-size:16px}
+ header.top .search svg{left:12px;width:15px;height:15px}
+ header.top .iconbtn{padding:8px}
+}
+
+
+/* Reader themes — the Tusi Paʻia ink, tapa, paper and stone palette */
+body.night-reader{
+ color-scheme:dark;
+ --ink:#EFEADF;
+ --tapa:#8A7967;
+ --paper:#1D1A16;
+ --stone:#CDC8BD;
+ --paper-hi:#302A23;
+ --white:#29241F;
+ --muted:#CDC8BD;
+ --line:#55493D;
+ --forest:#EFEADF;
+ --forest2:#CDC8BD;
+ --gold:#CDC8BD;
+ --gold2:#55493D;
+ --rust:#CDC8BD;
+ background:var(--paper);
+ color:var(--ink);
+}
+body.night-reader .flag{background-color:var(--paper);border-color:var(--line);filter:brightness(.72)}
+body.night-reader main{background:var(--paper);color:var(--ink)}
+body.night-reader aside{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader aside h2{color:var(--stone)}
+body.night-reader .book{color:var(--ink)}
+body.night-reader .book:hover,body.night-reader .recent button:hover{background:#3A342C;color:var(--paper)}
+body.night-reader .book[aria-current=true]{background:var(--paper-hi);color:var(--paper)}
+body.night-reader .book[aria-current=true] em{color:var(--stone)}
+body.night-reader .recent button{color:var(--stone)}
+body.night-reader .tabs button{background:#29241F;border-color:var(--line);color:var(--stone)}
+body.night-reader .tabs button[aria-pressed=true],body.night-reader .chapters button[aria-current=true]{background:var(--paper-hi);border-color:var(--stone);color:var(--paper)}
+body.night-reader .chapters{border-color:var(--line)}
+body.night-reader .chapters button,body.night-reader .pager button{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader .chapters button:hover,body.night-reader .pager button:hover{border-color:var(--stone)}
+body.night-reader .crumb,body.night-reader .pager button span{color:var(--stone)}
+body.night-reader .chapter-title em{color:var(--stone)}
+body.night-reader .sm-name,body.night-reader .endnote{color:var(--muted)}
+body.night-reader .verse{color:var(--ink)}
+body.night-reader .verse:hover,body.night-reader .verse:target,body.night-reader .verse.marked{background:#302A23}
+body.night-reader .verse .n{color:var(--stone)}
+body.night-reader .verse .sm{color:var(--paper);border-color:var(--tapa)}
+body.night-reader .notice,body.night-reader .quick-reference{background:#29241F;border-color:var(--line);color:var(--paper)}
+body.night-reader .notice b,body.night-reader #quickReferenceMessage{color:var(--stone)}
+body.night-reader .quick-reference-heading span,body.night-reader .quick-reference label{color:var(--muted)}
+body.night-reader .quick-reference select,body.night-reader .quick-reference input{background:var(--paper);border-color:var(--line);color:var(--ink);color-scheme:dark}
+body.night-reader .quick-go{background:var(--paper-hi);border-color:var(--stone);color:var(--paper)}
+body.night-reader .results .hit{background:#29241F;border-color:var(--line);color:var(--ink)}
+body.night-reader .results .hit b{color:var(--stone)}
+body.night-reader .results .hit mark{background:var(--tapa);color:var(--paper)}
+body.night-reader footer.site{background:#29241F;border-color:var(--line)}
+body.night-reader footer.site .in,body.night-reader footer.site a{color:var(--stone)}
+body.night-reader .center p{color:var(--muted)}
+body.night-reader .center code{background:#3A342C;color:var(--paper)}
+body.night-reader .iconbtn{background:#29241F;border-color:var(--line);color:var(--paper)}
+body.night-reader .iconbtn:hover{border-color:var(--stone)}
+#themeBtn{white-space:nowrap}
+@media(max-width:880px){body.night-reader aside{box-shadow:0 20px 40px #0009}#themeBtn{padding:8px 9px}}
+@media(max-width:420px){#themeBtn{padding:8px 7px}.theme-toggle #themeLabel{display:none}}
+
+
+/* Day/night typography and contrast corrections */
+.verses{font-size:var(--reading);line-height:1.82}
+.verse .en{font-size:1em;line-height:inherit}
+.verse .sm{font-size:clamp(17px,calc(var(--reading) - 2px),22px);line-height:1.78;color:#4B554D}
+@media(max-width:880px){
+  .verses{line-height:1.78}
+  .verse .sm{font-size:clamp(16px,calc(var(--reading) - 3px),21px);line-height:1.72}
+}
+body.night-reader{
+  --ink:#F1EBDD;
+  --tapa:#C5AE8F;
+  --paper:#171512;
+  --stone:#BEB3A2;
+  --paper-hi:#332D25;
+  --white:#26221D;
+  --muted:#C0B7A9;
+  --line:#51483D;
+  --forest:#F1EBDD;
+  --forest2:#D5C9B7;
+  --gold:#C5AE8F;
+  --gold2:#332D25;
+  --rust:#D5C9B7;
+}
+body.night-reader .book[aria-current=true],
+body.night-reader .tabs button[aria-pressed=true],
+body.night-reader .chapters button[aria-current=true]{
+  background:#514638;color:#FFF8EC;border-color:#8D7961
+}
+body.night-reader .book[aria-current=true] em{color:#E2D5C2}
+body.night-reader .quick-go{background:#514638;border-color:#8D7961;color:#FFF8EC}
+body.night-reader .verse .sm{color:#D9D0C2;border-color:#A58F72}
+body.night-reader .iconbtn,
+body.night-reader .iconbtn[aria-pressed=true]{
+  background:#29241F;border-color:#65594A;color:#F1EBDD
+}
+body.night-reader .iconbtn[aria-pressed=true]{background:#514638;border-color:#A58F72;color:#FFF8EC}
+body.night-reader .chapters button,body.night-reader .pager button{color:#F1EBDD}
+body.night-reader .notice{color:#E7DECF}
+body.night-reader .notice b{color:#F1EBDD}
+body.night-reader .results .hit mark{background:#8D7961;color:#FFF8EC}
+body.night-reader .quick-reference select,
+body.night-reader .quick-reference input{background:#171512;color:#F1EBDD;border-color:#65594A}
+body.night-reader .quick-reference select option{background:#171512;color:#F1EBDD}
+body.night-reader .center code{background:#3A342C;color:#F1EBDD}
+
 </style>
+<link rel="stylesheet" href="assets/shadcnspace-ui.css">
 </head>
 <body>
 <div class="flag"></div>
@@ -166,6 +316,9 @@ footer.site a{color:#55493D}
     </button>
     <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
       <span aria-hidden="true">A⁺</span>
+    </button>
+    <button class="iconbtn theme-toggle" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to night reading mode" title="Switch to night reading mode">
+      <span aria-hidden="true" id="themeIcon">☾</span><span class="lbl" id="themeLabel">Night</span>
     </button>
   </div>
 </header>
@@ -201,6 +354,14 @@ footer.site a{color:#55493D}
 
     <div id="reader" hidden>
       <div class="reader">
+        <form class="quick-reference" id="quickReference" aria-label="Jump directly to a Bible verse">
+          <div class="quick-reference-heading"><strong>Quick verse lookup</strong><span>Go straight to a book, chapter and verse</span></div>
+          <label>Book<select id="quickBook" required aria-label="Bible book"></select></label>
+          <label>Chapter<input id="quickChapter" type="number" min="1" value="1" required aria-label="Chapter number"></label>
+          <label>Verse<input id="quickVerse" type="number" min="1" value="1" required aria-label="Verse number"></label>
+          <button class="quick-go" type="submit">Go to verse →</button>
+          <p id="quickReferenceMessage" role="status" aria-live="polite"></p>
+        </form>
         <div id="searchResults" hidden></div>
         <article id="chapterView">
           <div class="crumb" id="crumb"></div>
@@ -289,6 +450,7 @@ async function boot() {
   // Books come from the English file; the Samoan file uses the same ids and order.
   state.books = state.data.en.books;
   state.books.forEach((b) => { state.bookIndex[b.id] = b; });
+  populateQuickBooks();
   const saved = store.get("langView", "both");
   state.langView = LANG_ORDER.includes(saved) ? saved : "both";
   state.fontStep = store.get("fontStep", 0);
@@ -318,6 +480,47 @@ function parseHash() {
   const ch = Number(m[2]);
   const max = state.bookIndex[m[1]].chapters;
   return { book: m[1], chapter: Math.min(Math.max(ch, 1), max) };
+}
+
+function populateQuickBooks() {
+  const select = $("quickBook");
+  select.textContent = "";
+  state.books.forEach((book) => {
+    const option = el("option", null, book.en + " · " + book.sm);
+    option.value = book.id;
+    select.appendChild(option);
+  });
+  select.value = state.book;
+}
+function jumpToReference(event) {
+  event.preventDefault();
+  const bookId = $("quickBook").value;
+  const chapter = Number($("quickChapter").value);
+  const verse = Number($("quickVerse").value);
+  const book = state.bookIndex[bookId];
+  const message = $("quickReferenceMessage");
+  if (!book || !Number.isInteger(chapter) || chapter < 1 || chapter > book.chapters) {
+    message.textContent = "Choose a valid chapter for this book.";
+    return;
+  }
+  const verses = ((state.data.en.text[bookId] || [])[chapter - 1] || []);
+  if (!Number.isInteger(verse) || verse < 1 || !verses.some((item) => item.v === verse)) {
+    message.textContent = "That verse number is not available in " + book.en + " " + chapter + ".";
+    return;
+  }
+  message.textContent = "";
+  $("q").value = "";
+  state.search = "";
+  openChapter(bookId, chapter);
+  requestAnimationFrame(() => {
+    const target = $("v" + verse);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("marked");
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  });
 }
 
 /* ---------------- library ---------------- */
@@ -607,6 +810,16 @@ function resetSearchInput(clearValue) {
 }
 
 /* ---------------- controls ---------------- */
+function applyReaderTheme() {
+  const night = store.get("readerTheme", "day") === "night";
+  document.body.classList.toggle("night-reader", night);
+  $("themeBtn").setAttribute("aria-pressed", String(night));
+  $("themeBtn").setAttribute("aria-label", night ? "Switch to day reading mode" : "Switch to night reading mode");
+  $("themeBtn").title = night ? "Switch to day reading mode" : "Switch to night reading mode";
+  $("themeIcon").textContent = night ? "☀" : "☾";
+  $("themeLabel").textContent = night ? "Day" : "Night";
+}
+
 function applyFont() {
   const sizes = [20, 22, 24, 26];
   document.documentElement.style.setProperty("--reading", sizes[state.fontStep] + "px");
@@ -644,6 +857,15 @@ function closeMenu() {
 }
 
 function wire() {
+  applyReaderTheme();
+  $("themeBtn").addEventListener("click", () => {
+    const night = !document.body.classList.contains("night-reader");
+    store.set("readerTheme", night ? "night" : "day");
+    applyReaderTheme();
+  });
+  $("quickReference").addEventListener("submit", jumpToReference);
+  $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
+  $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
   $("q").addEventListener("input", onSearchInput);
   $("q").addEventListener("search", onSearchInput);
 
