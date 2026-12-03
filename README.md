@@ -178,6 +178,30 @@ The bundled editions are public domain. They are separate translations and shoul
 ### Historical accuracy
 Dates are identified as approximate where sources differ. The guide acknowledges the discrepancy in accounts of the early Samoan Bible project (including 1860 and 1862) and distinguishes historical documentation from theological interpretation.
 
+## Interface Layer
+
+### Icons
+
+All icons are [Lucide](https://lucide.dev) — `lucide-static` v1.86.0, ISC licensed. They live in one sprite, `assets/icons/lucide-sprite.svg`, and every icon in the site is a reference into it:
+
+```html
+<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg>
+```
+
+Icons inherit `currentColor` and are sized in `em`, so they follow the type and the theme rather than needing separate day and night variants. The sprite is preloaded and cached by the service worker.
+
+### Contrast
+
+Both themes are held to WCAG AA. Body text sits at 4.5:1 or better and UI borders at 3:1, measured against the actual token pairs rather than by eye. The one deliberate exception is decorative motif opacity, which is ornamental and carries no information.
+
+
+
+`assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
+
+The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on paper or tapa, in Fraunces 600/700 display, Lora 400 body and DM Sans 500 labels, with the mark and the siapō motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
+
+Light and night reading both work from the same block. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
+
 ## Run Locally
 
 This is a static site built with HTML, CSS, and JavaScript. There is no build process or external runtime dependency.

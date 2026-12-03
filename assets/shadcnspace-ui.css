@@ -1,131 +1,655 @@
-/* Tusi Paʻia — ShadcnSpace-inspired UI refinement
-   Adapted for the static HTML/CSS/JS architecture; no framework or runtime added. */
-:root{
- --radius:12px;--surface:var(--white);--surface-muted:var(--paper-hi);
- --border:var(--line);--shadow-sm:0 1px 2px #1d1a1608;
- --shadow-md:0 8px 24px #1d1a1610;--focus:0 0 0 3px #55493d25;
-}
-body{-webkit-font-smoothing:antialiased}
-button,a,input{ -webkit-tap-highlight-color:transparent}
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--focus);border-color:var(--tapa)!important}
-.btn,.iconbtn,.lang,.passage-switch button,.chapters button,.pager button,.tabs button{
- border-radius:var(--radius);transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease
-}
-.btn{font-weight:600}
-.btn:hover,.iconbtn:hover,.lang:hover,.chapters button:hover,.pager button:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-.btn.primary{background:var(--paper-hi);color:var(--ink);border-color:var(--paper-hi)}
-.btn.primary:hover{background:#fff}
-.btn.ghost{border-color:#ffffff45}
-.btn.dark{border-radius:var(--radius)}
-.card,.history-card,.artifact,.passage,.panel,.translation article,.source-list a,.notice,.commentary,.verse,.results .hit,.pager button,.iconbtn,.search input,.chapters button,.tabs button{
- border-radius:var(--radius)
-}
-.card,.history-card,.artifact,.passage,.panel,.translation article,.source-list a,.notice,.commentary,.results .hit{
- box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease
-}
-.card:hover,.history-card:hover,.artifact:hover,.source-list a:hover,.results .hit:hover{transform:translateY(-2px);border-color:#b9afa0;box-shadow:var(--shadow-md)}
-nav a{transition:color .15s ease}
-nav a:hover{text-decoration:none}
-.hero .wrap,.hero-inner{isolation:isolate}
-.hero .verse,.hero-actions .btn,.hero .btn{border-radius:var(--radius)}
-.hero .verse{box-shadow:0 12px 32px #0002;backdrop-filter:blur(8px)}
-.hero-actions .btn,.actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.card,.history-card,.artifact,.passage,.panel,.translation article{padding:clamp(20px,3vw,30px)}
-.card,.history-card,.artifact,.passage,.panel,.translation article{border-color:var(--border)}
-.kicker,.eyebrow,.crumb,.tag,.lab,.langlabel{letter-spacing:.16em}
-.section-head,.head{gap:24px}
-.history-grid,.grid3,.visual-grid,.source-list{gap:16px}
-.history-card,.card{min-height:unset}
-.history-card .date,.card .n{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#e9e2d4;padding:6px 9px}
-.passage-switch button[aria-pressed=true],.tabs button[aria-pressed=true]{box-shadow:var(--shadow-sm)}
-.passage-switch button{border-radius:999px;padding-inline:15px}
-.passage blockquote,.panel q{line-height:1.55}
-.toolbar{gap:10px}
-.iconbtn{min-height:38px;padding:8px 12px;background:var(--surface);border-color:var(--border)}
-.search input{min-height:42px;padding-block:10px;background:var(--surface);box-shadow:var(--shadow-sm)}
-.search input:focus{box-shadow:var(--focus)}
-aside{background:var(--surface-muted)}
-.book{border-radius:9px;transition:background .15s,color .15s}
-.book[aria-current=true]{border-radius:9px}
-.tabs button{border-radius:9px}
-.chapters button{min-height:36px;min-width:36px}
-.chapters button[aria-current=true]{box-shadow:var(--shadow-sm)}
-.notice{border-left-width:3px}
-.verse{padding-top:7px;padding-bottom:7px;transition:background-color .14s}
-.verse .sm{border-color:var(--stone)}
-.verse:target,.marked{background:#e7e1d5}
-.pager button{min-height:60px}
-footer.site,footer{border-top-color:var(--border)}
-@media(max-width:880px){
- header.top .in{height:64px}
- .reader{padding-top:24px}
- .chapters{gap:7px}
- .toolbar{position:sticky;top:68px;background:var(--paper);padding:8px 0;z-index:4}
-}
-@media(max-width:600px){
- .hero-actions,.actions{gap:9px}
- .hero-actions .btn,.actions .btn{width:100%}
- .passage-switch{gap:6px}
- .passage-switch button{padding:9px 12px}
- .pager{gap:8px}
- .pager button{padding:12px}
- .iconbtn{padding:8px 10px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+/* ==========================================================================
+   Tusi Paʻia — shadcn/ui interface layer
+   Component anatomy, tokens, radii and states follow shadcn/ui.
+   The skin stays on the brand board: one ink on paper or tapa,
+   Fraunces 600/700 display, Lora 400 body, DM Sans 500 labels.
+   Static CSS only — no framework, no runtime.
+   ========================================================================== */
 
+:root {
+  /* ---- shadcn semantic tokens, mapped onto the board ------------------ */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-hi);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--stone);
+  --secondary-foreground: var(--ink);
+  --accent: #E7E1D3;
+  --accent-foreground: var(--ink);
+  --destructive: #7C2F26;
+  --muted-foreground: var(--muted);
+  --input: #CFC7B7;
+  --ring: var(--tapa);
 
-/* Shared shadcn-style component system */
-:root{--radius-sm:8px;--radius:12px;--radius-lg:16px;--surface:var(--white);--surface-muted:var(--paper-hi);--border:var(--line);--shadow-sm:0 1px 2px #1d1a1608,0 1px 3px #1d1a1608;--shadow-md:0 8px 24px #1d1a1610,0 2px 6px #1d1a1608;--shadow-lg:0 18px 42px #1d1a1618;--focus:0 0 0 3px #55493d2b;--control-height:42px}
-html{scroll-padding-top:88px}
-:where(button,input,select,textarea){font:inherit}
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--tapa)!important;outline-offset:2px;box-shadow:var(--focus)!important}
-:where(button:disabled,[aria-disabled=true]){opacity:.48;cursor:not-allowed;transform:none!important}
-:where(input,select,textarea){accent-color:var(--tapa)}
-:where(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:var(--control-height);border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);padding:9px 12px;font:13px/1.4 var(--sans);transition:border-color .16s,box-shadow .16s,background .16s}
-:where(input,select,textarea)::placeholder{color:var(--muted);opacity:.85}
-:where(input,select,textarea):focus{border-color:var(--tapa);outline:0;box-shadow:var(--focus)}
-:where(button,.btn,.iconbtn,.lang,.quick-go){min-height:var(--control-height);border-radius:var(--radius-sm);transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
-.btn,.quick-go{font-weight:600}
-.btn:active,.iconbtn:active,.lang:active,.quick-go:active{transform:translateY(0)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--tapa);border-color:var(--tapa);color:var(--paper)}
-.btn.ghost{background:transparent;border:1px solid currentColor}
-.iconbtn{background:var(--surface);border:1px solid var(--border);color:var(--ink);font:600 12px var(--sans)}
-.iconbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.card,.history-card,.artifact,.passage,.panel,.translation article,.source-list a,.notice,.commentary,.quick-reference,.timeline-lane,.timeline-image-card,.pager button,.results .hit{border-radius:var(--radius);border-color:var(--border);box-shadow:var(--shadow-sm);position:relative;isolation:isolate}
-.card:before,.history-card:before,.artifact:before,.passage:before,.panel:before,.translation article:before,.source-list a:before,.notice:before,.commentary:before,.quick-reference:before,.timeline-lane:before,.timeline-image-card:before,.pager button:before,.results .hit:before{content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:7px;background:url("motifs/siao-band-tile.svg") repeat-x left top/13px 7px;opacity:.42;pointer-events:none}
-.card:hover,.history-card:hover,.artifact:hover,.source-list a:hover,.results .hit:hover{border-color:var(--tapa);box-shadow:var(--shadow-md);transform:translateY(-2px)}
-.history-card,.artifact{overflow:hidden}
-.history-card .history-copy,.artifact>div{position:relative}
-.section-head,.head{gap:clamp(16px,3vw,28px)}
-:where(.kicker,.eyebrow,.crumb,.tag,.lab,.langlabel){letter-spacing:.15em}
-.toolbar{align-items:center;gap:8px}
-.quick-reference{gap:12px;padding:20px}
-.quick-reference select,.quick-reference input{min-height:var(--control-height)}
-.quick-go{background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:9px 16px}
-.quick-go:hover{background:var(--tapa);border-color:var(--tapa)}
-.notice{border-left:3px solid var(--tapa);padding:16px 18px}
-.pager button{padding:16px;background:var(--surface);text-align:left}
-.pager button:hover{border-color:var(--tapa);box-shadow:var(--shadow-md)}
-.search input{border-radius:999px}
-aside{scrollbar-width:thin;scrollbar-color:var(--stone) transparent}
-.book{min-height:36px}
-.book[aria-current=true]{font-weight:600}
-.tabs button{min-height:38px;border-radius:var(--radius-sm)}
-.chapters button{border-radius:var(--radius-sm);min-height:38px;min-width:38px}
-.chapters button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.verse{border-radius:var(--radius-sm)}
-footer.site .in{padding-top:26px;padding-bottom:26px}
-:where(.map-card,.history-gallery figure){border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-@media(max-width:880px){:root{--control-height:44px}.reader{padding-top:20px}.toolbar{top:66px;gap:7px;padding:9px 0}.quick-reference{padding:16px}}
-@media(max-width:600px){.card,.panel,.passage,.translation article{padding:20px}.quick-reference{gap:10px}.pager button{min-width:0;padding:13px 11px}.history-card:before,.artifact:before{height:6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-body.night-reader .card:before,body.night-reader .history-card:before,body.night-reader .artifact:before,body.night-reader .notice:before,body.night-reader .quick-reference:before,body.night-reader .pager button:before,body.night-reader .results .hit:before{opacity:.28}
-body.night-reader :where(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--white);border-color:var(--line);color:var(--ink);color-scheme:dark}
+  /* ---- radius scale: quiet, not bubbly ------------------------------- */
+  --radius: 0.375rem;
+  --radius-sm: calc(var(--radius) - 0.125rem);
+  --radius-md: calc(var(--radius) - 0.0625rem);
+  --radius-lg: var(--radius);
+  --radius-pill: 999px;
 
-/* Preserve the image-led card layouts while using the shared component tokens. */
-.history-card{padding:0;display:flex;flex-direction:column}
-.artifact{padding:0}
-.history-copy{padding:clamp(20px,2.5vw,28px)}
-body.night-reader .card:before,body.night-reader .history-card:before,body.night-reader .artifact:before,body.night-reader .notice:before,body.night-reader .quick-reference:before,body.night-reader .pager button:before,body.night-reader .results .hit:before{filter:invert(1);opacity:.34}
-@media(max-width:600px){.history-copy{padding:20px}}
+  /* ---- elevation and focus ------------------------------------------- */
+  --shadow-sm: 0 1px 2px 0 rgb(29 26 22 / .05);
+  --shadow-md: 0 4px 12px -2px rgb(29 26 22 / .08), 0 2px 4px -2px rgb(29 26 22 / .05);
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px color-mix(in srgb, var(--ring) 40%, transparent);
+
+  /* ---- spacing rhythm ------------------------------------------------- */
+  --gap: 1rem;
+  --pad-card: 1.5rem;
+}
+
+/* ---------- base ------------------------------------------------------ */
+*, *::before, *::after { border-color: var(--line); }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in srgb, var(--tapa) 22%, transparent); }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+h1, h2, h3, h4, .section-title, .card-title {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 { letter-spacing: -0.045em; line-height: 1.02; }
+h2, .section-title { line-height: 1.08; letter-spacing: -0.03em; }
+h3 { line-height: 1.25; }
+
+/* shadcn "muted-foreground" for supporting copy */
+.section-head p, .intro p, .card p, .history-card p, .artifact p,
+.translation p, .note, .caution, .footer-note {
+  color: var(--muted-foreground);
+}
+
+/* ---------- button ---------------------------------------------------- */
+.btn,
+.iconbtn,
+.lang,
+.passage-switch button,
+.chapters button,
+.pager button,
+.tabs button,
+.quick-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease,
+              box-shadow .14s ease, transform .14s ease;
+}
+.btn:active, .iconbtn:active, .chapters button:active { transform: translateY(0.5px); }
+.btn:hover, .iconbtn:hover, .chapters button:hover, .pager button:hover { transform: none; }
+
+/* primary — solid ink on paper */
+.btn.primary,
+.btn-default {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1.25rem;
+}
+.btn.primary:hover,
+.btn-default:hover { background: color-mix(in srgb, var(--primary) 86%, var(--tapa)); border-color: transparent; }
+
+/* outline */
+.btn:not(.primary):not(.dark):not(.ghost),
+.btn-outline {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+}
+.btn:not(.primary):not(.dark):not(.ghost):hover,
+.btn-outline:hover { background: var(--accent); }
+
+/* secondary */
+.btn-secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: transparent; }
+
+/* dark / inverse */
+.btn.dark {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.625rem 1rem;
+}
+.btn.dark:hover { background: color-mix(in srgb, var(--primary) 86%, var(--tapa)); }
+
+/* ghost — for buttons sitting on an ink field */
+.btn.ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--paper) 32%, transparent);
+  color: var(--paper);
+  padding: 0.75rem 1.25rem;
+}
+.btn.ghost:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
+
+/* small + icon sizes */
+.iconbtn, .lang { min-height: 2.25rem; padding: 0.5rem 0.75rem; background: var(--card); border-color: var(--line); color: var(--ink); }
+.iconbtn:hover, .lang:hover { background: var(--accent); border-color: var(--tapa); }
+
+/* ---------- card ------------------------------------------------------ */
+.card,
+.history-card,
+.artifact,
+.panel,
+.translation article,
+.source-list a,
+.results .hit,
+.quick-reference {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.card,
+.history-card,
+.artifact,
+.panel,
+.translation article,
+.source-list a,
+.results .hit,
+.quick-reference {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .16s ease, border-color .16s ease, transform .16s ease;
+}
+/* padding belongs to the component, not the layer: photo cards bleed their
+   image to the card edge and pad an inner wrapper instead */
+.card,
+.panel,
+.translation article { padding: var(--pad-card); }
+.history-card,
+.artifact { padding: 0; overflow: hidden; }
+.history-copy, .artifact > div { padding: var(--pad-card); }
+.card:hover,
+.history-card:hover,
+.artifact:hover,
+.source-list a:hover,
+.results .hit:hover {
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--tapa) 35%, var(--line));
+  transform: translateY(-1px);
+}
+
+/* card internals */
+.card-title, .card h3, .history-card h3, .artifact h3, .translation h3 { margin: 0 0 0.5rem; }
+
+/* expanded / disclosure states need a visible change, not just an attribute */
+[aria-expanded="true"].iconbtn,
+[aria-expanded="true"].lang {
+  background: var(--accent);
+  border-color: var(--tapa);
+  color: var(--ink);
+}
+
+/* ---------- icons (Lucide) -------------------------------------------- */
+/* All icons are <use> references into assets/icons/lucide-sprite.svg, drawn at
+   the optical size of their context and inheriting currentColor. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke-width: 2;
+  vertical-align: -0.125em;
+  color: currentColor;
+}
+.btn .icon { width: 1.0625rem; height: 1.0625rem; margin-inline-start: -0.125rem; }
+.btn .icon:only-child { margin: 0; }
+.btn .icon + .icon,
+.btn .icon:last-child:not(:only-child) { margin-inline: 0.125rem -0.125rem; }
+/* the reader uses .iconbtn for menu, pager and theme, so icon sizing is scoped there */
+.iconbtn .icon { width: 1.125rem; height: 1.125rem; }
+.pager .icon { width: 1rem; height: 1rem; }
+.iconbtn .icon,
+.lang .icon { width: 1.125rem; height: 1.125rem; }
+.theme-icon { display: inline-flex; align-items: center; }
+.search .icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+/* ---------- badge ----------------------------------------------------- */
+.card .n,
+.history-card .date,
+.event time,
+.panel .lab,
+.verse .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper-hi);
+  padding: 0.1875rem 0.5625rem;
+  font-family: var(--sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tapa);
+}
+.badge-solid { background: var(--primary); border-color: transparent; color: var(--primary-foreground); }
+
+/* ---------- input / search -------------------------------------------- */
+.search input,
+.quick-reference input,
+.quick-reference select {
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  transition: border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+}
+.search input:focus,
+.quick-reference input:focus,
+.quick-reference select:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 16%, transparent);
+}
+.search kbd { border-radius: var(--radius-sm); font-family: var(--sans); }
+
+/* ---------- tabs ------------------------------------------------------ */
+.tabs { gap: 0.1875rem; padding: 0.1875rem; background: var(--accent); border-radius: var(--radius-md); border: 0; }
+.tabs button {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+  padding: 0.4375rem 0.5rem;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"],
+.tabs button[aria-selected="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- chapter + pager buttons ----------------------------------- */
+.chapters button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  background: var(--card);
+  border-color: var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--tapa);
+  font-size: 0.8125rem;
+}
+.chapters button:hover { background: var(--accent); }
+.chapters button[aria-current="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-sm);
+}
+.pager button {
+  min-height: 3.5rem;
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--ink);
+  justify-content: flex-start;
+  text-align: left;
+}
+.pager button:hover { background: var(--accent); }
+
+/* ---------- sidebar rows ---------------------------------------------- */
+.book {
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  padding: 0.5rem 0.625rem;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.book:hover { background: var(--accent); }
+.book[aria-current="true"] {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+aside:not(.top) { background: var(--paper-hi); }
+
+/* ---------- verse ----------------------------------------------------- */
+/* Deliberately low specificity: bible.html styles verse rows, including in the
+   night theme, and this layer only supplies the number treatment. */
+:where(.verse) { border-radius: var(--radius-sm); }
+:where(.verse):target, :where(.verse).marked { background: var(--accent); }
+.verse .n {
+  display: inline-block;
+  min-width: 1.6em;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  vertical-align: 0.15em;
+}
+
+/* ---------- alert / notice -------------------------------------------- */
+.notice,
+.commentary {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tapa);
+  border-radius: var(--radius-md);
+  background: var(--paper-hi);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--tapa);
+}
+.caution {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tapa);
+  border-radius: var(--radius-md);
+  background: var(--paper-hi);
+}
+.commentary .label, .caution .label { letter-spacing: 0.16em; }
+
+/* ---------- quick reference panel ------------------------------------- */
+:where(.quick-reference) { background: var(--card); }
+.quick-reference label { font-family: var(--sans); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+.quick-go {
+  min-height: 2.625rem;
+  padding: 0.625rem 1rem;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+.quick-go:hover { background: color-mix(in srgb, var(--primary) 86%, var(--tapa)); }
+
+/* ---------- ink field ------------------------------------------------- */
+/* Panels on the ink ground use their own border tone: the tapa hairline is
+   only 2:1 against ink, so edges there move to a tone that clears 3:1. */
+.hero, .compare, .strip, .cta, footer, footer.site, footer:not(.site) {
+  --card: #2A251F;
+  --card-foreground: var(--paper);
+  --line: #7A6852;
+  --border: #7A6852;
+  color-scheme: dark;
+}
+.hero .btn.primary, .cta .btn.primary, .strip .btn.primary { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.hero .btn.primary:hover, .cta .btn.primary:hover { background: #F7F4EC; border-color: #F7F4EC; }
+
+/* keep the ink fields' own text colours */
+.hero p, .compare .section-head p, .strip .head p, .cta p { color: #D6D0C3; }
+.hero h1 em { color: var(--paper); }
+
+/* ---------- footer ---------------------------------------------------- */
+footer .foot, footer.site .in {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+footer b { letter-spacing: 0.14em; }
+footer a:hover { color: var(--paper); }
+
+/* ---------- dark header (bible.html) ---------------------------------- */
+header.top {
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+header.top .iconbtn {
+  background: #292621;
+  border-color: #514b43;
+  color: #F7F4EC;
+}
+header.top .iconbtn:hover { background: #39332b; border-color: #8e806d; }
+header.top .search input { border-radius: var(--radius-pill); }
+
+/* ---------- night reader ---------------------------------------------- */
+/* body.night-reader redefines the brand primitives; these declarations sit on
+   the same element so the derived tokens pick the dark values up directly. */
+body.night-reader {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--stone);
+  --secondary-foreground: var(--paper);
+  --accent: var(--paper-hi);
+  --accent-foreground: var(--ink);
+  --input: #5C5348;
+  --ring: var(--stone);
+  --border: var(--line);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .25);
+  --shadow-md: 0 6px 18px -4px rgb(0 0 0 / .35);
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px color-mix(in srgb, var(--ring) 35%, transparent);
+}
+body.night-reader .card,
+body.night-reader .history-card,
+body.night-reader .artifact,
+body.night-reader .panel,
+body.night-reader .translation article,
+body.night-reader .source-list a,
+body.night-reader .results .hit,
+body.night-reader .quick-reference {
+  background: var(--white);
+  border-color: var(--line);
+}
+body.night-reader .tabs { background: #2A251F; }
+body.night-reader .tabs button[aria-pressed="true"] { background: var(--paper-hi); color: var(--ink); }
+body.night-reader .chapters button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+body.night-reader .card .n,
+body.night-reader .history-card .date,
+body.night-reader .event time,
+body.night-reader .panel .lab,
+body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone); border-color: var(--line); }
+
+/* ---------- readability: typography and contrast, both themes ---------- */
+/* Measured against WCAG AA: 4.5:1 for body text, 3:1 for large text and UI
+   borders. Values below were failing or sitting just under the threshold. */
+
+/* day: the verse number was 3.57:1 on cream — too dim for an 11px label */
+.verse .n { color: var(--muted-foreground); }
+
+/* day: Samoan reading was set in a fixed green-grey that ignored the tokens */
+.verse .sm { color: color-mix(in srgb, var(--ink) 82%, var(--tapa)); }
+
+/* keep reading measure comfortable and the two languages distinguishable */
+.verses { text-wrap: pretty; }
+.verse .en { color: var(--ink); }
+.verse + .verse { margin-top: 0.125rem; }
+
+/* small caps labels need a touch more weight to stay legible at 10-11px */
+.label, .kicker, .card .n, .history-card .date, .event time, .panel .lab {
+  font-weight: 600;
+}
+
+/* the muted token is the single source for secondary copy; page rules that
+   hard-code their own grey are normalised here so both themes follow it */
+.section-head p, .intro p, .card p, .history-card p, .artifact p,
+.translation p, .note, .caution, .footer-note, .hero-aside, .eyebrow,
+.rail p, .steps p, .samoa p, .facts, .panel small {
+  color: var(--muted-foreground);
+}
+
+/* ink fields keep their own light copy, explicitly */
+.hero p, .hero .facts, .strip p, .strip .rail p, .cta p, .compare .section-head p {
+  color: #D6D0C3;
+}
+.on-ink .eyebrow, .on-ink .kicker,
+.hero .eyebrow, .strip .kicker, .cta .eyebrow { color: var(--paper); opacity: .78; }
+
+/* English shown in place of a missing Samoan witness: mark it as a fallback so
+   a reader can tell the languages apart at a glance */
+.verse .en.fallback {
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+/* ---------- readability: light theme edges ----------------------------- */
+/* A panel border is UI, not decoration: WCAG asks 3:1. The board's stone
+   hairline (#D6D0C3) measures 1.4:1 on a card, so cards read as floating text
+   blocks with no edge. Border and input tokens move to a tone that clears the
+   threshold on paper, card and tint while staying in the board's family. */
+:root {
+  --border: #8F8470;
+  --input: #8F8470;
+}
+
+/* ---------- readability: night theme ----------------------------------- */
+body.night-reader {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: var(--paper-hi);
+  --accent-foreground: var(--ink);
+  --input: #65594A;
+  --ring: var(--stone);
+  /* borders at 3:1 against the card, so an edge is actually visible in the
+     dark theme instead of dissolving into the panel */
+  --line: #7A6A56;
+  --border: #7A6A56;
+}
+
+/* verse text and numbers in the dark reading pane */
+body.night-reader .verse .n { color: var(--stone); }
+body.night-reader .verse .sm {
+  color: color-mix(in srgb, var(--ink) 88%, var(--stone));
+  border-color: #7A6A56;
+}
+body.night-reader .verse:hover { background: color-mix(in srgb, var(--paper-hi) 70%, transparent); }
+
+/* the search highlight must be legible, not decorative: 3.95:1 was too low
+   for body text, so the mark is inverted instead of tinted */
+body.night-reader .results .hit mark {
+  background: var(--stone);
+  color: #171512;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* category labels sit on cards in the dark theme; keep them above 4.5 */
+body.night-reader .card .n,
+body.night-reader .history-card .date,
+body.night-reader .event time,
+body.night-reader .panel .lab,
+body.night-reader .verse .tag {
+  background: var(--paper-hi);
+  border-color: var(--line);
+  color: #D5C9B7;
+}
+
+/* muted copy must not inherit a light-theme grey on a dark card */
+body.night-reader .card p,
+body.night-reader .history-card p,
+body.night-reader .artifact p,
+body.night-reader .translation p,
+body.night-reader .section-head p,
+body.night-reader .intro p,
+body.night-reader .note,
+body.night-reader .caution {
+  color: var(--muted);
+}
+
+/* preview images sit on dark cards; soften only slightly so captions stay legible */
+body.night-reader .history-photo,
+body.night-reader .artifact-photo { filter: saturate(.9) brightness(.92); }
+
+/* ---------- edge and radius normalisation ------------------------------ */
+/* Page styles set some of these inside font/border shorthands; one grouped
+   declaration here keeps the shadcn radius scale authoritative. */
+.btn,
+.iconbtn,
+.lang,
+.quick-go,
+.notice,
+.commentary,
+.caution,
+.results .hit,
+.source-list a,
+.panel,
+.translation article,
+.tabs button,
+.book,
+.chapters button,
+.pager button,
+.verse,
+.quick-reference {
+  --r: var(--radius-md);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+.card,
+.history-card,
+.artifact { --r: var(--radius-lg); }
+.card,
+.history-card,
+.artifact,
+.quick-reference {
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+.quick-reference { --r: var(--radius-lg); }
+.search input,
+input[type="search"] {
+  --r: var(--radius-pill);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+input, select, textarea {
+  --r: var(--radius-md);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+
+/* ---------- responsive ------------------------------------------------ */
+@media (max-width: 900px) {
+  :root { --pad-card: 1.25rem; }
+  .btn, .iconbtn, .lang, .quick-go { min-height: 2.75rem; }
+  .chapters button { min-width: 2.75rem; min-height: 2.75rem; }
+  .tabs-trigger { height: 2.25rem; }
+}
+@media (max-width: 480px) {
+  .btn { font-size: 0.8125rem; padding-inline: 1rem; }
+  .btn .icon { width: 1rem; height: 1rem; }
+  .verses { --reading: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
