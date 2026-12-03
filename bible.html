@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1D1A16">
 <title>Tusi Paʻia — Bible reader</title>
-<meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader. Full King James Version text with Samoan sample verses, search, chapter navigation and offline support.">
+<meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader: the complete King James Version and the complete 1887 Samoan Bible side by side, with search in both languages, chapter navigation, three reading modes, a night theme and offline support.">
+<meta property="og:title" content="Tusi Paʻia — Bible reader">
+<meta property="og:description" content="The complete King James Version and the complete 1887 Samoan Bible side by side. Search in both languages, read offline.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/social-card.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -17,7 +21,7 @@
 <style>
 :root{color-scheme:light;--ink:#1D1A16;--tapa:#55493D;--paper:#EFEADF;--stone:#CDC8BD;--paper-hi:#F5F2E8;
 --forest:#1D1A16;--forest2:#3A342C;--gold:#55493D;--gold2:#EFEADF;--rust:#1D1A16;--white:#F7F4EC;
---muted:#6B6157;--line:#D6D0C3;--serif:'Lora',Georgia,'Times New Roman',serif;
+--muted:#6B6157;--line:#8F8470;--serif:'Lora',Georgia,'Times New Roman',serif;
 --display:'Fraunces','Lora',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -363,7 +367,7 @@ body.night-reader .center code{background:#3A342C;color:#F1EBDD}
           <button class="quick-go" type="submit">Go to verse<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></button>
           <p id="quickReferenceMessage" role="status" aria-live="polite"></p>
         </form>
-        <div id="searchResults" hidden></div>
+        <div class="results" id="searchResults" role="region" aria-label="Search results" hidden></div>
         <article id="chapterView">
           <div class="crumb" id="crumb"></div>
           <h1 class="chapter-title" id="chapterTitle" tabindex="-1"></h1>

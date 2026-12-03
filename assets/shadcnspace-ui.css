@@ -175,9 +175,16 @@ h3 { line-height: 1.25; }
 .results .hit,
 .quick-reference {
   box-shadow: var(--shadow-sm);
-  padding: var(--pad-card);
   transition: box-shadow .16s ease, border-color .16s ease, transform .16s ease;
 }
+/* padding belongs to the component, not the layer: photo cards bleed their
+   image to the card edge and pad an inner wrapper instead */
+.card,
+.panel,
+.translation article { padding: var(--pad-card); }
+.history-card,
+.artifact { padding: 0; overflow: hidden; }
+.history-copy, .artifact > div { padding: var(--pad-card); }
 .card:hover,
 .history-card:hover,
 .artifact:hover,
@@ -190,6 +197,14 @@ h3 { line-height: 1.25; }
 
 /* card internals */
 .card-title, .card h3, .history-card h3, .artifact h3, .translation h3 { margin: 0 0 0.5rem; }
+
+/* expanded / disclosure states need a visible change, not just an attribute */
+[aria-expanded="true"].iconbtn,
+[aria-expanded="true"].lang {
+  background: var(--accent);
+  border-color: var(--tapa);
+  color: var(--ink);
+}
 
 /* ---------- icons (Lucide) -------------------------------------------- */
 /* All icons are <use> references into assets/icons/lucide-sprite.svg, drawn at
@@ -207,6 +222,9 @@ h3 { line-height: 1.25; }
 .btn .icon:only-child { margin: 0; }
 .btn .icon + .icon,
 .btn .icon:last-child:not(:only-child) { margin-inline: 0.125rem -0.125rem; }
+/* the reader uses .iconbtn for menu, pager and theme, so icon sizing is scoped there */
+.iconbtn .icon { width: 1.125rem; height: 1.125rem; }
+.pager .icon { width: 1rem; height: 1rem; }
 .iconbtn .icon,
 .lang .icon { width: 1.125rem; height: 1.125rem; }
 .theme-icon { display: inline-flex; align-items: center; }
@@ -220,7 +238,6 @@ h3 { line-height: 1.25; }
   color: var(--muted-foreground);
   pointer-events: none;
 }
-.pager .icon { width: 1rem; height: 1rem; }
 
 /* ---------- badge ----------------------------------------------------- */
 .card .n,
@@ -375,10 +392,13 @@ aside:not(.top) { background: var(--paper-hi); }
 .quick-go:hover { background: color-mix(in srgb, var(--primary) 86%, var(--tapa)); }
 
 /* ---------- ink field ------------------------------------------------- */
+/* Panels on the ink ground use their own border tone: the tapa hairline is
+   only 2:1 against ink, so edges there move to a tone that clears 3:1. */
 .hero, .compare, .strip, .cta, footer, footer.site, footer:not(.site) {
   --card: #2A251F;
   --card-foreground: var(--paper);
-  --line: #55493D;
+  --line: #7A6852;
+  --border: #7A6852;
   color-scheme: dark;
 }
 .hero .btn.primary, .cta .btn.primary, .strip .btn.primary { background: var(--paper); border-color: var(--paper); color: var(--ink); }
@@ -482,7 +502,25 @@ body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone)
 .hero p, .hero .facts, .strip p, .strip .rail p, .cta p, .compare .section-head p {
   color: #D6D0C3;
 }
+.on-ink .eyebrow, .on-ink .kicker,
 .hero .eyebrow, .strip .kicker, .cta .eyebrow { color: var(--paper); opacity: .78; }
+
+/* English shown in place of a missing Samoan witness: mark it as a fallback so
+   a reader can tell the languages apart at a glance */
+.verse .en.fallback {
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+/* ---------- readability: light theme edges ----------------------------- */
+/* A panel border is UI, not decoration: WCAG asks 3:1. The board's stone
+   hairline (#D6D0C3) measures 1.4:1 on a card, so cards read as floating text
+   blocks with no edge. Border and input tokens move to a tone that clears the
+   threshold on paper, card and tint while staying in the board's family. */
+:root {
+  --border: #8F8470;
+  --input: #8F8470;
+}
 
 /* ---------- readability: night theme ----------------------------------- */
 body.night-reader {
@@ -551,9 +589,6 @@ body.night-reader .artifact-photo { filter: saturate(.9) brightness(.92); }
 .btn,
 .iconbtn,
 .lang,
-.tabs,
-.chapters button,
-.pager button,
 .quick-go,
 .notice,
 .commentary,
@@ -561,27 +596,59 @@ body.night-reader .artifact-photo { filter: saturate(.9) brightness(.92); }
 .results .hit,
 .source-list a,
 .panel,
-.translation article {
-  border-radius: var(--radius-md);
-}
-.btn.primary,
-.btn.dark,
-.btn.ghost,
-.btn-outline { border-radius: var(--radius-md); }
-.card,
-.history-card,
-.artifact,
-.quick-reference { border-radius: var(--radius-lg); }
+.translation article,
 .tabs button,
 .book,
 .chapters button,
-.verse { border-radius: var(--radius-sm); }
-.search input { border-radius: var(--radius-pill); }
-input, select, textarea { border-radius: var(--radius-md); }
+.pager button,
+.verse,
+.quick-reference {
+  --r: var(--radius-md);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+.card,
+.history-card,
+.artifact { --r: var(--radius-lg); }
+.card,
+.history-card,
+.artifact,
+.quick-reference {
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+.quick-reference { --r: var(--radius-lg); }
+.search input,
+input[type="search"] {
+  --r: var(--radius-pill);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+input, select, textarea {
+  --r: var(--radius-md);
+  border-top-left-radius: var(--r);
+  border-top-right-radius: var(--r);
+  border-bottom-right-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
 
 /* ---------- responsive ------------------------------------------------ */
 @media (max-width: 900px) {
   :root { --pad-card: 1.25rem; }
+  .btn, .iconbtn, .lang, .quick-go { min-height: 2.75rem; }
+  .chapters button { min-width: 2.75rem; min-height: 2.75rem; }
+  .tabs-trigger { height: 2.25rem; }
+}
+@media (max-width: 480px) {
+  .btn { font-size: 0.8125rem; padding-inline: 1rem; }
+  .btn .icon { width: 1rem; height: 1rem; }
+  .verses { --reading: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
