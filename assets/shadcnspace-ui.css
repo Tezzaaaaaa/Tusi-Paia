@@ -1628,3 +1628,105 @@ footer a:hover, footer.site a:hover { color: #F4B36A; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* History guide: compact native disclosures */
+.history-fold, .history-fold-card, .history-gallery-disclosure, .map-disclosure {
+  min-width: 0;
+}
+.history-fold > summary,
+.history-fold-card > summary,
+.history-gallery-disclosure > summary,
+.map-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3.25rem;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--foreground);
+}
+.history-fold > summary::-webkit-details-marker,
+.history-fold-card > summary::-webkit-details-marker,
+.history-gallery-disclosure > summary::-webkit-details-marker,
+.map-disclosure > summary::-webkit-details-marker { display: none; }
+.history-fold > summary::after,
+.history-fold-card > summary::after,
+.history-gallery-disclosure > summary::after,
+.map-disclosure > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font: 500 1.2rem/1 var(--tp-body, Georgia, serif);
+}
+.history-fold[open] > summary::after,
+.history-fold-card[open] > summary::after,
+.history-gallery-disclosure[open] > summary::after,
+.map-disclosure[open] > summary::after { content: "−"; }
+.history-fold > summary h3,
+.history-fold-card > summary h4 {
+  margin: 0;
+  color: var(--foreground);
+  font: 600 1rem/1.35 var(--tp-display, Georgia, serif);
+}
+.history-fold > summary .date,
+.history-fold > summary time,
+.history-fold-card > summary time {
+  flex: 0 0 auto;
+}
+.history-fold .fold-hint,
+.history-fold-card .fold-hint {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font: 11px/1.4 var(--tp-body, Georgia, serif);
+  white-space: nowrap;
+}
+.history-fold[open] .fold-hint,
+.history-fold-card[open] .fold-hint { display: none; }
+.history-fold-content { padding: 0 1rem 1rem; }
+.history-fold-content img {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  margin-bottom: .85rem;
+}
+.history-fold-content p, .history-fold > p {
+  margin: .25rem 0 0;
+  color: var(--muted-foreground);
+  font: 13px/1.7 var(--tp-body, Georgia, serif);
+}
+.history-grid .history-fold { display: block; min-height: 0; }
+.history-grid .history-fold > summary { display: grid; gap: .55rem; align-content: start; min-height: 118px; }
+.history-grid .history-fold > summary h3 { font-size: 1.1rem; }
+.history-grid .history-fold .fold-hint { margin-left: 0; }
+.history-grid .history-fold-content { padding-top: 0; }
+.timeline .event { display: block; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.timeline .event > summary { flex-wrap: wrap; }
+.timeline .event > summary h3 { flex: 1 1 220px; font-size: 1rem; }
+.timeline .event > p { padding: 0 1rem 1rem; }
+.timeline-lane .history-fold-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.timeline-lane .history-fold-card > summary { display: grid; gap: .45rem; align-content: start; min-height: 112px; }
+.timeline-lane .history-fold-card > summary h4 { font-size: 1rem; }
+.timeline-lane .history-fold-card .fold-hint { margin-left: 0; }
+.timeline-lane .history-fold-content { padding: 0 1rem 1rem; }
+.timeline-lane .history-fold-content img { max-height: 150px; border-radius: var(--radius-sm); }
+.history-gallery-disclosure, .map-disclosure {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.history-gallery-disclosure > summary, .map-disclosure > summary {
+  font: 600 14px/1.4 var(--tp-body, Georgia, serif);
+}
+.history-gallery-disclosure .history-gallery { margin: 0; padding: 0 1rem 1rem; }
+.map-disclosure .map-grid { padding: 0 1rem 1rem; }
+@media (max-width: 600px) {
+  .history-fold > summary, .history-fold-card > summary { gap: .5rem; padding: .8rem; }
+  .history-fold > summary .date, .history-fold > summary time,
+  .history-fold-card > summary time { font-size: 10px; }
+  .history-fold .fold-hint, .history-fold-card .fold-hint { font-size: 10px; }
+  .history-grid .history-fold > summary { min-height: 0; }
+}
