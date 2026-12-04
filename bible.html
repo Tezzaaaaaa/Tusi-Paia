@@ -322,14 +322,14 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
       <span>TUSI PAIA</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a class="reader-nav-cta" href="#reader">Bible reader</a>
+      <a class="reader-nav-cta" href="#reader"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Bible reader</a>
       <details class="header-settings" id="settings">
-        <summary>Settings</summary>
+        <summary><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>Settings</summary>
         <div class="settings-menu">
           <p><strong>Reading language</strong><span>Choose which Bible text appears.</span></p>
-          <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Change reading language"><span aria-hidden="true" id="langIcon">SM+EN</span><span class="lbl" id="langLabel">Both</span></button>
+          <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Change reading language"><span aria-hidden="true" id="langIcon"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>SM+EN</span><span class="lbl" id="langLabel">Both</span></button>
           <p><strong>Text size</strong><span>Adjust the Bible reading text.</span></p>
-          <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">A⁺</button>
+          <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-text"/></svg>A⁺</button>
           <p class="settings-note">Night mode is always on.</p>
         </div>
       </details>
@@ -384,12 +384,12 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
         <section class="study-tools" aria-label="Study tools">
           <div class="study-progress"><div><strong>Reading progress</strong><span id="progressLabel">0 of 1,189 chapters</span></div><progress id="bibleProgress" max="1189" value="0">0%</progress></div>
           <div class="study-actions">
-            <button type="button" class="study-action" id="bookmarkCurrent">☆ Save chapter</button>
-            <button type="button" class="study-action" id="openSaved">Saved verses <span id="savedCount">0</span></button>
-            <button type="button" class="study-action" id="planToggle">Reading plan</button>
+            <button type="button" class="study-action" id="bookmarkCurrent"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg>Save chapter</button>
+            <button type="button" class="study-action" id="openSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-list"/></svg>Saved verses <span id="savedCount">0</span></button>
+            <button type="button" class="study-action" id="planToggle"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Reading plan</button>
           </div>
-          <div class="plan-panel" id="planPanel" hidden><div><strong>Read the Bible in a year</strong><span id="planStatus">Your plan starts with Genesis 1.</span></div><button type="button" class="study-action primary" id="planToday">Open today’s reading</button><button type="button" class="study-action" id="planComplete">Mark today complete</button></div>
-          <div class="saved-panel" id="savedPanel" hidden><div class="saved-heading"><strong>Saved passages</strong><button type="button" class="study-action" id="closeSaved">Close</button></div><div id="savedList" class="saved-list"></div></div>
+          <div class="plan-panel" id="planPanel" hidden><div><strong>Read the Bible in a year</strong><span id="planStatus">Your plan starts with Genesis 1.</span></div><button type="button" class="study-action primary" id="planToday"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Open today’s reading</button><button type="button" class="study-action" id="planComplete"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-check"/></svg>Mark today complete</button></div>
+          <div class="saved-panel" id="savedPanel" hidden><div class="saved-heading"><strong>Saved passages</strong><button type="button" class="study-action" id="closeSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-x"/></svg>Close</button></div><div id="savedList" class="saved-list"></div></div>
         </section>
         <div class="results" id="searchResults" role="region" aria-label="Search results" hidden></div>
         <article id="chapterView">
@@ -406,8 +406,8 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
           <div id="smNotice" class="notice" hidden></div>
           <div class="verses" id="verses"></div>
           <nav class="pager" aria-label="Chapter navigation">
-            <button type="button" id="prevChapter"><span>Previous</span><b id="prevChapterLabel"></b></button>
-            <button type="button" id="nextChapter"><span>Next</span><b id="nextChapterLabel"></b></button>
+            <button type="button" id="prevChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-left"/></svg><span>Previous</span><b id="prevChapterLabel"></b></button>
+            <button type="button" id="nextChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-right"/></svg><span>Next</span><b id="nextChapterLabel"></b></button>
           </nav>
           <p class="endnote" id="endnote"></p>
         </article>
