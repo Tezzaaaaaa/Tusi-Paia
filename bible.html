@@ -474,6 +474,7 @@ async function boot() {
   }
   // Books come from the English file; the Samoan file uses the same ids and order.
   state.books = state.data.en.books;
+  makeChapterOrder();
   state.books.forEach((b) => { state.bookIndex[b.id] = b; });
   populateQuickBooks();
   const saved = store.get("langView", "both");
@@ -895,7 +896,7 @@ function closeMenu() {
 function wire() {
   applyReaderTheme();
   $("quickReference").addEventListener("submit", jumpToReference);
-  $("bookmarkCurrent").addEventListener("click",()=>{const d=studyStore.get(),key=state.book+"."+state.chapter+".1";const i=d.bookmarks.indexOf(key);if(i<0)d.bookmarks.push(key);else d.bookmarks.splice(i,1);studyStore.save(d);renderSaved();$("bookmarkCurrent").textContent=i<0?"★ Chapter saved":"☆ Save chapter";});
+  $("bookmarkCurrent").addEventListener("click",()=>{const d=studyStore.get(),key=state.book+"."+state.chapter+".1";const i=d.bookmarks.indexOf(key);if(i<0)d.bookmarks.push(key);else d.bookmarks.splice(i,1);studyStore.save(d);renderSaved();$("bookmarkCurrent").textContent=i<0?"★ Chapter start saved":"☆ Save chapter start";});
   $("openSaved").addEventListener("click",()=>{$("savedPanel").hidden=false;renderSaved();});
   $("closeSaved").addEventListener("click",()=>$("savedPanel").hidden=true);
   $("planToggle").addEventListener("click",()=>{$("planPanel").hidden=!$("planPanel").hidden;updateStudyProgress();});
@@ -1032,7 +1033,6 @@ function openPlanReading() {
   openChapter(today[0].book,today[0].chapter);
 }
 
-makeChapterOrder();
 wire();
 boot();
 
