@@ -758,3 +758,219 @@ body.night-reader .quick-reference input,
 body.night-reader .quick-reference select {
   color: #F1EBDD;
 }
+
+
+/* ==========================================================================
+   TUSI PAʻIA — shared brand expression
+   Fraunces / Lora / Space Mono; ink, terracotta, olive, linen and sand.
+   Samoan motif artwork is intentionally restrained: section rules, fine
+   borders and low-contrast watermarks, never behind reading copy.
+   ========================================================================== */
+:root {
+  --tp-ink: #241D17;
+  --tp-terracotta: #A84F33;
+  --tp-olive: #5B6C3C;
+  --tp-apricot: #F4B36A;
+  --tp-linen: #EFE6D4;
+  --tp-sand: #D8CDB6;
+  --tp-tapa: #5A4E40;
+  --tp-display: "Fraunces", Georgia, serif;
+  --tp-body: "Lora", Georgia, serif;
+  --tp-label: "Space Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--tp-body);
+  color: var(--tp-ink);
+  background-color: var(--tp-linen);
+}
+
+h1, h2, h3, h4, .brand, .card-title {
+  font-family: var(--tp-display);
+}
+
+.eyebrow, .kicker, .label, .crumb, .section-head .kicker,
+.hero .eyebrow, .panel .lab, .map-atlas-head .kicker,
+footer .foot b, footer.site .brand-note {
+  font-family: var(--tp-label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.brand img, .brand .logo {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.brand {
+  color: var(--tp-ink);
+  text-decoration: none;
+}
+
+header.top, body > header, header:not(.top) {
+  border-bottom: 1px solid color-mix(in srgb, var(--tp-tapa) 34%, transparent);
+}
+
+header.top {
+  background: color-mix(in srgb, var(--tp-linen) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+header nav a:not(.btn):not(.reader-nav-cta) {
+  text-decoration: none;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+}
+
+header nav a:not(.btn):not(.reader-nav-cta):hover {
+  color: var(--tp-terracotta);
+  text-decoration: underline;
+}
+
+.hero {
+  background-color: var(--tp-terracotta);
+  color: var(--tp-linen);
+  isolation: isolate;
+}
+
+.hero h1, .hero h2, .hero h3 {
+  color: inherit;
+  font-family: var(--tp-display);
+}
+
+.hero .eyebrow, .hero .kicker {
+  color: var(--tp-apricot);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url("motifs/b09-pinwheel.svg") repeat;
+  background-size: 96px 96px;
+  opacity: .055;
+}
+
+.section-head, .head, .map-atlas-head {
+  color: var(--tp-ink);
+}
+
+.section-head .kicker, .head .kicker, .map-atlas-head .kicker {
+  color: var(--tp-terracotta);
+}
+
+.card, .history-card, .artifact, .panel, .translation article,
+.source-list a, .results .hit, .quick-reference {
+  border-color: color-mix(in srgb, var(--tp-tapa) 36%, var(--tp-sand));
+  background-color: var(--tp-linen);
+  border-radius: 4px;
+}
+
+.card-title, .card h3, .history-card h3, .artifact h3,
+.translation h3 {
+  color: var(--tp-ink);
+}
+
+.card p, .history-card p, .artifact p, .translation p,
+.section-head p, .intro p, .note, .caution {
+  color: color-mix(in srgb, var(--tp-ink) 78%, var(--tp-tapa));
+}
+
+.section-rule, .rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+  margin: clamp(22px, 3vw, 42px) auto;
+  padding-inline: 20px;
+}
+
+.section-rule img, .rule img {
+  display: block;
+  width: min(100%, 420px);
+  height: 16px;
+  object-fit: contain;
+  opacity: .58;
+}
+
+.strip, .compare, .sources, .samoa, .map-atlas {
+  isolation: isolate;
+}
+
+.strip::before, .compare::before, .sources::before,
+.samoa::before, .map-atlas::before {
+  pointer-events: none;
+}
+
+.map-atlas {
+  border-color: color-mix(in srgb, var(--tp-tapa) 42%, var(--tp-sand));
+  background-color: #E8DFCD;
+}
+
+footer, footer.site {
+  border-top: 1px solid color-mix(in srgb, var(--tp-sand) 48%, var(--tp-tapa));
+  background-color: var(--tp-ink);
+  color: var(--tp-linen);
+}
+
+footer a, footer.site a {
+  color: var(--tp-linen);
+  text-decoration-color: color-mix(in srgb, var(--tp-apricot) 65%, transparent);
+  text-underline-offset: .25em;
+}
+
+footer a:hover, footer.site a:hover {
+  color: var(--tp-apricot);
+}
+
+footer::before, footer.site::before {
+  pointer-events: none;
+}
+
+body.night-reader {
+  --tp-ink: #F1EBDD;
+  --tp-linen: #171512;
+  --tp-sand: #BEB3A2;
+  --tp-tapa: #C5AE8F;
+  color: var(--tp-ink);
+  background-color: var(--tp-linen);
+}
+
+body.night-reader header.top {
+  background: rgb(23 21 18 / .94);
+  border-bottom-color: #5A4E40;
+}
+
+body.night-reader .brand,
+body.night-reader .section-head,
+body.night-reader .card-title {
+  color: #F1EBDD;
+}
+
+body.night-reader .flag {
+  background-color: #171512;
+  border-bottom-color: #5A4E40;
+  filter: brightness(1.55);
+}
+
+body.night-reader footer.site {
+  background: #100F0D;
+  color: #E5DCCB;
+}
+
+@media (max-width: 700px) {
+  .section-rule, .rule { margin: 22px auto; padding-inline: 14px; }
+  .section-rule img, .rule img { max-width: 280px; }
+  .hero::after { background-size: 76px 76px; opacity: .045; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .history-card, .artifact, .source-list a,
+  .results .hit, .btn, .iconbtn { transition: none; }
+}
