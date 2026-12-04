@@ -395,7 +395,6 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
           <p class="sm-name" id="chapterSm"></p></div>
           <div class="chapters" id="chapterChips" role="group" aria-label="Choose a chapter"></div>
           <div class="toolbar">
-            <button class="iconbtn" id="smToggle" type="button" aria-pressed="true">Reading: English + Samoan</button>
             <span class="spacer"></span>
             <button class="iconbtn" id="prevBtn" type="button"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-left"/></svg>Previous</button>
             <button class="iconbtn" id="nextBtn" type="button">Next<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></button>
@@ -918,7 +917,6 @@ function wire() {
 
   $("samoanBtn").addEventListener("click", cycleLangView);
 
-  $("smToggle").addEventListener("click", cycleLangView);
 
   $("fontBtn").addEventListener("click", () => {
     state.fontStep = (state.fontStep + 1) % 4;
