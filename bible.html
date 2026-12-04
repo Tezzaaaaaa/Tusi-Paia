@@ -459,21 +459,20 @@ const store = {
 
 /* ---------------- boot ---------------- */
 async function boot() {
+  let en;
   try {
-    const [en, sm] = await Promise.all([
-      fetch(TEXTS.en.file, { cache: "force-cache" }).then(loadJson),
-      fetch(TEXTS.sm.file, { cache: "force-cache" }).then(loadJson)
-    ]);
-    state.data = { en: en, sm: sm };
+    // Load the smaller English text first so the reader can open immediately.
+    en = await fetch(TEXTS.en.file).then(loadJson);
   } catch (err) {
     $("loading").hidden = true;
     $("error").hidden = false;
-    $("errorText").textContent = "The reader needs to fetch bible-kjv.json and bible-samoan.json, but that request failed (" +
+    $("errorText").textContent = "The English Bible text could not be loaded (" +
       (err && err.message ? err.message : "unknown error") + "). Browsers block this on file:// pages, so serve the folder over HTTP:";
     return;
   }
-  // Books come from the English file; the Samoan file uses the same ids and order.
-  state.books = state.data.en.books;
+
+  state.data = { en: en, sm: null };
+  state.books = en.books;
   makeChapterOrder();
   state.books.forEach((b) => { state.bookIndex[b.id] = b; });
   populateQuickBooks();
@@ -494,6 +493,16 @@ async function boot() {
   if (fromHash) openChapter(fromHash.book, fromHash.chapter, { push: false });
   else if (last && state.bookIndex[last.book]) openChapter(last.book, last.chapter, { push: false });
   else openChapter("GEN", 1, { push: false });
+
+  // Fetch Samoan in the background; it must not block first paint or navigation.
+  fetch(TEXTS.sm.file).then(loadJson).then((sm) => {
+    state.data.sm = sm;
+    if (state.mode === "read") renderChapter();
+    else if (state.search.trim().length >= 2) runSearch(state.search.trim());
+  }).catch((err) => {
+    $("smNotice").hidden = false;
+    $("smNotice").textContent = "The Samoan text could not be loaded. English reading remains available; try refreshing to load the bilingual text.";
+  });
 }
 
 function loadJson(res) {
@@ -648,7 +657,7 @@ function renderChapter() {
   // verses — English and Samoan share verse numbers, so they are paired here
   const wrap = $("verses");
   wrap.textContent = "";
-  const smVerses = ((state.data.sm.text[state.book] || [])[ch - 1] || []);
+  const smVerses = state.data.sm ? ((state.data.sm.text[state.book] || [])[ch - 1] || []) : [];
   const smByVerse = {};
   smVerses.forEach((v) => { smByVerse[v.v] = v.t; });
   let paired = 0;
@@ -789,7 +798,7 @@ function runSearch(q) {
   const hits = [];
   const scan = (which) => {
     const books = state.books;
-    const text = state.data[which].text;
+    if (!state.data[which]) return;\n    const text = state.data[which].text;
     for (let bi = 0; bi < books.length; bi++) {
       const b = books[bi];
       const chapters = text[b.id] || [];
