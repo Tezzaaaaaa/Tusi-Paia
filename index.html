@@ -202,4 +202,58 @@ main h1,main h2,main h3,main h4{color:#241D17 !important}
 <script>
 let language="en";document.getElementById("language").addEventListener("click",()=>{language=language==="en"?"sm":"en";document.documentElement.lang=language==="en"?"en":"sm";document.querySelectorAll("[data-en][data-sm]").forEach(el=>{el.innerHTML=el.dataset[language]});document.getElementById("language").textContent=language==="en"?"EN / SM":"SM / EN"});document.getElementById("year").textContent=new Date().getFullYear();
 </script>
+
+<script>
+(() => {
+  const menu = document.querySelector(".header-settings .settings-menu");
+  if (!menu || menu.dataset.searchReady) return;
+  menu.dataset.searchReady = "true";
+  const field = document.createElement("input");
+  field.type = "search"; field.className = "settings-search";
+  field.placeholder = "Find a setting…"; field.setAttribute("aria-label", "Search settings");
+  field.autocomplete = "off"; field.spellcheck = false;
+  const suggestions = document.createElement("div");
+  suggestions.className = "settings-suggestions"; suggestions.setAttribute("role", "listbox");
+  suggestions.setAttribute("aria-label", "Setting suggestions"); suggestions.hidden = true;
+  menu.prepend(suggestions); menu.prepend(field);
+  const entries = [];
+  [...menu.querySelectorAll("p")].forEach((label) => {
+    const target = label.nextElementSibling;
+    if (!target || !target.matches("button,a")) return;
+    entries.push({ label: label.querySelector("strong")?.textContent.trim() || target.textContent.trim(),
+      description: label.querySelector("span")?.textContent.trim() || "", target });
+  });
+  let active = -1;
+  const choose = (index) => {
+    const item = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(field.value.trim().toLowerCase()))[index];
+    if (!item) return;
+    if (item.target.tagName === "A") { location.href = item.target.href; return; }
+    item.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    item.target.click();
+    item.target.classList.remove("setting-found"); void item.target.offsetWidth; item.target.classList.add("setting-found");
+    window.setTimeout(() => item.target.classList.remove("setting-found"), 2200);
+    suggestions.hidden = true; field.value = item.label;
+  };
+  const render = () => {
+    const q = field.value.trim().toLowerCase(); suggestions.replaceChildren(); active = -1;
+    if (!q) { suggestions.hidden = true; return; }
+    const matches = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(q));
+    matches.forEach((entry, index) => {
+      const option = document.createElement("button"); option.type = "button"; option.className = "settings-suggestion";
+      option.setAttribute("role", "option");
+      const title = document.createElement("strong"); title.textContent = entry.label;
+      const detail = document.createElement("span"); detail.textContent = entry.description;
+      option.append(title, detail); option.addEventListener("click", () => choose(index)); suggestions.append(option);
+    });
+    if (!matches.length) { const empty = document.createElement("p"); empty.className = "settings-no-results"; empty.textContent = "No matching settings"; suggestions.append(empty); }
+    suggestions.hidden = false;
+  };
+  field.addEventListener("input", render);
+  field.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { event.preventDefault(); choose(0); }
+    if (event.key === "Escape") { field.value = ""; render(); field.blur(); }
+  });
+})();
+</script>
+
 </body></html>
