@@ -1017,13 +1017,18 @@ function todayPlanIndex() {
   const p=getPlan(), start=new Date(p.started+"T12:00:00"), now=new Date();
   return Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000));
 }
+function planRange(day) {
+  return {start:Math.floor(day*CHAPTER_TOTAL/365),end:Math.floor((day+1)*CHAPTER_TOTAL/365)};
+}
 function planReading() {
-  const i=todayPlanIndex(), start=i* Math.ceil(CHAPTER_TOTAL/365);
-  return chapterOrder.slice(start,Math.min(start+Math.ceil(CHAPTER_TOTAL/365),CHAPTER_TOTAL));
+  const range=planRange(todayPlanIndex());
+  return chapterOrder.slice(range.start,range.end);
 }
 function updateStudyProgress() {
-  const done=new Set(getPlan().completed), pct=Math.round(done.size/CHAPTER_TOTAL*100);
-  $("bibleProgress").value=done.size;$("progressLabel").textContent=done.size+" of "+CHAPTER_TOTAL+" chapters · "+pct+"%";
+  const done=new Set(getPlan().completed);
+  const completedChapters=[...done].reduce((total,day)=>{const range=planRange(day);return total+Math.max(0,Math.min(CHAPTER_TOTAL,range.end)-Math.min(CHAPTER_TOTAL,range.start));},0);
+  const pct=Math.round(completedChapters/CHAPTER_TOTAL*100);
+  $("bibleProgress").value=completedChapters;$("progressLabel").textContent=completedChapters+" of "+CHAPTER_TOTAL+" chapters · "+pct+"%";
   const today=planReading(), first=today[0], last=today[today.length-1], completed=getPlan().completed.includes(todayPlanIndex());
   $("planStatus").textContent=first?(completed?"Today’s reading is complete. ":"Today: ")+state.bookIndex[first.book].en+" "+first.chapter+(last&&last!==first?"–"+last.chapter:""):"Your reading plan is complete.";
   $("planComplete").textContent=completed?"Completed ✓":"Mark today complete";
