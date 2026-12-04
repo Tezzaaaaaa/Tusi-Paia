@@ -846,16 +846,6 @@ header nav a:not(.btn):not(.reader-nav-cta):hover {
   color: var(--tp-apricot);
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background: url("motifs/b09-pinwheel.svg") repeat;
-  background-size: 96px 96px;
-  opacity: .055;
-}
 
 .section-head, .head, .map-atlas-head {
   color: var(--tp-ink);
@@ -967,7 +957,6 @@ body.night-reader footer.site {
 @media (max-width: 700px) {
   .section-rule, .rule { margin: 22px auto; padding-inline: 14px; }
   .section-rule img, .rule img { max-width: 280px; }
-  .hero::after { background-size: 76px 76px; opacity: .045; }
 }
 
 @media (prefers-reduced-motion: reduce) {
