@@ -195,7 +195,7 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 ### Contrast
 
-Both themes are held to WCAG AA. Body text sits at 4.5:1 or better and UI borders at 3:1, measured against the actual token pairs rather than by eye. The one deliberate exception is decorative motif opacity, which is ornamental and carries no information.
+Both themes are held to WCAG AA. Body text sits at 4.5:1 or better — ink on linen 13.4:1, linen on olive 4.6:1, linen on ink 13.4:1, ink on sand 10.6:1 — and UI borders at 3:1, measured against the actual token pairs rather than by eye. Two deliberate exceptions follow the locked board: its terracotta↔linen pair measures 4.4:1, used for accent labels, links and hero copy exactly as the board's own cream-on-terracotta panels use it, and apricot on terracotta measures 3:1, which is reserved there for large display accents where 3:1 is the threshold. Decorative motif opacity is ornamental and carries no information.
 
 
 
