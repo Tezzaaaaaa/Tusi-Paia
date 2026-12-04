@@ -974,3 +974,47 @@ body.night-reader footer.site {
   .card, .history-card, .artifact, .source-list a,
   .results .hit, .btn, .iconbtn { transition: none; }
 }
+
+
+/* Bible-reader landmarks use the same section rhythm as the guide pages. */
+.chapter-head {
+  position: relative;
+  padding: 18px 0 28px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tp-tapa) 38%, transparent);
+}
+
+.chapter-head::after {
+  content: "";
+  display: block;
+  width: min(100%, 320px);
+  height: 14px;
+  margin: 16px auto -36px;
+  background: url("motifs/b25-rosette-border.svg") center / 100% 100% no-repeat;
+  opacity: .62;
+  pointer-events: none;
+}
+
+body.night-reader .chapter-head {
+  border-bottom-color: #5A4E40;
+}
+
+body.night-reader .chapter-head::after {
+  filter: invert(1);
+  opacity: .58;
+}
+
+#library > h2 {
+  font-family: var(--tp-label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border-left: 2px solid var(--tp-terracotta);
+  padding-left: 10px;
+}
+
+body.night-reader #library > h2 {
+  color: #E5DCCB;
+  border-left-color: #C27A5B;
+}
