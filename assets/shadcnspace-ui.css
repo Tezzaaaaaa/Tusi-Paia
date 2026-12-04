@@ -667,7 +667,7 @@ body {
 p, li, .section-head p, .intro p, .event p, .artifact p,
 .translation p, .note, .timeline-intro p, .map-atlas-head p,
 .timeline-lane p, .history-card p, .samoa p, .steps p {
-  font-size: max(14px, 1em);
+  font-size: max(14px, .9375rem);
   line-height: 1.75;
   overflow-wrap: break-word;
 }
@@ -684,20 +684,20 @@ h3, h4 { line-height: 1.28; }
 small, .history-card small, .history-card .date, .event time,
 .panel small, .passage .version, .source-list a span,
 .history-gallery figcaption, .map-card span, .timeline-lane small {
-  font-size: max(12px, 1em);
+  font-size: 12px;
   line-height: 1.55;
 }
 
 .kicker, .label, .crumb, .panel .lab, .card .n,
 .rail .d, .steps b, .passage .langlabel {
-  font-size: max(11px, 1em);
+  font-size: 11px;
   line-height: 1.45;
   letter-spacing: .12em;
 }
 
 .btn, .iconbtn, .lang, .tabs button, .chapters button,
 .pager button, .quick-go, input, select, textarea {
-  font-size: max(13px, 1em);
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -713,7 +713,7 @@ small, .history-card small, .history-card .date, .event time,
 }
 
 .source-list a {
-  font-size: max(14px, 1em);
+  font-size: max(14px, .9375rem);
   line-height: 1.65;
 }
 
