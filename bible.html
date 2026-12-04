@@ -382,13 +382,10 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
           <p id="quickReferenceMessage" role="status" aria-live="polite"></p>
         </form>
         <section class="study-tools" aria-label="Study tools">
-          <div class="study-progress"><div><strong>Reading progress</strong><span id="progressLabel">0 of 1,189 chapters</span></div><progress id="bibleProgress" max="1189" value="0">0%</progress></div>
           <div class="study-actions">
             <button type="button" class="study-action" id="bookmarkCurrent"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg>Save chapter</button>
             <button type="button" class="study-action" id="openSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-list"/></svg>Saved verses <span id="savedCount">0</span></button>
-            <button type="button" class="study-action" id="planToggle"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Reading plan</button>
           </div>
-          <div class="plan-panel" id="planPanel" hidden><div><strong>Read the Bible in a year</strong><span id="planStatus">Your plan starts with Genesis 1.</span></div><button type="button" class="study-action primary" id="planToday"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Open today’s reading</button><button type="button" class="study-action" id="planComplete"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-check"/></svg>Mark today complete</button></div>
           <div class="saved-panel" id="savedPanel" hidden><div class="saved-heading"><strong>Saved passages</strong><button type="button" class="study-action" id="closeSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-x"/></svg>Close</button></div><div id="savedList" class="saved-list"></div></div>
         </section>
         <div class="results" id="searchResults" role="region" aria-label="Search results" hidden></div>
@@ -489,7 +486,6 @@ async function boot() {
   buildBooks();
   buildRecent();
   renderSaved();
-  updateStudyProgress();
   syncLangButtons();
   $("loading").hidden = true;
   $("reader").hidden = false;
@@ -903,9 +899,6 @@ function wire() {
   $("bookmarkCurrent").addEventListener("click",()=>{const d=studyStore.get(),key=state.book+"."+state.chapter+".1";const i=d.bookmarks.indexOf(key);if(i<0)d.bookmarks.push(key);else d.bookmarks.splice(i,1);studyStore.save(d);renderSaved();$("bookmarkCurrent").textContent=i<0?"★ Chapter start saved":"☆ Save chapter start";});
   $("openSaved").addEventListener("click",()=>{$("savedPanel").hidden=false;renderSaved();});
   $("closeSaved").addEventListener("click",()=>$("savedPanel").hidden=true);
-  $("planToggle").addEventListener("click",()=>{$("planPanel").hidden=!$("planPanel").hidden;updateStudyProgress();});
-  $("planToday").addEventListener("click",openPlanReading);
-  $("planComplete").addEventListener("click",()=>{const p=getPlan(),i=todayPlanIndex();if(!p.completed.includes(i))p.completed.push(i);localStorage.setItem(PLAN_KEY,JSON.stringify(p));updateStudyProgress();});
   $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
   $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
   $("q").addEventListener("input", onSearchInput);
@@ -982,7 +975,7 @@ function parseVerseKey(key) {
 function toggleStudyItem(type,key) {
   const d=studyStore.get(), i=d[type].indexOf(key);
   if(i<0)d[type].push(key); else d[type].splice(i,1);
-  studyStore.save(d); renderChapter(); renderSaved(); updateStudyProgress();
+  studyStore.save(d); renderChapter(); renderSaved();
 }
 function editVerseNote(key) {
   const d=studyStore.get(), value=window.prompt("Your private note for this verse:",d.notes[key]||"");
@@ -1028,19 +1021,7 @@ function planReading() {
   const range=planRange(todayPlanIndex());
   return chapterOrder.slice(range.start,range.end);
 }
-function updateStudyProgress() {
-  const done=new Set(getPlan().completed);
-  const completedChapters=[...done].reduce((total,day)=>{const range=planRange(day);return total+Math.max(0,Math.min(CHAPTER_TOTAL,range.end)-Math.min(CHAPTER_TOTAL,range.start));},0);
-  const pct=Math.round(completedChapters/CHAPTER_TOTAL*100);
-  $("bibleProgress").value=completedChapters;$("progressLabel").textContent=completedChapters+" of "+CHAPTER_TOTAL+" chapters · "+pct+"%";
-  const today=planReading(), first=today[0], last=today[today.length-1], completed=getPlan().completed.includes(todayPlanIndex());
-  $("planStatus").textContent=first?(completed?"Today’s reading is complete. ":"Today: ")+state.bookIndex[first.book].en+" "+first.chapter+(last&&last!==first?"–"+last.chapter:""):"Your reading plan is complete.";
-  $("planComplete").textContent=completed?"Completed ✓":"Mark today complete";
-}
-function openPlanReading() {
-  const today=planReading(); if(!today.length)return;
-  openChapter(today[0].book,today[0].chapter);
-}
+
 
 wire();
 boot();
