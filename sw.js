@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v9";
+const CACHE = "tusi-paia-v10";
 const CORE = [
   "./bible.html",
   "./index.html",
@@ -13,7 +13,7 @@ const CORE = [
   "./assets/fonts/lora-latin-400-normal.woff2",
   "./assets/fonts/lora-latin-ext-400-normal.woff2",
   "./assets/fonts/dm-sans-latin-500-normal.woff2",
-  "./assets/mark-ink.svg",
+  "./assets/tusi-paia-mark.svg",
   "./assets/logo.svg",
   "./assets/logo-horizontal.svg",
   "./assets/favicon.svg",

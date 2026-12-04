@@ -2,7 +2,7 @@
    Tusi Paʻia — shadcn/ui interface layer
    Component anatomy, tokens, radii and states follow shadcn/ui.
    The skin stays on the brand board: one ink on paper or tapa,
-   Fraunces 600/700 display, Lora 400 body, DM Sans 500 labels.
+   Fraunces 600/700 display, Lora 400 body, Space Mono 400 caps labels (+0.2em tracking).
    Static CSS only — no framework, no runtime.
    ========================================================================== */
 
@@ -18,7 +18,7 @@
   --primary-foreground: var(--paper);
   --secondary: var(--stone);
   --secondary-foreground: var(--ink);
-  --accent: #E7E1D3;
+  --accent: #D8CDB6;
   --accent-foreground: var(--ink);
   --destructive: #7C2F26;
   --muted-foreground: var(--muted);
@@ -395,14 +395,14 @@ aside:not(.top) { background: var(--paper-hi); }
 /* Panels on the ink ground use their own border tone: the tapa hairline is
    only 2:1 against ink, so edges there move to a tone that clears 3:1. */
 .hero, .compare, .strip, .cta, footer, footer.site, footer:not(.site) {
-  --card: #2A251F;
+  --card: #2E251E;
   --card-foreground: var(--paper);
-  --line: #7A6852;
-  --border: #7A6852;
+  --line: #736553;
+  --border: #736553;
   color-scheme: dark;
 }
 .hero .btn.primary, .cta .btn.primary, .strip .btn.primary { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.hero .btn.primary:hover, .cta .btn.primary:hover { background: #F7F4EC; border-color: #F7F4EC; }
+.hero .btn.primary:hover, .cta .btn.primary:hover { background: #FBF6EC; border-color: #FBF6EC; }
 
 /* keep the ink fields' own text colours */
 .hero p, .compare .section-head p, .strip .head p, .cta p { color: #D6D0C3; }
@@ -424,7 +424,7 @@ header.top {
 header.top .iconbtn {
   background: #292621;
   border-color: #514b43;
-  color: #F7F4EC;
+  color: #FBF6EC;
 }
 header.top .iconbtn:hover { background: #39332b; border-color: #8e806d; }
 header.top .search input { border-radius: var(--radius-pill); }
@@ -461,7 +461,7 @@ body.night-reader .quick-reference {
   background: var(--white);
   border-color: var(--line);
 }
-body.night-reader .tabs { background: #2A251F; }
+body.night-reader .tabs { background: #2E251E; }
 body.night-reader .tabs button[aria-pressed="true"] { background: var(--paper-hi); color: var(--ink); }
 body.night-reader .chapters button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 body.night-reader .card .n,
@@ -518,8 +518,8 @@ body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone)
    blocks with no edge. Border and input tokens move to a tone that clears the
    threshold on paper, card and tint while staying in the board's family. */
 :root {
-  --border: #8F8470;
-  --input: #8F8470;
+  --border: #736553;
+  --input: #736553;
 }
 
 /* ---------- readability: night theme ----------------------------------- */
