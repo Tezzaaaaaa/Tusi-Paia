@@ -1007,3 +1007,139 @@ body.night-reader #library > h2 {
   color: #E5DCCB;
   border-left-color: #C27A5B;
 }
+
+
+/* ==========================================================================
+   TUSI PAʻIA — permanent night-only site theme
+   The dark ink palette is the single presentation mode on every page.
+   ========================================================================== */
+body {
+  color-scheme: dark;
+  --ink: #F1EBDD;
+  --paper: #171512;
+  --paper-hi: #332D25;
+  --white: #26221D;
+  --stone: #BEB3A2;
+  --muted: #C0B7A9;
+  --line: #65594A;
+  --forest: #F1EBDD;
+  --forest2: #D5C9B7;
+  --gold: #C5AE8F;
+  --gold2: #332D25;
+  --linen: #171512;
+  --sand: #BEB3A2;
+  --tp-ink: #F1EBDD;
+  --tp-linen: #171512;
+  --tp-sand: #BEB3A2;
+  --tp-tapa: #C5AE8F;
+  color: #F1EBDD;
+  background: #171512;
+}
+
+html {
+  color-scheme: dark;
+  background: #171512;
+}
+
+body, body.night-reader {
+  color: #F1EBDD;
+  background: #171512;
+}
+
+header.top, body > header, header:not(.top) {
+  color: #F1EBDD;
+  background: rgb(23 21 18 / .96);
+  border-bottom-color: #514638;
+}
+
+.brand, header nav a:not(.btn):not(.reader-nav-cta) {
+  color: #F1EBDD;
+}
+
+header nav a:not(.btn):not(.reader-nav-cta):hover {
+  color: #F4B36A;
+}
+
+main, #main, .shell, .reader, article, .chapter-head {
+  color: #F1EBDD;
+}
+
+.card, .history-card, .artifact, .panel,
+.translation article, .source-list a, .results .hit,
+.quick-reference, .quick-reference select, .quick-reference input {
+  color: #F1EBDD;
+  background-color: #26221D;
+  border-color: #65594A;
+}
+
+.card-title, .card h3, .history-card h3, .artifact h3,
+.translation h3, .section-head, .head, .map-atlas-head,
+.chapter-title, .chapter-head h1 {
+  color: #F1EBDD;
+}
+
+.card p, .history-card p, .artifact p, .translation p,
+.section-head p, .intro p, .note, .caution,
+.history-card small, .event time, .endnote, .sm-name {
+  color: #C0B7A9;
+}
+
+.map-atlas, .notice, .tabs, .chapters,
+.verses, .verse, .quick-reference {
+  background-color: #1E1B17;
+  color: #F1EBDD;
+  border-color: #65594A;
+}
+
+.btn, .iconbtn, .tabs button, .chapters button,
+.pager button, .quick-go, input, select, textarea {
+  color: #F1EBDD;
+  background-color: #26221D;
+  border-color: #65594A;
+  color-scheme: dark;
+}
+
+.btn:hover, .iconbtn:hover, .tabs button:hover,
+.chapters button:hover, .pager button:hover {
+  border-color: #C5AE8F;
+}
+
+.btn.primary, .quick-go, .tabs button[aria-pressed="true"],
+.chapters button[aria-current="true"] {
+  color: #FFF8EC;
+  background-color: #514638;
+  border-color: #8D7961;
+}
+
+.eyebrow, .kicker, .label, .crumb,
+.section-head .kicker, .panel .lab {
+  color: #D4B68C;
+}
+
+.section-rule img, .rule img {
+  filter: invert(1);
+  opacity: .55;
+}
+
+footer, footer.site {
+  color: #E5DCCB;
+  background-color: #100F0D;
+  border-top-color: #514638;
+}
+
+footer a, footer.site a { color: #E5DCCB; }
+footer a:hover, footer.site a:hover { color: #F4B36A; }
+
+body.night-reader .verse .en,
+.verse .en { color: #F1EBDD; }
+body.night-reader .verse .sm,
+.verse .sm { color: #D9D0C2; border-color: #A58F72; }
+body.night-reader .verse .n,
+.verse .n { color: #C8BDAA; }
+
+body.night-reader .chapter-head::after,
+.chapter-head::after { filter: invert(1); opacity: .58; }
+
+@media (prefers-color-scheme: light) {
+  html, body { color-scheme: dark; background: #171512; }
+}
