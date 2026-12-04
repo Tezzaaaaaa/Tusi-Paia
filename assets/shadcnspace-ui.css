@@ -1169,3 +1169,71 @@ body.night-reader .chapter-head::after,
 body.night-reader .verse.user-highlight{background:#51463855;box-shadow:inset 3px 0 #D8CDB6}
 @media(max-width:600px){.study-actions>*{flex:1 1 calc(50% - 8px);justify-content:center}.plan-panel>*{flex:1 1 100%}.verse-actions{opacity:1}.verse-action{min-height:34px}}
 @media(hover:none){.verse-actions{opacity:1}}
+
+/* ---------- final readability pass: every interface and content label ----- */
+/* Keep the existing brand fonts; raise undersized utility text and improve
+   line spacing without changing any Bible wording or source data. */
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+p, li, dd, dt, figcaption, blockquote {
+  line-height: 1.72;
+}
+
+small,
+.history-card small,
+.history-card .date,
+.event time,
+.panel small,
+.passage .version,
+.source-list a span,
+.history-gallery figcaption,
+.map-card span,
+.timeline-lane small,
+.study-progress span,
+.plan-panel span {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.eyebrow, .kicker, .label, .crumb,
+.section-head .kicker, .panel .lab, .card .n,
+.rail .d, .steps b, .passage .langlabel,
+footer .foot b, footer.site .brand-note {
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: .1em;
+}
+
+.btn, .iconbtn, .lang, .tabs button, .chapters button,
+.pager button, .quick-go, input, select, textarea,
+.study-action, .verse-action {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.verse-actions .verse-action {
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 34px;
+}
+
+.study-progress strong, .plan-panel strong, .saved-heading strong {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.saved-open { font-size: 13px; line-height: 1.5; }
+.saved-note { font-size: 14px; line-height: 1.7; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  p, li, dd, dt, figcaption, blockquote { line-height: 1.75; }
+  .btn, .iconbtn, .lang, .tabs button, .chapters button,
+  .pager button, .quick-go, input, select, textarea,
+  .study-action, .verse-action { font-size: 14px; }
+  .verse-actions .verse-action { font-size: 12px; }
+}
