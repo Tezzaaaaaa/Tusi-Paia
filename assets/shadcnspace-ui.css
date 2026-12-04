@@ -2,7 +2,7 @@
    Tusi Paʻia — shadcn/ui interface layer
    Component anatomy, tokens, radii and states follow shadcn/ui.
    The skin stays on the brand board: one ink on paper or tapa,
-   Fraunces 600/700 display, Lora 400 body, DM Sans 500 labels.
+   Fraunces 600/700 display, Lora 400 body, Space Mono 400 labels.
    Static CSS only — no framework, no runtime.
    ========================================================================== */
 
@@ -18,11 +18,11 @@
   --primary-foreground: var(--paper);
   --secondary: var(--stone);
   --secondary-foreground: var(--ink);
-  --accent: #E7E1D3;
+  --accent: var(--stone);
   --accent-foreground: var(--ink);
-  --destructive: #7C2F26;
+  --destructive: #7E3A26;
   --muted-foreground: var(--muted);
-  --input: #CFC7B7;
+  --input: var(--stone);
   --ring: var(--tapa);
 
   /* ---- radius scale: quiet, not bubbly ------------------------------- */
@@ -33,8 +33,8 @@
   --radius-pill: 999px;
 
   /* ---- elevation and focus ------------------------------------------- */
-  --shadow-sm: 0 1px 2px 0 rgb(29 26 22 / .05);
-  --shadow-md: 0 4px 12px -2px rgb(29 26 22 / .08), 0 2px 4px -2px rgb(29 26 22 / .05);
+  --shadow-sm: 0 1px 2px 0 rgb(36 29 23 / .06);
+  --shadow-md: 0 4px 12px -2px rgb(36 29 23 / .09), 0 2px 4px -2px rgb(36 29 23 / .06);
   --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px color-mix(in srgb, var(--ring) 40%, transparent);
 
   /* ---- spacing rhythm ------------------------------------------------- */
@@ -395,18 +395,18 @@ aside:not(.top) { background: var(--paper-hi); }
 /* Panels on the ink ground use their own border tone: the tapa hairline is
    only 2:1 against ink, so edges there move to a tone that clears 3:1. */
 .hero, .compare, .strip, .cta, footer, footer.site, footer:not(.site) {
-  --card: #2A251F;
+  --card: #2E2620;
   --card-foreground: var(--paper);
-  --line: #7A6852;
-  --border: #7A6852;
+  --line: color-mix(in srgb, var(--linen) 55%, transparent);
+  --border: color-mix(in srgb, var(--linen) 55%, transparent);
   color-scheme: dark;
 }
 .hero .btn.primary, .cta .btn.primary, .strip .btn.primary { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.hero .btn.primary:hover, .cta .btn.primary:hover { background: #F7F4EC; border-color: #F7F4EC; }
+.hero .btn.primary:hover, .cta .btn.primary:hover { background: var(--sand); border-color: var(--sand); }
 
-/* keep the ink fields' own text colours */
-.hero p, .compare .section-head p, .strip .head p, .cta p { color: #D6D0C3; }
-.hero h1 em { color: var(--paper); }
+/* keep the coloured fields' own text colours */
+.hero p, .compare .section-head p, .strip .head p, .cta p { color: var(--linen); }
+.hero h1 em { color: var(--apricot); }
 
 /* ---------- footer ---------------------------------------------------- */
 footer .foot, footer.site .in {
@@ -422,11 +422,11 @@ header.top {
   border-bottom: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
 }
 header.top .iconbtn {
-  background: #292621;
-  border-color: #514b43;
-  color: #F7F4EC;
+  background: #EFE6D414;
+  border-color: #EFE6D433;
+  color: #EFE6D4;
 }
-header.top .iconbtn:hover { background: #39332b; border-color: #8e806d; }
+header.top .iconbtn:hover { background: #EFE6D422; border-color: #EFE6D466; }
 header.top .search input { border-radius: var(--radius-pill); }
 
 /* ---------- night reader ---------------------------------------------- */
@@ -461,7 +461,7 @@ body.night-reader .quick-reference {
   background: var(--white);
   border-color: var(--line);
 }
-body.night-reader .tabs { background: #2A251F; }
+body.night-reader .tabs { background: #332B24; }
 body.night-reader .tabs button[aria-pressed="true"] { background: var(--paper-hi); color: var(--ink); }
 body.night-reader .chapters button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 body.night-reader .card .n,
@@ -500,10 +500,10 @@ body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone)
 
 /* ink fields keep their own light copy, explicitly */
 .hero p, .hero .facts, .strip p, .strip .rail p, .cta p, .compare .section-head p {
-  color: #D6D0C3;
+  color: var(--linen);
 }
 .on-ink .eyebrow, .on-ink .kicker,
-.hero .eyebrow, .strip .kicker, .cta .eyebrow { color: var(--paper); opacity: .78; }
+.hero .eyebrow, .strip .kicker, .cta .eyebrow { color: var(--linen); opacity: .78; }
 
 /* English shown in place of a missing Samoan witness: mark it as a fallback so
    a reader can tell the languages apart at a glance */
@@ -513,13 +513,12 @@ body.night-reader .verse .tag { background: var(--paper-hi); color: var(--stone)
 }
 
 /* ---------- readability: light theme edges ----------------------------- */
-/* A panel border is UI, not decoration: WCAG asks 3:1. The board's stone
-   hairline (#D6D0C3) measures 1.4:1 on a card, so cards read as floating text
-   blocks with no edge. Border and input tokens move to a tone that clears the
-   threshold on paper, card and tint while staying in the board's family. */
+/* A panel border is UI, not decoration: WCAG asks 3:1. Linen and sand
+   hairlines measure below that on a linen card, so — following the board's
+   one-ink line art — border and input tokens move to ink hairlines. */
 :root {
-  --border: #8F8470;
-  --input: #8F8470;
+  --border: var(--ink);
+  --input: var(--ink);
 }
 
 /* ---------- readability: night theme ----------------------------------- */
@@ -531,19 +530,19 @@ body.night-reader {
   --muted-foreground: var(--muted);
   --accent: var(--paper-hi);
   --accent-foreground: var(--ink);
-  --input: #65594A;
+  --input: #57493C;
   --ring: var(--stone);
   /* borders at 3:1 against the card, so an edge is actually visible in the
      dark theme instead of dissolving into the panel */
-  --line: #7A6A56;
-  --border: #7A6A56;
+  --line: color-mix(in srgb, var(--linen) 42%, transparent);
+  --border: color-mix(in srgb, var(--linen) 42%, transparent);
 }
 
 /* verse text and numbers in the dark reading pane */
 body.night-reader .verse .n { color: var(--stone); }
 body.night-reader .verse .sm {
   color: color-mix(in srgb, var(--ink) 88%, var(--stone));
-  border-color: #7A6A56;
+  border-color: color-mix(in srgb, var(--linen) 42%, transparent);
 }
 body.night-reader .verse:hover { background: color-mix(in srgb, var(--paper-hi) 70%, transparent); }
 
@@ -551,7 +550,7 @@ body.night-reader .verse:hover { background: color-mix(in srgb, var(--paper-hi) 
    for body text, so the mark is inverted instead of tinted */
 body.night-reader .results .hit mark {
   background: var(--stone);
-  color: #171512;
+  color: var(--paper);
   border-radius: 2px;
   padding: 0 1px;
 }
@@ -564,7 +563,7 @@ body.night-reader .panel .lab,
 body.night-reader .verse .tag {
   background: var(--paper-hi);
   border-color: var(--line);
-  color: #D5C9B7;
+  color: var(--stone);
 }
 
 /* muted copy must not inherit a light-theme grey on a dark card */

@@ -1,8 +1,8 @@
 # Tusi Paʻia
 
 <table>
-<tr><td align="center" bgcolor="#55493D" style="padding:24px">
-  <img src="assets/logo-cream.svg" alt="Tusi Paʻia — The Samoan Bible" width="420" />
+<tr><td align="center" bgcolor="#A84F33" style="padding:24px">
+  <img src="assets/lockup-vertical-linen.png" alt="Tusi Paʻia — The Samoan Bible" width="360" />
 </td></tr>
 </table>
 
@@ -61,102 +61,105 @@
 
 ## Official Identity
 
-The visual identity is based on the official **Tusi Paʻia Brand Board**: a monochromatic system inspired by ink, paper, and Samoan siapō. Use the supplied marks and patterns as the source artwork—do not redraw, distort, recolour, or add effects.
+The visual identity follows the locked **Tusi Paʻia Brand Board**: six colours (ink, terracotta, olive, apricot, linen, sand), three typefaces (Fraunces, Lora, Space Mono), the official teuila-over-open-book mark, and the official fala/tapa motif library. Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
 
 ### Official Marks
 
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/tusi-paia-mark-ink.svg" alt="Official ink Tusi Paʻia mark" width="160" /><br />
+<img src="assets/mark-ink.png" alt="Official ink Tusi Paʻia mark" width="180" /><br />
 <strong>Ink mark</strong><br />
-<sub>For light/paper surfaces</sub>
+<sub>For linen and sand surfaces</sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/tusi-paia-mark-cream.svg" alt="Official cream Tusi Paʻia mark" width="160" /><br />
-<strong>Cream mark</strong><br />
-<sub>For dark/ink surfaces</sub>
+<img src="assets/mark-linen.png" alt="Official linen Tusi Paʻia mark" width="180" /><br />
+<strong>Linen mark</strong><br />
+<sub>For terracotta, olive and ink surfaces</sub>
 </td>
 </tr>
 </table>
 
-The mark represents the **cross** (scripture and faith), **teuila** (Samoa's national flower), and **open book** (the Bible). The official vector files preserve the cut-out/negative-space construction and are scalable without loss.
+The mark represents the **teuila** (Samoa's national flower) rising over an **open book** (the Bible). One ink, line art, on light ground — the board's construction is preserved exactly as extracted from the board artwork.
 
 ### Colour Palette
 
 <table>
 <tr>
-<td bgcolor="#1D1A16" align="center" width="25%"><font color="#EFEADF"><strong>INK</strong><br />#1D1A16</font></td>
-<td bgcolor="#55493D" align="center" width="25%"><font color="#EFEADF"><strong>TAPA</strong><br />#55493D</font></td>
-<td bgcolor="#EFEADF" align="center" width="25%"><strong>PAPER</strong><br />#EFEADF</td>
-<td bgcolor="#CDC8BD" align="center" width="25%"><strong>STONE</strong><br />#CDC8BD</td>
+<td bgcolor="#241D17" align="center" width="16%"><font color="#EFE6D4"><strong>INK</strong><br />#241D17</font></td>
+<td bgcolor="#A84F33" align="center" width="16%"><font color="#EFE6D4"><strong>TERRACOTTA</strong><br />#A84F33</font></td>
+<td bgcolor="#5B6C3C" align="center" width="16%"><font color="#EFE6D4"><strong>OLIVE</strong><br />#5B6C3C</font></td>
+<td bgcolor="#F4B36A" align="center" width="16%"><strong>APRICOT</strong><br />#F4B36A</td>
+<td bgcolor="#EFE6D4" align="center" width="16%"><strong>LINEN</strong><br />#EFE6D4</td>
+<td bgcolor="#D8CDB6" align="center" width="16%"><strong>SAND</strong><br />#D8CDB6</td>
 </tr>
 </table>
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| Ink | `#1D1A16` | Headlines, text, dark surfaces |
-| Tapa | `#55493D` | Secondary text and accents |
-| Paper | `#EFEADF` | Main background |
-| Stone | `#CDC8BD` | Rules, dividers, and UI details |
+| Ink | `#241D17` | Text, line art, dark surfaces, hairline borders |
+| Terracotta | `#A84F33` | Primary accent: hero, chapter band, buttons, links |
+| Olive | `#5B6C3C` | Secondary ground: timeline strip, active reading states |
+| Apricot | `#F4B36A` | Large accents only (display italics, timeline dots) |
+| Linen | `#EFE6D4` | Main background and type on dark grounds |
+| Sand | `#D8CDB6` | Recessed grounds, hover states, marked verses |
 
-**Default:** monochrome, one ink on paper or tapa. No teal or red. Keep contrast and negative space intentional.
+**Ground rule:** ink on linen, terracotta or olive; linen type on terracotta, olive or ink; apricot reserved for large accents.
 
 ### Typography
 
-Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Latin Extended support for Samoan diacritics.
+Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Latin Extended support for Samoan diacritics. Three typefaces, one system — the board is locked.
 
-- **Fraunces 600/700** — display headlines, wordmark, and book titles.
-- **Lora 400** — scripture and long-form reading.
-- **DM Sans 500** — labels, navigation, and interface controls.
+- **Fraunces 600/700** — wordmark, chapter titles and headings.
+- **Lora 400** — scripture and all reading text.
+- **Space Mono 400** — small caps labels with wide tracking (+.2em), navigation and interface controls.
 
 ### Logo Lockups & App Icons
 
 <p align="center">
-  <img src="assets/logo.svg" alt="Stacked logo" width="300" />
+  <img src="assets/lockup-vertical-ink.png" alt="Stacked logo" width="220" />
   &nbsp;&nbsp;
-  <img src="assets/logo-horizontal.svg" alt="Horizontal logo" width="420" />
+  <img src="assets/lockup-horizontal-ink.png" alt="Horizontal logo" width="330" />
 </p>
 
 <p align="center">
-  <img src="assets/app-icon.svg" alt="Dark app icon" width="120" />
+  <img src="assets/app-icon.svg" alt="Terracotta app icon" width="120" />
   &nbsp;&nbsp;
-  <img src="assets/app-icon-light.svg" alt="Light app icon" width="120" />
+  <img src="assets/app-icon-light.svg" alt="Linen app icon" width="120" />
 </p>
 
 | Asset | Intended use |
 | --- | --- |
-| `assets/logo.svg` | Primary stacked lockup |
-| `assets/logo-horizontal.svg` | Horizontal lockup for headers and compact spaces |
-| `assets/tusi-paia-mark-ink.svg` | Official ink mark |
-| `assets/tusi-paia-mark-cream.svg` | Official cream mark |
-| `assets/mark-ink.svg` | Existing project mark |
-| `assets/app-icon.svg`, `assets/app-icon-light.svg` | App icon variants |
-| `assets/favicon.svg` | Vector favicon |
+| `assets/lockup-vertical-ink.png` / `-linen.png` | Primary stacked lockup, light or dark ground |
+| `assets/lockup-horizontal-ink.png` / `-linen.png` | Horizontal lockup for headers and compact spaces |
+| `assets/mark-ink.png` / `assets/mark-linen.png` | Official mark, one ink per ground |
+| `assets/wordmark-*.png`, `assets/tagline-*.png` | Wordmark and taglines extracted from the board |
+| `assets/app-icon.svg`, `assets/app-icon-light.svg` | App icon variants (terracotta / linen) |
+| `assets/favicon.svg`, `assets/favicon.ico` | Favicons |
 | `assets/social-card.png` | Social/link preview |
-| `assets/motifs/` | Seamless siapō SVG pattern library |
+| `assets/motifs/` | Official motif library extracted from the board (single ink, + linen variants) |
 
-### Siapō Motifs
+### Official Motifs
 
-Six geometric motifs are recreated as seamless SVG tiles and used sparingly—bands, dividers, and subtle watermarks rather than decorative wallpaper.
+The board defines fifty fala, tapa and Samoan symbol marks in one ink colour, to be used sparingly. The site uses a curated subset, extracted from the board artwork at source resolution:
 
 <p align="center">
-  <img src="assets/motifs/siao-band-tile.svg" alt="Band motif" width="100" />
-  <img src="assets/motifs/siao-rule.svg" alt="Rule motif" width="150" />
-  <img src="assets/motifs/siao-pinwheel-paper.svg" alt="Pinwheel motif" width="100" />
-  <img src="assets/motifs/siao-rosette-paper.svg" alt="Rosette motif" width="100" />
-  <img src="assets/motifs/siao-zigzag-paper.svg" alt="Zigzag motif" width="100" />
-  <img src="assets/motifs/siao-grid-paper.svg" alt="Grid motif" width="100" />
+  <img src="assets/motifs/band-triangles.png" alt="Triangle band motif" width="90" />
+  <img src="assets/motifs/compass-rosette.png" alt="Compass rosette motif" width="80" />
+  <img src="assets/motifs/fern.png" alt="Fern motif" width="60" />
+  <img src="assets/motifs/turtle.png" alt="Turtle motif" width="80" />
+  <img src="assets/motifs/canoe.png" alt="Canoe motif" width="90" />
+  <img src="assets/motifs/weave.png" alt="Weave motif" width="80" />
 </p>
 
-| Pattern | Application |
+| Motif | Application |
 | --- | --- |
-| Triangle-and-dot band | Page header band |
-| Line and diamond | Section dividers |
-| Pinwheel | Low-opacity background texture |
-| Rosette | Watermark |
-| Interlocking zigzag | Closing panel detail |
-| Fine lattice | Footer detail |
+| Triangle band | Page header band and chapter frieze |
+| Compass rosette | Section dividers, watermarks, chapter band corner |
+| Fern | Flanking the chapter header band |
+| Starburst | Low-opacity texture on ink panels |
+| Weave | Footer hairline |
+| Chevron / waves / canoe / turtle | Reserved for future editorial use |
 
 **Keep motifs restrained:** one band, one divider, and at most one watermark per page; low-opacity textures must never compete with scripture or body text.
 
@@ -198,7 +201,7 @@ Both themes are held to WCAG AA. Body text sits at 4.5:1 or better and UI border
 
 `assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
 
-The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on paper or tapa, in Fraunces 600/700 display, Lora 400 body and DM Sans 500 labels, with the mark and the siapō motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
+The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on linen, terracotta or olive — with linen type on the coloured grounds — in Fraunces 600/700 display, Lora 400 body and Space Mono 400 labels, with the official mark and motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
 
 Light and night reading both work from the same block. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
 
