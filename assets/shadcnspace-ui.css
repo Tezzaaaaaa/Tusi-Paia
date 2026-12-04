@@ -653,3 +653,108 @@ input, select, textarea {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+
+/* ---------- site-wide typography and reading comfort ------------------- */
+/* Keep the brand typefaces, but give body copy and compact labels enough
+   size, leading and spacing to remain readable on desktop and mobile. */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+p, li, .section-head p, .intro p, .event p, .artifact p,
+.translation p, .note, .timeline-intro p, .map-atlas-head p,
+.timeline-lane p, .history-card p, .samoa p, .steps p {
+  font-size: max(14px, 1em);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, .section-title, .card-title {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 { line-height: 1.04; }
+h2 { line-height: 1.12; }
+h3, h4 { line-height: 1.28; }
+
+small, .history-card small, .history-card .date, .event time,
+.panel small, .passage .version, .source-list a span,
+.history-gallery figcaption, .map-card span, .timeline-lane small {
+  font-size: max(12px, 1em);
+  line-height: 1.55;
+}
+
+.kicker, .label, .crumb, .panel .lab, .card .n,
+.rail .d, .steps b, .passage .langlabel {
+  font-size: max(11px, 1em);
+  line-height: 1.45;
+  letter-spacing: .12em;
+}
+
+.btn, .iconbtn, .lang, .tabs button, .chapters button,
+.pager button, .quick-go, input, select, textarea {
+  font-size: max(13px, 1em);
+  line-height: 1.4;
+}
+
+.verse .sm {
+  font-size: max(17px, 1em);
+  line-height: 1.78;
+  color: #414B43;
+}
+
+.verse .n {
+  font-size: 12px;
+  color: #5F5345;
+}
+
+.source-list a {
+  font-size: max(14px, 1em);
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  p, li, .section-head p, .intro p, .event p, .artifact p,
+  .translation p, .note, .timeline-intro p, .map-atlas-head p,
+  .timeline-lane p, .history-card p, .samoa p, .steps p {
+    font-size: 14px;
+    line-height: 1.72;
+  }
+  h1 { line-height: 1.06; }
+  h2 { line-height: 1.14; }
+}
+
+/* Reader night mode: use warm, high-contrast text on the dark paper surface. */
+body.night-reader .verse .en { color: #F1EBDD; }
+body.night-reader .verse .sm {
+  color: #E5DCCB;
+  border-color: #796B58;
+}
+body.night-reader .verse .n { color: #C8BDAA; }
+body.night-reader .crumb,
+body.night-reader .sm-name,
+body.night-reader .endnote,
+body.night-reader .empty,
+body.night-reader .book em,
+body.night-reader .recent button {
+  color: #C8BDAA;
+}
+body.night-reader .notice,
+body.night-reader .notice b,
+body.night-reader .notice a {
+  color: #E5DCCB;
+}
+body.night-reader .pager button,
+body.night-reader .pager button span {
+  color: #F1EBDD;
+}
+body.night-reader .search input,
+body.night-reader .quick-reference input,
+body.night-reader .quick-reference select {
+  color: #F1EBDD;
+}
