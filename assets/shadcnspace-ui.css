@@ -1313,3 +1313,318 @@ footer .foot b, footer.site .brand-note {
   .reader-search { flex-basis: 100%; order: 2; }
   .reader-menu-btn { order: 1; }
 }
+
+
+/* ==========================================================================
+   TUSI PAʻIA — unified shadcn-inspired component system
+   Static HTML/CSS implementation; no framework migration or Bible-data edits.
+   All pages share the same dark semantic tokens and component states.
+   ========================================================================== */
+:root,
+html,
+body {
+  color-scheme: dark;
+  --background: #171512;
+  --foreground: #F1EBDD;
+  --card: #211E1A;
+  --card-foreground: #F1EBDD;
+  --popover: #211E1A;
+  --popover-foreground: #F1EBDD;
+  --primary: #D8CDB6;
+  --primary-foreground: #211E1A;
+  --secondary: #302A23;
+  --secondary-foreground: #F1EBDD;
+  --muted: #302A23;
+  --muted-foreground: #C0B7A9;
+  --accent: #3A342C;
+  --accent-foreground: #F1EBDD;
+  --destructive: #B65B50;
+  --border: #514638;
+  --input: #65594A;
+  --ring: #C5AE8F;
+  --radius: .5rem;
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .22);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / .24);
+}
+html { background: var(--background); }
+body, body.night-reader {
+  background: var(--background) !important;
+  color: var(--foreground);
+  color-scheme: dark;
+  font-family: var(--tp-body, "Lora", Georgia, serif);
+}
+::selection { background: #8D7961; color: #fff; }
+:where(h1,h2,h3,h4,p,li,dd,dt,figcaption) { text-wrap: pretty; }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(197 174 143 / .18);
+}
+:where(button,input,select,textarea) { font: inherit; }
+:where(button) { -webkit-tap-highlight-color: transparent; }
+:where(a) { text-underline-offset: .22em; }
+
+/* App shell and navigation */
+.flag, .flagline { background-color: var(--background); border-color: var(--border); }
+header.top, header.site-header, body > header, header:not(.top) {
+  color: var(--foreground);
+  background: rgb(23 21 18 / .94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+header.top .wrap, header.site-header .wrap { min-height: 68px; }
+.brand, header .brand, header nav a:not(.btn) { color: var(--foreground); }
+.brand img { filter: none; }
+.site-nav { gap: 1rem; }
+.site-nav > a, .header-settings > summary, .reader-nav-cta {
+  color: var(--foreground);
+  font: 500 13px/1.4 var(--tp-body, Georgia, serif);
+  text-decoration: none;
+}
+.site-nav > a:hover, header nav a:not(.btn):hover { color: #F4B36A; }
+.reader-nav-cta {
+  min-height: 40px;
+  padding: .625rem .875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+}
+.reader-nav-cta:hover { background: var(--accent); border-color: var(--input); }
+.header-settings > summary {
+  min-height: 40px;
+  padding: .55rem .75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+.header-settings[open] > summary,
+.header-settings > summary:hover { background: var(--secondary); border-color: var(--border); }
+.settings-menu {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-md);
+}
+.settings-menu p strong { color: var(--foreground); }
+.settings-menu p span, .settings-menu .settings-note { color: var(--muted-foreground); }
+.settings-menu a { color: var(--foreground); text-decoration: none; }
+.settings-menu a:hover { color: #F4B36A; }
+
+/* Shadcn button variants */
+.btn, .iconbtn, .lang, .quick-go, .study-action, .verse-action,
+.tabs button, .chapters button, .pager button {
+  min-height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font: 500 13px/1.4 var(--tp-body, Georgia, serif);
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.btn, .quick-go { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .625rem 1rem; }
+.iconbtn, .lang, .study-action, .verse-action { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .5rem .75rem; }
+.btn:hover, .iconbtn:hover, .lang:hover, .quick-go:hover,
+.study-action:hover, .verse-action:hover, .tabs button:hover,
+.chapters button:hover, .pager button:hover {
+  background: var(--accent);
+  border-color: var(--input);
+  color: var(--foreground);
+  transform: none;
+}
+.btn.primary, .btn-default, .quick-go, .study-action.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.btn.primary:hover, .btn-default:hover, .quick-go:hover, .study-action.primary:hover {
+  background: #E6DCC8;
+  border-color: #E6DCC8;
+  color: #171512;
+}
+.btn.ghost, .btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+.btn.ghost:hover, .btn-outline:hover { background: var(--accent); }
+.btn.dark { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+:where(button:disabled,button[disabled],.btn[aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+
+/* Cards, panels, tiles and reference content */
+.card, .history-card, .artifact, .panel, .translation article,
+.source-list a, .results .hit, .quick-reference,
+.study-progress, .plan-panel, .saved-panel, .saved-item,
+.map-card, .map-info, .timeline-lane, .timeline-note,
+.visual-grid > *, .history-gallery > * {
+  color: var(--card-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.card, .panel, .translation article, .quick-reference { padding: 1.25rem; }
+.history-card, .artifact { padding: 0; overflow: hidden; }
+.history-copy, .artifact > div { padding: 1.25rem; }
+.card:hover, .history-card:hover, .artifact:hover,
+.source-list a:hover, .results .hit:hover, .map-card:hover {
+  border-color: var(--input);
+  box-shadow: var(--shadow-md);
+  transform: none;
+}
+.card h3, .history-card h3, .artifact h3, .translation h3 { color: var(--foreground); }
+.card p, .history-card p, .artifact p, .translation p,
+.section-head p, .head p, .intro p, .note, .facts,
+.history-card small, .event p, .map-info p, .source-list a span {
+  color: var(--muted-foreground);
+}
+.card .n, .history-card .date, .event time, .panel .lab, .verse .tag {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  color: #D8CDB6;
+  padding: .2rem .55rem;
+  font: 500 11px/1.4 var(--tp-label, monospace);
+  letter-spacing: .06em;
+}
+
+/* Forms and search fields */
+.search input, .quick-reference input, .quick-reference select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+select, textarea {
+  min-height: 2.5rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: #1B1916;
+  color: var(--foreground);
+  font: 400 14px/1.45 var(--tp-body, Georgia, serif);
+  box-shadow: none;
+}
+.search input::placeholder, input::placeholder, textarea::placeholder { color: #A79C8D; opacity: 1; }
+.search input:focus, .quick-reference input:focus, .quick-reference select:focus,
+input:focus, select:focus, textarea:focus {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(197 174 143 / .18);
+}
+.search input { padding: .7rem 2.8rem; }
+.search svg { color: var(--muted-foreground); stroke: currentColor; }
+.search kbd {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* Segmented controls, tabs, pagination and book navigation */
+.tabs { display: inline-flex; gap: .2rem; padding: .2rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--muted); }
+.tabs button { min-height: 2.25rem; padding: .45rem .7rem; border: 0; background: transparent; color: var(--muted-foreground); }
+.tabs button[aria-pressed="true"], .tabs button[aria-selected="true"] {
+  background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm);
+}
+.chapters { border-color: var(--border); }
+.chapters button { min-width: 2.35rem; min-height: 2.35rem; padding: .45rem .65rem; }
+.chapters button[aria-current="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.book { color: var(--foreground); border-radius: var(--radius-sm); }
+.book:hover, .recent button:hover { background: var(--accent); color: var(--foreground); }
+.book[aria-current="true"] { background: var(--accent); border-color: var(--input); color: var(--foreground); }
+.book em { color: var(--muted-foreground); }
+.recent button { color: var(--muted-foreground); border-radius: var(--radius-sm); }
+.pager button { padding: .875rem 1rem; }
+.pager button span { color: var(--muted-foreground); }
+
+/* Alerts, notices, progress and study controls */
+.notice, .caution, .commentary {
+  border: 1px solid var(--border);
+  border-left: 3px solid #A58F72;
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.notice b, .notice a, .caution .label { color: var(--foreground); }
+.study-progress, .plan-panel, .saved-panel { background: var(--card); border-color: var(--border); }
+.study-progress strong, .plan-panel strong, .saved-heading strong { color: var(--foreground); }
+.study-progress span, .plan-panel span { color: var(--muted-foreground); }
+.study-progress progress { accent-color: var(--primary); }
+.saved-item { background: var(--secondary); }
+.saved-open { color: var(--foreground); }
+.saved-note { color: var(--muted-foreground); }
+
+/* History guide surfaces: retain Samoan motifs as quiet texture, not colour blocks */
+.hero, .strip, .cta, .visual, .sources {
+  background: var(--background);
+  color: var(--foreground);
+}
+.hero::before, .hero::after { opacity: .12; }
+.hero .wrap, .hero-inner { position: relative; z-index: 1; }
+.hero h1, .hero h2, .hero h3, .hero .lead, .hero p,
+.strip h2, .strip p, .cta h2, .cta p { color: var(--foreground); }
+.hero .eyebrow, .strip .kicker, .cta .eyebrow,
+.section-head .kicker, .head .kicker, .kicker, .eyebrow { color: #D8B98F; }
+.hero-aside { color: var(--muted-foreground); }
+.facts { color: var(--muted-foreground); }
+.facts b { color: var(--foreground); }
+.rail { border-color: var(--border); }
+.rail div:before { background: var(--primary); }
+.rail .d, .rail p { color: var(--muted-foreground); }
+.visual-grid, .history-grid, .grid2, .grid3, .translation, .source-list { gap: 1rem; }
+.visual-inner, .sources-inner { color: var(--foreground); }
+.map-atlas, .map-grid, .map-info, .timeline-lanes, .timeline-lane,
+.timeline-note, .samoa-map-strip { background-color: var(--background); color: var(--foreground); }
+.map-card { display: block; color: var(--foreground); text-decoration: none; }
+.map-card:hover { border-color: var(--input); }
+.section-rule img, .rule img { opacity: .4; }
+
+/* Reader-specific surfaces and verse states */
+body.night-reader aside { background: #1E1B17; border-color: var(--border); }
+body.night-reader aside h2 { color: var(--muted-foreground); }
+body.night-reader .shell { background: var(--background); }
+body.night-reader .reader { color: var(--foreground); }
+body.night-reader .chapter-title, body.night-reader .chapter-head h1 { color: var(--foreground); }
+body.night-reader .verse { color: var(--foreground); }
+body.night-reader .verse:hover, body.night-reader .verse:target,
+body.night-reader .verse.marked, body.night-reader .verse.user-highlight {
+  background: #302A23;
+}
+body.night-reader .verse .en { color: #F1EBDD; }
+body.night-reader .verse .sm { color: #D9D0C2; border-color: #8D7961; }
+body.night-reader .verse .n { color: #C0B7A9; }
+body.night-reader .notice, body.night-reader .quick-reference,
+body.night-reader .results .hit { background: var(--card); border-color: var(--border); color: var(--foreground); }
+body.night-reader .quick-reference-heading span,
+body.night-reader .quick-reference label { color: var(--muted-foreground); }
+body.night-reader .quick-reference select,
+body.night-reader .quick-reference input { background: #1B1916; border-color: var(--input); color: var(--foreground); }
+body.night-reader .quick-go { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+body.night-reader footer, body.night-reader footer.site {
+  background: #100F0D; border-color: var(--border); color: var(--muted-foreground);
+}
+body.night-reader footer a, body.night-reader footer.site a { color: var(--foreground); }
+
+/* Consistent footer, responsive spacing and motion */
+footer, footer.site {
+  background: #100F0D;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+footer a, footer.site a { color: var(--foreground); }
+footer a:hover, footer.site a:hover { color: #F4B36A; }
+@media (max-width: 760px) {
+  .wrap { padding-inline: 1rem; }
+  .hero .wrap, .hero-inner { padding-top: 4rem; padding-bottom: 4.5rem; }
+  .intro, .section, .visual-inner, .sources-inner { padding-inline: 1rem; }
+  .intro { gap: 1.5rem; }
+  .head, .section-head { align-items: flex-start; gap: 1rem; flex-direction: column; }
+  .grid2, .grid3, .history-grid, .visual-grid, .translation, .source-list { grid-template-columns: 1fr; }
+  .card, .panel, .translation article, .quick-reference { padding: 1rem; }
+  .site-header .site-nav { gap: .5rem; }
+  .site-nav > a, .header-settings > summary { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
