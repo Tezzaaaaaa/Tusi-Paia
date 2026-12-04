@@ -1889,3 +1889,27 @@ body:not(.night-reader) .cta h2 { color: #F1EBDD !important; }
 @media (max-width: 760px) {
   body:not(.night-reader) { background-attachment: scroll; }
 }
+
+
+/* Lucide is the site's default interface icon system. Use the local sprite;
+   keep brand marks and Samoan decorative artwork as their own assets. */
+.site-header .reader-nav-cta,
+.site-header .header-settings > summary,
+.study-action,
+.pager button,
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.study-action .icon,
+.pager button .icon,
+.lang .icon,
+.header-settings > summary .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.study-action .icon { vertical-align: middle; }
+.pager button .icon { width: 1.125rem; height: 1.125rem; }
+.header-settings > summary { cursor: pointer; }
