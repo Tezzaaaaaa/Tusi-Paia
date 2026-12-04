@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#241D17">
+<meta name="theme-color" content="#171512">
 <title>Tusi Paʻia — English & Samoan Bible Reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader: the complete King James Version and the complete 1887 Samoan Bible side by side, with search in both languages, chapter navigation, three reading modes, a night theme and offline support.">
 <meta property="og:title" content="Tusi Paʻia — English & Samoan Bible Reader">
@@ -334,9 +334,6 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
     </button>
     <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
       <span aria-hidden="true">A⁺</span>
-    </button>
-    <button class="iconbtn theme-toggle" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to night reading mode" title="Switch to night reading mode">
-      <span aria-hidden="true" id="themeIcon" class="theme-icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-moon"/></svg></span><span class="lbl" id="themeLabel">Night</span>
     </button>
   </div>
 </header>
@@ -829,13 +826,8 @@ function resetSearchInput(clearValue) {
 
 /* ---------------- controls ---------------- */
 function applyReaderTheme() {
-  const night = store.get("readerTheme", "day") === "night";
-  document.body.classList.toggle("night-reader", night);
-  $("themeBtn").setAttribute("aria-pressed", String(night));
-  $("themeBtn").setAttribute("aria-label", night ? "Switch to day reading mode" : "Switch to night reading mode");
-  $("themeBtn").title = night ? "Switch to day reading mode" : "Switch to night reading mode";
-  $("themeIcon").innerHTML = '<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-' + (night ? "sun" : "moon") + '"/></svg>';
-  $("themeLabel").textContent = night ? "Day" : "Night";
+  // Night is the only supported site theme; ignore any legacy saved day setting.
+  document.body.classList.add("night-reader");
 }
 
 function applyFont() {
@@ -876,11 +868,6 @@ function closeMenu() {
 
 function wire() {
   applyReaderTheme();
-  $("themeBtn").addEventListener("click", () => {
-    const night = !document.body.classList.contains("night-reader");
-    store.set("readerTheme", night ? "night" : "day");
-    applyReaderTheme();
-  });
   $("quickReference").addEventListener("submit", jumpToReference);
   $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
   $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
