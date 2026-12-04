@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1D1A16">
+<meta name="theme-color" content="#241D17">
 <title>Tusi Paʻia — Bible reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader: the complete King James Version and the complete 1887 Samoan Bible side by side, with search in both languages, chapter navigation, three reading modes, a night theme and offline support.">
 <meta property="og:title" content="Tusi Paʻia — Bible reader">
@@ -19,19 +19,19 @@
 <meta name="apple-mobile-web-app-title" content="Tusi Paia">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-:root{color-scheme:light;--ink:#1D1A16;--tapa:#55493D;--paper:#EFEADF;--stone:#CDC8BD;--paper-hi:#F5F2E8;
---forest:#1D1A16;--forest2:#3A342C;--gold:#55493D;--gold2:#EFEADF;--rust:#1D1A16;--white:#F7F4EC;
---muted:#6B6157;--line:#8F8470;--serif:'Lora',Georgia,'Times New Roman',serif;
---display:'Fraunces','Lora',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+:root{color-scheme:light;--ink:#241D17;--tapa:#5A4E40;--paper:#EFE6D4;--stone:#D8CDB6;--paper-hi:#F7F1E3;
+--forest:#241D17;--forest2:#3A342C;--gold:#5A4E40;--gold2:#EFE6D4;--rust:#241D17;--white:#FBF6EC;
+--muted:#6B5D4C;--line:#736553;--serif:'Lora',Georgia,'Times New Roman',serif;
+--display:'Fraunces','Lora',Georgia,serif;--sans:'Space Mono',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.flag{height:20px;background:var(--paper);background-image:url("assets/motifs/siao-band-tile.svg");background-repeat:repeat-x;background-position:0 50%;background-size:26px 20px;border-bottom:1px solid var(--line)}
+.flag{height:20px;background:var(--paper);background-image:url("assets/motifs/b02-triangle-band.svg");background-repeat:repeat-x;background-position:0 50%;background-size:26px 20px;border-bottom:1px solid var(--line)}
 
 /* ---------- top bar ---------- */
-header.top{position:sticky;top:0;z-index:30;background:#EFEADFF2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:30;background:#EFE6D4F2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .in{max-width:1400px;margin:auto;padding:0 20px;height:66px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:600 17px var(--display);letter-spacing:.01em;white-space:nowrap}
 .brand img{width:36px;height:36px;display:block}
@@ -48,7 +48,7 @@ header.top .in{max-width:1400px;margin:auto;padding:0 20px;height:66px;display:f
 
 /* ---------- shell ---------- */
 .shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;align-items:start}
-aside{position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:18px 16px 60px;background:#F5F2E8}
+aside{position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:18px 16px 60px;background:#F7F1E3}
 aside h2{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--tapa);margin:20px 0 10px}
 aside h2:first-child{margin-top:4px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
@@ -62,7 +62,7 @@ aside h2:first-child{margin-top:4px}
 .book[aria-current="true"] em{color:#c8d5cf}
 .empty{font:12px var(--sans);color:var(--muted);padding:8px 4px}
 .recent{display:grid;gap:4px}
-.recent button{text-align:left;font:13px var(--sans);padding:7px 9px;border-radius:6px;color:#55493D}
+.recent button{text-align:left;font:13px var(--sans);padding:7px 9px;border-radius:6px;color:#5A4E40}
 .recent button:hover{background:#EAE5D9;color:var(--forest)}
 
 main{min-height:calc(100vh - 66px);padding:0 0 90px}
@@ -73,21 +73,21 @@ h1.chapter-title{font-family:var(--display);font-weight:600;font-size:clamp(30px
 .sm-name{font:400 14px var(--sans);color:var(--muted);margin:0 0 20px}
 
 .chapters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.chapters button{min-width:34px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--white);font:13px var(--sans);color:#55493D}
+.chapters button{min-width:34px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--white);font:13px var(--sans);color:#5A4E40}
 .chapters button:hover{border-color:var(--gold)}
 .chapters button[aria-current="true"]{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:600}
 
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .toolbar .spacer{flex:1}
-.notice{border:1px solid #CDC8BD;background:#F5F2E8;border-radius:8px;padding:14px 16px;font:13px/1.7 var(--sans);color:#55493D;margin:0 0 24px}
-.notice b{color:#55493D}
+.notice{border:1px solid #D8CDB6;background:#F7F1E3;border-radius:8px;padding:14px 16px;font:13px/1.7 var(--sans);color:#5A4E40;margin:0 0 24px}
+.notice b{color:#5A4E40}
 .notice a{color:var(--rust)}
 
 .verses{font-family:var(--serif);font-size:var(--reading);line-height:1.85}
 .verse{position:relative;padding:4px 0 4px 34px;scroll-margin-top:84px;border-radius:6px}
 .verse:hover{background:#EAE5D999}
 .verse .n{position:absolute;left:0;top:6px;width:26px;text-align:right;font:11px var(--sans);color:#8A7F70;font-weight:600}
-.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #CDC8BD;font:15px/1.7 var(--serif);color:#4f5f57}
+.verse .sm{display:block;margin-top:6px;padding-left:12px;border-left:2px solid #D8CDB6;font:15px/1.7 var(--serif);color:#4f5f57}
 .verses.only-sm{--reading:20px}
 .verses.only-sm .verse{padding-left:34px}
 .verses.only-sm .verse>.en{display:none}
@@ -100,7 +100,7 @@ p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(
 .pager{display:flex;justify-content:space-between;gap:10px;margin:28px 0 0}
 .pager button{flex:1;border:1px solid var(--line);background:var(--white);border-radius:8px;padding:14px;font:12px var(--sans);color:var(--forest);text-align:left}
 .pager button:hover{border-color:var(--gold)}
-.pager button span{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:#55493D;text-transform:uppercase;margin-bottom:3px}
+.pager button span{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:#5A4E40;text-transform:uppercase;margin-bottom:3px}
 .pager button:last-child{text-align:right}
 .pager button[disabled]{opacity:.4;cursor:default}
 
@@ -108,7 +108,7 @@ p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(
 .results .hit{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--white);margin-bottom:8px;font:15px/1.7 var(--serif)}
 .results .hit:hover{border-color:var(--gold)}
 .results .hit b{display:block;font:600 10px var(--sans);letter-spacing:.16em;color:var(--rust);text-transform:uppercase;margin-bottom:5px}
-.results .hit mark{background:#CDC8BD;color:inherit;border-radius:2px}
+.results .hit mark{background:#D8CDB6;color:inherit;border-radius:2px}
 
 /* ---------- states ---------- */
 .center{max-width:640px;margin:0 auto;padding:80px 24px;text-align:center}
@@ -125,7 +125,7 @@ p.endnote{font:12px/1.8 var(--sans);color:var(--muted);border-top:1px solid var(
 footer.site{border-top:1px solid var(--line);background:var(--white);position:relative}
 footer.site:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background-image:url("assets/motifs/siao-grid.svg");background-repeat:repeat-x;background-size:20px 9px;opacity:.16;pointer-events:none}
 footer.site .in{max-width:1400px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:12px/1.7 var(--sans);color:var(--muted)}
-footer.site a{color:#55493D}
+footer.site a{color:#5A4E40}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -162,13 +162,13 @@ footer.site a{color:#55493D}
 
 /* Search-led dark header */
 :root{color-scheme:light}
-header.top{background:#1D1A16F5;border-bottom:1px solid #ffffff20;color:#F7F4EC}
-header.top .brand,header.top .brand small{color:#F7F4EC}
+header.top{background:#241D17F5;border-bottom:1px solid #ffffff20;color:#FBF6EC}
+header.top .brand,header.top .brand small{color:#FBF6EC}
 header.top .brand img{filter:brightness(0) invert(1)}
-header.top .iconbtn{background:#292621;border-color:#514b43;color:#F7F4EC}
+header.top .iconbtn{background:#292621;border-color:#514b43;color:#FBF6EC}
 header.top .iconbtn:hover{background:#39332b;border-color:#8e806d}
 header.top .search{flex:0 1 min(620px,52vw);width:min(620px,52vw);max-width:620px;margin:0 auto}
-header.top .search input{min-height:48px;padding:13px 48px 13px 46px;border:1px solid #5b554b;border-radius:999px;background:#292621;color:#fff;font:500 15px var(--sans);box-shadow:0 5px 22px #0003;caret-color:#EFEADF}
+header.top .search input{min-height:48px;padding:13px 48px 13px 46px;border:1px solid #5b554b;border-radius:999px;background:#292621;color:#fff;font:500 15px var(--sans);box-shadow:0 5px 22px #0003;caret-color:#EFE6D4}
 header.top .search input::placeholder{color:#c2bbae;opacity:1}
 header.top .search input:focus{background:#302c26;border-color:#d4c7b2;box-shadow:0 0 0 3px #efeadd30,0 8px 28px #0005}
 header.top .search svg{stroke:#d8d0c3;width:18px;height:18px;left:17px}
@@ -195,19 +195,19 @@ header.top .search kbd{right:15px;background:#403a32;border-color:#62594d;color:
 /* Reader themes — the Tusi Paʻia ink, tapa, paper and stone palette */
 body.night-reader{
  color-scheme:dark;
- --ink:#EFEADF;
+ --ink:#EFE6D4;
  --tapa:#8A7967;
- --paper:#1D1A16;
- --stone:#CDC8BD;
+ --paper:#241D17;
+ --stone:#D8CDB6;
  --paper-hi:#302A23;
  --white:#29241F;
- --muted:#CDC8BD;
- --line:#55493D;
- --forest:#EFEADF;
- --forest2:#CDC8BD;
- --gold:#CDC8BD;
- --gold2:#55493D;
- --rust:#CDC8BD;
+ --muted:#D8CDB6;
+ --line:#5A4E40;
+ --forest:#EFE6D4;
+ --forest2:#D8CDB6;
+ --gold:#D8CDB6;
+ --gold2:#5A4E40;
+ --rust:#D8CDB6;
  background:var(--paper);
  color:var(--ink);
 }
@@ -296,6 +296,15 @@ body.night-reader .quick-reference input{background:#171512;color:#F1EBDD;border
 body.night-reader .quick-reference select option{background:#171512;color:#F1EBDD}
 body.night-reader .center code{background:#3A342C;color:#F1EBDD}
 
+
+/* Brand Board Terracotta Chapter Band & Tab Fix */
+:root{--terracotta:#A84F33;--terracotta-text:#94452C;--olive:#5B6C3C;--apricot:#F4B36A;--sand:#D8CDB6;--linen:#EFE6D4;}
+.chapter-head{background:var(--terracotta);color:#FBF6EC;padding:28px 24px 24px;border-radius:10px;margin-bottom:24px;text-align:center;position:relative;overflow:hidden}
+.chapter-head .crumb{color:#F4B36A;font-family:"Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.chapter-head h1.chapter-title{color:#FBF6EC;font-family:"Fraunces",Georgia,serif;font-weight:700;margin:6px 0 4px}
+.chapter-head .sm-name{color:#F7F1E3;opacity:.92}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tabs button{font-size:11px;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em}
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
 </head>
@@ -305,7 +314,7 @@ body.night-reader .center code{background:#3A342C;color:#F1EBDD}
 <header class="top">
   <div class="in">
     <a class="brand" href="landing.html" aria-label="Tusi Paʻia home">
-      <img src="assets/mark-ink.svg" alt="" width="28" height="28">
+      <img src="assets/tusi-paia-mark.svg" alt="" width="28" height="28">
       <span>TUSI PAIA<small>Bible reader · Gagana Samoa / English</small></span>
     </a>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library">
@@ -369,9 +378,9 @@ body.night-reader .center code{background:#3A342C;color:#F1EBDD}
         </form>
         <div class="results" id="searchResults" role="region" aria-label="Search results" hidden></div>
         <article id="chapterView">
-          <div class="crumb" id="crumb"></div>
+          <div class="chapter-head"><div class="crumb" id="crumb"></div>
           <h1 class="chapter-title" id="chapterTitle" tabindex="-1"></h1>
-          <p class="sm-name" id="chapterSm"></p>
+          <p class="sm-name" id="chapterSm"></p></div>
           <div class="chapters" id="chapterChips" role="group" aria-label="Choose a chapter"></div>
           <div class="toolbar">
             <button class="iconbtn" id="smToggle" type="button" aria-pressed="true">Reading: English + Samoan</button>
@@ -394,7 +403,7 @@ body.night-reader .center code{background:#3A342C;color:#F1EBDD}
 
 <footer class="site">
   <div class="in">
-    <div>Tusi Paʻia · King James Version (1769), public domain · Samoan samples from the Samoan Edited Old Version (SOV, 2017).</div>
+    <div>Tusi Paʻia · King James Version (1769), public domain · Samoan samples from the Samoan Edited Old Version (SOV, 1887).</div>
     <div><a href="landing.html">Home</a> · <a href="index.html">History guide</a> · <a href="README.md">Read me</a></div>
   </div>
 </footer>
