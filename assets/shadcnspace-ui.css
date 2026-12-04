@@ -1730,3 +1730,162 @@ footer a:hover, footer.site a:hover { color: #F4B36A; }
   .history-fold .fold-hint, .history-fold-card .fold-hint { font-size: 10px; }
   .history-grid .history-fold > summary { min-height: 0; }
 }
+
+
+/* ==========================================================================
+   Shared night canvas + Samoan motif treatment — landing and history
+   Keep both pages on one ink ground, with the same quiet siapō pattern.
+   ========================================================================== */
+body:not(.night-reader) {
+  color-scheme: dark;
+  background-color: #171512;
+  background-image:
+    linear-gradient(rgb(23 21 18 / .94), rgb(23 21 18 / .94)),
+    url("motifs/b09-pinwheel.svg");
+  background-repeat: repeat;
+  background-size: auto, 76px 76px;
+  background-attachment: fixed;
+  color: #F1EBDD;
+}
+body:not(.night-reader) main,
+body:not(.night-reader) main > section,
+body:not(.night-reader) .intro,
+body:not(.night-reader) .section,
+body:not(.night-reader) .visual,
+body:not(.night-reader) .sources,
+body:not(.night-reader) .trust,
+body:not(.night-reader) .strip,
+body:not(.night-reader) .cta,
+body:not(.night-reader) .hero {
+  background-color: transparent !important;
+  color: #F1EBDD;
+}
+body:not(.night-reader) .hero,
+body:not(.night-reader) .strip,
+body:not(.night-reader) .cta {
+  background-image:
+    linear-gradient(rgb(23 21 18 / .12), rgb(23 21 18 / .12)),
+    url("motifs/a01-rosette.svg");
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 180px 180px;
+  background-position: center, right -30px top -30px;
+}
+body:not(.night-reader) .hero::before,
+body:not(.night-reader) .hero::after { opacity: .10; }
+body:not(.night-reader) .flag,
+body:not(.night-reader) .flagline {
+  background-color: #171512;
+  background-image: url("motifs/b02-triangle-band.svg");
+  border-color: var(--border);
+}
+body:not(.night-reader) header,
+body:not(.night-reader) header.top,
+body:not(.night-reader) header.site-header {
+  background: rgb(23 21 18 / .94);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+body:not(.night-reader) main h1,
+body:not(.night-reader) main h2,
+body:not(.night-reader) main h3,
+body:not(.night-reader) main h4,
+body:not(.night-reader) main p,
+body:not(.night-reader) main li,
+body:not(.night-reader) main td,
+body:not(.night-reader) main th,
+body:not(.night-reader) .intro p,
+body:not(.night-reader) .section-head p,
+body:not(.night-reader) .head p,
+body:not(.night-reader) .event p,
+body:not(.night-reader) .history-card p,
+body:not(.night-reader) .artifact p,
+body:not(.night-reader) .translation p,
+body:not(.night-reader) .facts,
+body:not(.night-reader) .note,
+body:not(.night-reader) .caution {
+  color: #C0B7A9 !important;
+}
+body:not(.night-reader) main h1,
+body:not(.night-reader) main h2,
+body:not(.night-reader) main h3,
+body:not(.night-reader) main h4,
+body:not(.night-reader) .history-card h3,
+body:not(.night-reader) .artifact h3,
+body:not(.night-reader) .translation h3,
+body:not(.night-reader) .facts b {
+  color: #F1EBDD !important;
+}
+body:not(.night-reader) .eyebrow,
+body:not(.night-reader) .kicker,
+body:not(.night-reader) .date,
+body:not(.night-reader) .event time,
+body:not(.night-reader) .steps b,
+body:not(.night-reader) .panel .lab {
+  color: #D8B98F !important;
+}
+body:not(.night-reader) .card,
+body:not(.night-reader) .panel,
+body:not(.night-reader) .history-card,
+body:not(.night-reader) .artifact,
+body:not(.night-reader) .translation article,
+body:not(.night-reader) .history-gallery figure,
+body:not(.night-reader) .source-list a,
+body:not(.night-reader) .map-atlas,
+body:not(.night-reader) .map-card,
+body:not(.night-reader) .map-info,
+body:not(.night-reader) .timeline-lane,
+body:not(.night-reader) .timeline-note,
+body:not(.night-reader) .event {
+  background: #211E1A !important;
+  color: #F1EBDD;
+  border-color: #514638;
+}
+body:not(.night-reader) .history-gallery figcaption,
+body:not(.night-reader) .history-gallery strong,
+body:not(.night-reader) .source-list a span,
+body:not(.night-reader) .muted,
+body:not(.night-reader) .meta,
+body:not(.night-reader) figcaption {
+  color: #C0B7A9 !important;
+}
+body:not(.night-reader) blockquote,
+body:not(.night-reader) .callout,
+body:not(.night-reader) .note,
+body:not(.night-reader) .caution {
+  background: #302A23 !important;
+  border-color: #8D7961 !important;
+  color: #D8CDB6 !important;
+}
+body:not(.night-reader) .map-atlas {
+  background-image:
+    linear-gradient(rgb(33 30 26 / .94), rgb(33 30 26 / .94)),
+    url("motifs/b25-rosette-border.svg") !important;
+  background-repeat: repeat, repeat-x;
+  background-size: auto, 420px 15px;
+}
+body:not(.night-reader) .visual {
+  background-image:
+    linear-gradient(rgb(23 21 18 / .94), rgb(23 21 18 / .94)),
+    url("motifs/b25-rosette-border.svg") !important;
+  background-repeat: repeat, repeat-x;
+  background-size: auto, 420px 15px;
+  background-position: center, top;
+}
+body:not(.night-reader) footer,
+body:not(.night-reader) footer.site {
+  background: #100F0D !important;
+  color: #C0B7A9 !important;
+  border-color: var(--border);
+}
+body:not(.night-reader) footer a { color: #F1EBDD !important; }
+body:not(.night-reader) .hero p,
+body:not(.night-reader) .strip p,
+body:not(.night-reader) .cta p { color: #C0B7A9 !important; }
+body:not(.night-reader) .hero h1,
+body:not(.night-reader) .hero h2,
+body:not(.night-reader) .hero h3,
+body:not(.night-reader) .strip h2,
+body:not(.night-reader) .cta h2 { color: #F1EBDD !important; }
+@media (max-width: 760px) {
+  body:not(.night-reader) { background-attachment: scroll; }
+}
