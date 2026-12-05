@@ -1,8 +1,8 @@
-Fraunces, Lora and DM Sans are used under the SIL Open Font License, Version 1.1.
+Fraunces, Lora and Space Mono are used under the SIL Open Font License, Version 1.1.
 Files in this directory are the @fontsource builds of those families (latin subsets).
 
 - Fraunces: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 - Lora: Copyright 2011 The Lora Project Authors (github.com/cyrealtype/Lora-Cyrillic)
-- DM Sans: Copyright 2014 The DM Sans Project Authors (github.com/googlefonts/dm-fonts)
+- Space Mono: Copyright 2016 The Space Mono Project Authors (github.com/googlefonts/spacemono)
 
 Full licence text: https://openfontlicense.org

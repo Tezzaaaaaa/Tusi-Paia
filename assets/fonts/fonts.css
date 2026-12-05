@@ -1,19 +1,7 @@
 /* Tusi Paʻia — brand typefaces, self-hosted so the site works offline.
-   THREE TYPEFACES · ONE SYSTEM (locked by the Tusi Paʻia Brand Board):
-     DISPLAY  Fraunces 600 / 700 — wordmark, chapter titles, headings
-     BODY     Lora 400           — scripture and all reading text
-     LABEL    Space Mono 400     — small caps labels, wide tracking
-   All SIL OFL, see OFL.txt and SPACE-MONO-LICENSE.txt.
-
-   Latin-ext subsets are included so Samoan macrons (ā ē ī ō ū) render in the
-   brand faces rather than falling back to a system serif.
-
-   ʻOKINA NOTE — Fraunces and Space Mono ship no glyph for U+02BB (ʻ), the
-   Samoan ʻokina, so a heading like “Tusi Paʻia” would otherwise set that one
-   character in a fallback font at a different weight. The tiny `okina-*.woff2`
-   faces below carry the family's own opening-quote glyph mapped to U+02BB and
-   are scoped to that single codepoint. They are declared last so they win for
-   U+02BB only; every other character still comes from the full subset. */
+   Fraunces (display), Lora (body), Space Mono (labels) — all SIL OFL, see OFL.txt.
+   Latin-ext subsets are included so Samoan macrons (ā ē ī ō ū) render correctly.
+   Three typefaces, one system: the brand board is locked. */
 
 /* ---------------- Fraunces · display ---------------- */
 @font-face {
@@ -171,46 +159,4 @@
   font-display: swap;
   src: url("space-mono-latin-ext-400-normal.woff2") format("woff2");
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* ---------------- ʻokina (U+02BB) patches — keep these last ---------------- */
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("okina-fraunces-600.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("okina-fraunces-700.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url("okina-fraunces-600-italic.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("okina-fraunces-700-italic.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("okina-space-mono-400.woff2") format("woff2");
-  unicode-range: U+02BB;
 }
