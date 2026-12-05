@@ -4,188 +4,530 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EFE6D4">
-<meta name="description" content="Tusi Paia is a free, illustrated, bilingual (English and Gagana Samoa) guide to the history of the Bible, from ancient scrolls to the Samoan Bible.">
-<meta property="og:title" content="Tusi Paʻia — The Bible through time">
-<meta property="og:description" content="An illustrated, bilingual guide to the Bible's history, manuscripts, translations and the Samoan story.">
+<meta name="description" content="Tusi Paʻia is a free, illustrated, bilingual (English and Gagana Samoa) Bible reader and historical companion to the Samoan Bible.">
+<meta property="og:title" content="Tusi Paʻia — Bilingual Bible & Samoan Bible History">
+<meta property="og:description" content="The complete King James Version and the 1887 Samoan Bible side by side, with an illustrated guide to the Bible's history and the Samoan story.">
 <meta property="og:type" content="website">
-<title>Tusi Paʻia — Bilingual Bible & Samoan Bible History</title>
+<meta property="og:image" content="assets/social-card.png">
+<title>Tusi Paʻia — Bilingual Bible &amp; Samoan Bible History</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-180.png">
-<meta property="og:image" content="assets/social-card.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-:root{color-scheme:light;--ink:#241D17;--tapa:#A84F33;--paper:#EFE6D4;--stone:#D8CDB6;--paper-hi:#EFE6D4;
---forest:#241D17;--forest2:#5B6C3C;--gold:#A84F33;--gold2:#F4B36A;--rust:#A84F33;--white:#EFE6D4;
---muted:#655D53;--line:#241D17;--serif:'Lora',Georgia,'Times New Roman',serif;
---display:'Fraunces','Lora',Georgia,serif;--sans:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
---terra:#A84F33;--olive:#5B6C3C;--apricot:#F4B36A;--linen:#EFE6D4;--sand:#D8CDB6}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.flag{position:relative;height:26px;background:var(--paper)}
-/* official tapa band motif across the top, from the brand board */
-.flag{position:relative;height:26px;background:var(--paper);
-  background-image:url("assets/motifs/band-triangles.png");
-  background-repeat:repeat-x;background-position:0 50%;background-size:auto 26px;opacity:1}
-.flag:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
-.wrap{max-width:1180px;margin:auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:20;background:#EFE6D4F0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 18px var(--display);letter-spacing:.01em}
-.brand .logo{height:28px;width:auto;display:block}
-nav{display:flex;gap:26px;align-items:center;font:13px var(--sans);color:var(--muted)}
-nav a{text-decoration:none}nav a:hover{color:var(--rust)}
-.btn{display:inline-block;padding:14px 22px;text-decoration:none;font:12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;background:var(--linen);color:var(--ink);transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--terra);color:var(--linen);border-color:var(--terra)}
-.btn.primary:hover{background:#8F4229;border-color:#8F4229}
-.btn.ghost{border-color:#EFE6D466;background:transparent;color:var(--linen)}
-.btn.ghost:hover{background:#EFE6D414}
-.btn.dark{background:var(--ink);color:var(--linen);padding:11px 18px}
-.eyebrow{font-family:var(--sans);font-weight:500;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
-.kicker{font-family:var(--sans);font-weight:500;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
-.hero .eyebrow{color:var(--linen)}
-
-/* siapō dividers — the board says use sparingly, so: one rule, one tint, one watermark */
-.rule{max-width:1180px;margin:0 auto;padding:34px 24px 0;display:flex;align-items:center;gap:16px}
-.rule:before,.rule:after{content:"";flex:1;height:1px;background:var(--ink);opacity:.4}
-.rule img{display:block;width:30px;height:30px;opacity:.85}
-
-/* faint pinwheel field behind the dark timeline: tinted, never competing with text */
-.strip{position:relative;overflow:hidden}
-.strip:before{content:"";position:absolute;inset:0;background-image:url("assets/motifs/starburst-linen.png");
-  background-repeat:repeat;background-size:120px 120px;opacity:.05;pointer-events:none}
-.strip .wrap{position:relative;z-index:1}
-
-/* rosette watermark for the Samoan story */
-.samoa{position:relative}
-.samoa:before{content:"";position:absolute;right:-30px;top:-10px;width:290px;height:290px;
-  background-image:url("assets/motifs/compass-rosette.png");background-repeat:repeat;
-  background-size:150px 150px;opacity:.07;pointer-events:none}
-.samoa>*{position:relative;z-index:1}
-
-/* zigzag hairline where the closing panel begins */
-.cta{position:relative}
-.cta:before{content:"";position:absolute;left:0;right:0;top:0;height:13px;
-  background-image:url("assets/motifs/band-triangles-linen.png");background-repeat:repeat-x;
-  background-size:auto 18px;opacity:.3;pointer-events:none}
-
-/* grid hairline above the footer */
-footer{position:relative}
-footer:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
-  background-image:url("assets/motifs/weave-linen.png");background-repeat:repeat-x;
-  background-size:auto 14px;opacity:.2;pointer-events:none}
-
-/* hero */
-.hero{background:var(--terra);color:var(--linen);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:640px;height:640px;border:1px solid #EFE6D426;border-radius:50%;right:-160px;top:-200px;box-shadow:0 0 0 50px #EFE6D40f,0 0 0 105px #EFE6D40a}
-.hero h1 em{color:var(--apricot)}
-.hero-tag{margin:0 0 12px}.hero-tag img{display:block;height:16px;width:auto;opacity:.95}
-.hero .wrap{position:relative;padding-top:96px;padding-bottom:104px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(46px,7.4vw,92px);line-height:1;letter-spacing:-.045em;margin:22px 0}
-h1 em{font-style:italic;color:var(--gold2)}
-.hero p.lead{font:18px/1.8 var(--serif);color:var(--linen);max-width:560px;margin:0}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.facts{display:flex;gap:30px;flex-wrap:wrap;margin-top:44px;font:12px var(--sans);color:var(--linen)}
-.facts b{display:block;font:normal 28px var(--serif);color:var(--linen);letter-spacing:-.02em}
-.verse{background:#EFE6D412;border:1px solid #EFE6D433;border-radius:6px;padding:28px;position:relative;z-index:1}
-.verse .tag{font:600 10px var(--sans);letter-spacing:.2em;color:var(--linen)}
-.verse q{display:block;font-size:22px;line-height:1.4;margin:10px 0 4px;quotes:none}
-.verse small{display:block;font:12px var(--sans);color:var(--linen);opacity:.85}
-.verse hr{border:0;border-top:1px solid #EFE6D426;margin:22px 0}
-
-/* sections */
-section{padding:84px 0}
-h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
-.head p{max-width:460px;font:15px/1.8 var(--serif);color:var(--muted);margin:0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px}
-.card .n{font:600 11px var(--sans);letter-spacing:.12em;color:var(--rust)}
-.card h3{font-family:var(--display);font-weight:600;font-size:21px;margin:14px 0 10px;line-height:1.2}
-.card p{font:14px/1.75 var(--serif);color:var(--muted);margin:0}
-
-/* timeline strip */
-.strip{background:var(--olive);color:var(--linen)}
-.strip h2{font-family:var(--display);font-weight:600;color:var(--linen)}.strip .head p{color:var(--linen)}
-.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid #EFE6D433;margin-top:10px}
-.rail div{padding:26px 22px 0 0;position:relative}
-.rail div:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold2)}
-.rail .d{font:600 11px var(--sans);letter-spacing:.1em;color:var(--linen)}
-.rail h3{font-family:var(--display);font-weight:600;font-size:19px;margin:10px 0 8px}
-.rail p{font:13px/1.7 var(--serif);color:var(--linen);margin:0}
-.strip .more{margin-top:44px}
-
-/* compare */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.panel{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:32px}
-.panel.sm{background:var(--sand);border-color:var(--line)}
-.panel .lab{font:600 10px var(--sans);letter-spacing:.2em;color:var(--rust)}
-.panel q{display:block;font-size:26px;line-height:1.35;margin:14px 0 10px;quotes:none}
-.panel small{font:12px var(--sans);color:var(--muted)}
-.note{margin-top:14px;font:15px/1.8 var(--serif);color:var(--muted);max-width:760px}
-
-/* samoa */
-.samoa{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
-.samoa p{font:15px/1.85 var(--serif);color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-.steps li{padding:0 0 26px 26px;position:relative}
-.steps li:before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--rust)}
-.steps b{font:600 11px var(--sans);letter-spacing:.1em;color:var(--rust)}
-.steps h3{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 6px}
-.steps p{margin:0;font:14px/1.75 var(--serif)}
-
-/* trust */
-.trust{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.trust .grid3 .card{background:var(--paper)}
-
-/* cta */
-.cta{background:var(--terracotta);color:var(--paper);text-align:center;padding:96px 0}
-.cta h2{font-family:var(--display);font-weight:600;color:#fff;max-width:680px;margin:14px auto 18px}
-.cta p{font:16px/1.8 var(--serif);color:var(--linen);max-width:520px;margin:0 auto 32px}
-.cta .actions{justify-content:center}
-footer{background:var(--ink);color:var(--linen);font:12px/1.7 var(--sans);padding:34px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:var(--linen)}
-
-@media(max-width:900px){
- nav a:not(.btn){display:none}
- .hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:72px}
- .head{flex-direction:column;align-items:flex-start;gap:16px}
- .grid3,.compare,.samoa{grid-template-columns:1fr}
- #reader .card{grid-template-columns:1fr!important;text-align:left}
- #reader .card img{width:64px;height:64px}
- .rail{grid-template-columns:1fr;border-top:0;border-left:1px solid #EFE6D433;margin-left:4px}
- .rail div{padding:0 0 26px 24px}.rail div:before{top:6px;left:-5px}
- section{padding:60px 0}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-.hero-card,.hero-card q,.hero-card .ref,.hero-card span,.hero-card p{color:#241D17 !important;opacity:1 !important}
-.compare .card,.compare .card *{color:#241D17 !important;background:#FBF6EC}
-.compare .card .pill,.compare .card .tag{background:#241D17 !important;color:#FBF6EC !important}
-.hero p,.hero .stat span,.strip p,.cta p{color:#FBF6EC !important;opacity:.96 !important}
-footer,footer a,footer p{color:#FBF6EC !important}
-.hero h1,.hero h2,.hero h3,.hero .eyebrow,.strip h1,.strip h2,.strip h3,.strip .eyebrow,.cta h1,.cta h2,.cta h3,.cta .eyebrow{color:#FBF6EC !important}
-section:not(.hero):not(.strip):not(.cta) h1,section:not(.hero):not(.strip):not(.cta) h2,section:not(.hero):not(.strip):not(.cta) h3,section:not(.hero):not(.strip):not(.cta) h4{color:#241D17 !important}
-section:not(.hero):not(.strip):not(.cta) .eyebrow{color:#94452C !important}
-</style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
+<style>
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Hero: Terracotta ground, Linen type, Apricot italic ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--tp-terracotta);
+  color: var(--tp-linen);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border: 1px solid rgb(239 230 212 / 0.16);
+  border-radius: 50%;
+  right: -160px;
+  top: -200px;
+  box-shadow: 0 0 0 50px rgb(239 230 212 / 0.06), 0 0 0 105px rgb(239 230 212 / 0.04);
+  pointer-events: none;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  padding-top: 88px;
+  padding-bottom: 96px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin: 18px 0 16px;
+}
+
+.hero-tag {
+  margin: 0 0 18px;
+}
+
+.hero-tag img {
+  display: block;
+  height: 16px;
+  width: auto;
+  opacity: 0.96;
+}
+
+.hero p.lead {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.facts {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(239 230 212 / 0.24);
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.facts b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+  color: var(--tp-linen);
+}
+
+.hero .verse {
+  padding: 28px;
+}
+
+.hero .verse q {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  line-height: 1.48;
+  margin: 12px 0 6px;
+  quotes: none;
+  color: var(--tp-linen);
+}
+
+.hero .verse small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--tp-linen);
+  opacity: 0.88;
+}
+
+.hero .verse hr {
+  border: 0;
+  border-top: 1px solid rgb(239 230 212 / 0.24);
+  margin: 20px 0;
+}
+
+/* ---------- Page Sections ---------- */
+main > section {
+  padding: 80px 0;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  margin: 10px 0 0;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 38px;
+}
+
+.head p {
+  max-width: 470px;
+  font-size: 0.96875rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Reader Feature Banner */
+.reader-feature {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+}
+
+.reader-feature > img {
+  display: block;
+  width: 118px;
+  height: auto;
+}
+
+.reader-feature h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 8px 0 10px;
+}
+
+.reader-feature h2 em {
+  font-style: italic;
+  color: var(--tp-terracotta);
+}
+
+.reader-feature p {
+  font-size: 0.96875rem;
+  line-height: 1.75;
+  margin: 0;
+  max-width: 620px;
+}
+
+/* 3-Column Feature & Principle Grid */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card h3 {
+  font-size: 1.3125rem;
+  margin: 14px 0 8px;
+}
+
+.card p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* ---------- Olive Timeline Strip (Starburst low-opacity texture) --------- */
+.strip {
+  position: relative;
+  overflow: hidden;
+  background: var(--tp-olive);
+  border-top: 1px solid var(--tp-ink);
+  border-bottom: 1px solid var(--tp-ink);
+}
+
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/motifs/starburst-linen.png");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.strip .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgb(239 230 212 / 0.32);
+  margin-top: 12px;
+}
+
+.rail > div {
+  position: relative;
+  padding: 26px 22px 0 0;
+}
+
+.rail > div::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tp-apricot);
+}
+
+.rail .d {
+  color: var(--tp-apricot);
+  letter-spacing: 0.12em;
+}
+
+.rail h3 {
+  font-size: 1.1875rem;
+  margin: 10px 0 8px;
+  color: var(--tp-linen);
+}
+
+.rail p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.strip .more {
+  margin-top: 40px;
+}
+
+/* ---------- Bilingual Passage Comparison Preview ------------------------- */
+.compare-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  padding: 30px;
+}
+
+.panel.sm {
+  background: var(--tp-sand);
+}
+
+.panel q {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.3vw, 26px);
+  line-height: 1.42;
+  margin: 14px 0 12px;
+  quotes: none;
+  color: var(--tp-ink);
+}
+
+.panel small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.compare-note {
+  margin: 18px 0 0;
+  max-width: 780px;
+}
+
+/* ---------- The Samoan Story (Single Rosette Watermark) ------------------ */
+.samoa-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 16px;
+}
+
+.samoa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.samoa::before {
+  content: "";
+  position: absolute;
+  right: -36px;
+  bottom: -24px;
+  width: 240px;
+  height: 240px;
+  background-image: url("assets/motifs/compass-rosette.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.samoa > * {
+  position: relative;
+  z-index: 1;
+}
+
+.samoa p {
+  font-size: 0.96875rem;
+  line-height: 1.85;
+  margin: 14px 0 24px;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--tp-ink);
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 26px 26px;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tp-terracotta);
+}
+
+.steps h3 {
+  font-size: 1.25rem;
+  margin: 6px 0 6px;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+/* ---------- Sand Editorial Trust Section --------------------------------- */
+.trust {
+  background: var(--tp-sand);
+  border-top: 1px solid var(--tp-ink);
+  border-bottom: 1px solid var(--tp-ink);
+}
+
+.trust .card {
+  background: var(--tp-linen);
+}
+
+/* ---------- Terracotta Closing CTA --------------------------------------- */
+.cta {
+  position: relative;
+  background: var(--tp-terracotta);
+  text-align: center;
+  padding: 92px 0;
+}
+
+.cta h2 {
+  max-width: 680px;
+  margin: 12px auto 16px;
+}
+
+.cta p {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 30px;
+}
+
+.cta .actions {
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* ---------- Footer ------------------------------------------------------- */
+footer {
+  padding: 32px 0;
+}
+
+footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer .foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Responsive --------------------------------------------------- */
+@media (max-width: 920px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 64px;
+    padding-bottom: 72px;
+  }
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .reader-feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .reader-feature > img {
+    width: 96px;
+  }
+  .grid3,
+  .compare-panels,
+  .samoa {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 1px solid rgb(239 230 212 / 0.32);
+    margin-left: 4px;
+  }
+  .rail > div {
+    padding: 0 0 26px 24px;
+  }
+  .rail > div:last-child {
+    padding-bottom: 0;
+  }
+  .rail > div::before {
+    top: 6px;
+    left: -5px;
+  }
+  main > section {
+    padding: 60px 0;
+  }
+}
+</style>
 </head>
 <body>
 <link rel="preload" as="image" href="assets/icons/lucide-sprite.svg" crossorigin>
 <div class="flag" aria-hidden="true"></div>
-<header class="top">
+<header class="top site-header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Tusi Paʻia home"><img class="logo" src="assets/mark-ink.png" alt="" width="29" height="29">Tusi Paʻia</a>
+    <a class="brand" href="#top" aria-label="Tusi Paʻia home">
+      <img class="logo" src="assets/mark-ink.png" alt="" width="32" height="26">
+      <span>Tusi Paʻia</span>
+    </a>
     <nav class="site-nav" aria-label="Primary">
-      <a class="reader-nav-cta" href="bible.html"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Bible reader</a>
+      <a href="landing.html" aria-current="page">Home</a>
+      <a href="index.html">History guide</a>
+      <a class="reader-nav-cta" href="bible.html">
+        <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Bible reader
+      </a>
       <details class="header-settings">
-        <summary aria-label="Settings"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>Settings</summary>
-        <div class="settings-menu"><p><strong>Reader settings</strong><span>Adjust language and text size in the reader.</span></p><a href="bible.html#settings">Reader settings</a></div>
+        <summary aria-label="Settings">
+          <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>Settings
+        </summary>
+        <div class="settings-menu">
+          <p><strong>Bible reader</strong><span>Choose reading language (Both, Gagana Samoa, or English) and adjust text size.</span></p>
+          <a href="bible.html#settings">Open reader settings</a>
+          <p><strong>History guide</strong><span>Switch the illustrated guide between English and Gagana Samoa.</span></p>
+          <a href="index.html">Open history guide</a>
+        </div>
       </details>
     </nav>
   </div>
@@ -195,107 +537,274 @@ section:not(.hero):not(.strip):not(.cta) .eyebrow{color:#94452C !important}
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">A bilingual historical companion · English / Gagana Samoa</div>
+        <div class="eyebrow">A bilingual companion · English / Gagana Samoa</div>
         <h1>The Bible, <em>through time.</em></h1>
         <p class="hero-tag"><img src="assets/tagline-word-light-life-linen.png" alt="Word. Light. Life." width="252" height="16"></p>
-        <p class="lead">Explore how biblical writings were composed, copied, gathered, translated and carried across languages — from the ancient eastern Mediterranean to the Samoan islands.</p>
+        <p class="lead">Read the complete King James Version and the 1887 Samoan Bible side by side, and explore how biblical writings were composed, copied, translated and carried to the Samoan islands.</p>
         <div class="actions">
-          <a class="btn primary" href="bible.html">Read the Bible <svg class="icon" width="16" height="16" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
-          <a class="btn ghost" href="index.html">Explore the history <svg class="icon" width="16" height="16" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+          <a class="btn primary" href="bible.html">Read the Bible <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+          <a class="btn ghost" href="index.html">Explore the history <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
         </div>
-        <div class="facts"><div><b>1887</b>Samoan corrected reprint</div><div><b>2</b>languages to read</div><div><b>1</b>connected collection</div></div>
+        <div class="facts">
+          <div><b>66</b>books in both languages</div>
+          <div><b>1,189</b>bilingual chapters</div>
+          <div><b>1887</b>Samoan Bible edition</div>
+        </div>
       </div>
 
+      <aside class="verse" aria-label="Sample bilingual passage">
+        <span class="tag">ENGLISH · KING JAMES VERSION</span>
+        <q>“In the beginning God created the heaven and the earth.”</q>
+        <small>Genesis 1:1 · 1769 text</small>
+        <hr>
+        <span class="tag">GAGANA SAMOA · O LE TUSI PAʻIA</span>
+        <q lang="sm">“Na faia e le Atua le lagi ma le lalolagi i le amataga.”</q>
+        <small>Kenese 1:1 · 1887 edition</small>
+      </aside>
     </div>
   </section>
+
   <section id="about">
     <div class="wrap">
-      <div class="card" style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:32px">
-        <img src="assets/lockup-vertical-ink.png" alt="Tusi Paia — The Samoan Bible" width="120" height="112" style="display:block;height:auto">
+      <div class="card reader-feature">
+        <img src="assets/lockup-vertical-ink.png" alt="Tusi Paʻia — The Samoan Bible" width="118" height="110">
         <div>
-          <div class="kicker">The Bible app</div>
-          <h2 style="font-size:clamp(26px,3vw,36px);margin:8px 0 8px">Read the text, <em style="font-style:italic;color:var(--terra)">not just its history.</em></h2>
-          <p style="font:15px/1.75 var(--serif);color:var(--muted);margin:0;max-width:620px">The whole Bible in two languages — the complete King James Version and the complete 1887 Samoan Bible side by side, 66 books, every chapter, search in both languages and three reading modes. Installable and readable offline.</p>
+          <div class="kicker">The Bible reader</div>
+          <h2>Read the text, <em>not just its history.</em></h2>
+          <p>The whole Bible in two languages — the complete King James Version and the complete 1887 Samoan Bible side by side, 66 books, every chapter, full-text search in both languages, verse bookmarks and notes, and three reading modes. Installable and readable offline.</p>
         </div>
-        <a class="btn primary" href="bible.html">Open the reader<svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+        <a class="btn primary" href="bible.html">Open the reader <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
       </div>
     </div>
   </section>
 
-  <div class="rule" aria-hidden="true"><img src="assets/motifs/compass-rosette.png" alt="" width="30" height="30"></div>
+  <div class="rule wrap" aria-hidden="true"><img src="assets/motifs/compass-rosette.png" alt="" width="30" height="30"></div>
 
   <section id="inside">
     <div class="wrap">
-      <div class="head"><div><div class="kicker">A note on the project</div><h2>Respect the text.<br>Check the history.</h2></div><p>This is an educational resource, not a doctrinal statement or a critical edition. It identifies the editions being shown and distinguishes documented history from interpretation.</p></div>
+      <div class="head">
+        <div>
+          <div class="kicker">What's inside</div>
+          <h2>One collection.<br>Many centuries.</h2>
+        </div>
+        <p>The Bible is a library of writings, not a single book written at one moment. Tusi Paʻia pairs the complete bilingual reader with an illustrated historical guide — free, offline-ready, with no sign-up.</p>
+      </div>
       <div class="grid3">
-        <div class="card"><span class="n">TEXTS</span><h3>Named editions</h3><p>The reader identifies the English King James Version and the Samoan edition, so the wording is not presented as one timeless, unchanging text.</p></div>
-        <div class="card"><span class="n">HISTORY</span><h3>Evidence and uncertainty</h3><p>Dates and accounts are treated carefully. Where catalogues or historical sources differ, the guide makes that difference visible.</p></div>
-        <div class="card"><span class="n">ACCESS</span><h3>Open to everyone</h3><p>Use the reader and guide in a modern browser. The Bible reader can also be installed and used offline after its resources are available.</p></div>
+        <article class="card"><span class="n">01 · TIMELINE</span><h3>A timeline of the Bible</h3><p>From the Hebrew scriptures and the Septuagint to early Christian codices, Jerome's Vulgate, Gutenberg, Tyndale and the King James Version.</p></article>
+        <article class="card"><span class="n">02 · MANUSCRIPTS</span><h3>From scroll to book</h3><p>Surviving manuscript photographs and clear notes showing how scrolls gave way to bound codices and why material form mattered.</p></article>
+        <article class="card"><span class="n">03 · BILINGUAL</span><h3>One passage, two languages</h3><p>Selectable English and Samoan passages side by side with commentary on grammar and word order — plus every chapter in the reader.</p></article>
+        <article class="card"><span class="n">04 · SĀMOA</span><h3>The Bible in Sāmoa</h3><p>London Missionary Society translation work, early printed portions, the 1862 complete Bible, the 1884/1887 revision and modern translation.</p></article>
+        <article class="card"><span class="n">05 · CONTEXT</span><h3>Canons &amp; three timelines</h3><p>Compare Jewish, Protestant, Catholic and Orthodox canons alongside parallel timelines of scripture, world empires and Sāmoa.</p></article>
+        <article class="card"><span class="n">06 · SOURCES</span><h3>Libraries &amp; collections</h3><p>Direct links to museum, university-library, scholarly and Bible Society records so readers can verify every historical claim.</p></article>
       </div>
     </div>
   </section>
-  <section class="cta"><div class="wrap"><div class="eyebrow">Tusi Paʻia</div><h2>Start with the words.<br>Stay for the story.</h2><p>Explore the people, manuscripts and history behind the Samoan Bible.</p><div class="actions"><a class="btn primary" href="bible.html">Open the Bible reader</a><a class="btn ghost" href="index.html">Visit the history guide</a></div></div></section>
+
+  <section class="strip" id="timeline">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">The long view</div>
+          <h2>Twenty-six centuries,<br>five turning points.</h2>
+        </div>
+        <p>Dates are approximate where archaeological and manuscript evidence does not permit a precise year. The full guide traces composition, preservation, canon and printing.</p>
+      </div>
+      <div class="rail">
+        <div><span class="d">1ST MILLENNIUM BCE</span><h3>Hebrew scriptures</h3><p>Composed, gathered and edited across centuries.</p></div>
+        <div><span class="d">3RD–2ND CENT. BCE</span><h3>Greek translation</h3><p>The Septuagint carries scripture into Greek.</p></div>
+        <div><span class="d">c. 382–405 CE</span><h3>Jerome's Vulgate</h3><p>Latin translation shapes Western Christianity.</p></div>
+        <div><span class="d">c. 1454–1455</span><h3>Gutenberg's Bible</h3><p>Movable metal type accelerates reproduction.</p></div>
+        <div><span class="d">1611 &amp; 1887</span><h3>English &amp; Samoan</h3><p>The KJV and LMS Samoan revisions endure in print.</p></div>
+      </div>
+      <div class="more">
+        <a class="btn primary" href="index.html#history">See the full timeline <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">A bilingual reading</div>
+          <h2>Same opening claim,<br>different grammar.</h2>
+        </div>
+        <p>English shows the 1769 King James Version; Samoan shows the 1887 edition of O le Tusi Paʻia. Separate translations from distinct textual traditions are never simple word-for-word equivalents.</p>
+      </div>
+      <div class="compare-panels">
+        <div class="panel">
+          <span class="lab">ENGLISH · KING JAMES VERSION</span>
+          <q>“In the beginning God created the heaven and the earth.”</q>
+          <small>Genesis 1:1 · KJV (1769 text)</small>
+        </div>
+        <div class="panel sm">
+          <span class="lab">GAGANA SAMOA · O LE TUSI PAʻIA</span>
+          <q lang="sm">“Na faia e le Atua le lagi ma le lalolagi i le amataga.”</q>
+          <small>Kenese 1:1 · British and Foreign Bible Society, 1887 edition</small>
+        </div>
+      </div>
+      <p class="caution compare-note"><strong>Translation note</strong><br>English opens with the time phrase “In the beginning”; the Samoan sentence places the verb phrase “Na faia” (“created / made”) first and closes with “i le amataga”. Translation choices follow the natural grammar and cadence of each language.</p>
+      <p style="margin:24px 0 0">
+        <a class="btn dark" href="index.html#compare">Compare more passages <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+      </p>
+    </div>
+  </section>
+
+  <section id="samoa" class="samoa-section">
+    <div class="wrap samoa">
+      <div>
+        <div class="kicker">The Samoan story</div>
+        <h2>The Bible in Sāmoa</h2>
+        <p>The Samoan Bible emerged through translation, printing, revision and indispensable Samoan linguistic collaboration. Its history belongs to communities across the archipelago rather than a single missionary or a single date.</p>
+        <a class="btn dark" href="index.html#samoa">Read the Samoan story <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+      </div>
+      <ol class="steps">
+        <li><b>1830s</b><h3>Translation work begins</h3><p>London Missionary Society translators and Samoan teachers begin rendering biblical books into Gagana Samoa.</p></li>
+        <li><b>1841</b><h3>Printed portions</h3><p>A Samoan Gospel of John is printed first, followed by additional New and Old Testament books.</p></li>
+        <li><b>1862</b><h3>First complete Samoan Bible</h3><p>Published after decades of collaborative work; the guide also notes 1860 accounts where historical records differ.</p></li>
+        <li><b>1884–1887</b><h3>A lasting revision</h3><p>The LMS revision and its 1887 corrected reprint become the public-domain Samoan text bundled in this reader.</p></li>
+        <li><b>2009 → PRESENT</b><h3>Contemporary Samoan</h3><p>The Contemporary Samoan New Testament (2009) and Edited Old Version (2017) carry translation work forward.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="trust" id="principles">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">A note on the project</div>
+          <h2>Respect the text.<br>Check the history.</h2>
+        </div>
+        <p>This is an educational resource, not a doctrinal statement or a critical edition. It identifies the exact editions shown and distinguishes documented history from interpretation.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><span class="n">TEXTS</span><h3>Named editions</h3><p>The reader clearly identifies the 1769 King James Version and the 1887 Samoan edition so neither text is treated as anonymous or timeless.</p></div>
+        <div class="card"><span class="n">HISTORY</span><h3>Evidence and uncertainty</h3><p>Dates and accounts are handled carefully. Where library catalogues or missionary records differ, the guide states that difference openly.</p></div>
+        <div class="card"><span class="n">ACCESS</span><h3>Open &amp; offline-ready</h3><p>Built as plain static HTML, CSS and JavaScript with self-hosted fonts and service-worker caching — installable on mobile or desktop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="eyebrow">Tusi Paʻia</div>
+      <h2>Start with the words.<br><em>Stay for the story.</em></h2>
+      <p>Open the bilingual Bible reader or explore the manuscripts, maps and history behind the Samoan Bible.</p>
+      <div class="actions">
+        <a class="btn primary" href="bible.html">Open the Bible reader <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+        <a class="btn ghost" href="index.html">Visit the history guide <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>Tusi Paʻia · A bilingual (English / Gagana Samoa) Bible reader and historical guide.</div>
-    <div><a href="bible.html">Reader</a> · <a href="index.html">Guide</a> · <a href="https://github.com/Tezzaaaaaa/Tusi-Paia">GitHub</a></div>
+    <div class="foot-brand">
+      <img src="assets/mark-linen.png" alt="" width="22" height="18">
+      <span><b>Tusi Paʻia</b> · Bilingual (English / Gagana Samoa) Bible reader &amp; historical companion</span>
+    </div>
+    <div>
+      <a href="landing.html">Home</a> · <a href="bible.html">Bible reader</a> · <a href="index.html">History guide</a> · <a href="https://github.com/Tezzaaaaaa/Tusi-Paia">GitHub</a>
+    </div>
   </div>
 </footer>
 
 <script>
 (() => {
-  const menu = document.querySelector(".header-settings .settings-menu");
+  const details = document.querySelector(".header-settings");
+  const menu = details?.querySelector(".settings-menu");
   if (!menu || menu.dataset.searchReady) return;
   menu.dataset.searchReady = "true";
+
+  document.addEventListener("click", (e) => {
+    if (details.open && !details.contains(e.target)) details.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && details.open) details.open = false;
+  });
+
   const field = document.createElement("input");
-  field.type = "search"; field.className = "settings-search";
-  field.placeholder = "Find a setting…"; field.setAttribute("aria-label", "Search settings");
-  field.autocomplete = "off"; field.spellcheck = false;
+  field.type = "search";
+  field.className = "settings-search";
+  field.placeholder = "Find a setting…";
+  field.setAttribute("aria-label", "Search settings");
+  field.autocomplete = "off";
+  field.spellcheck = false;
+
   const suggestions = document.createElement("div");
-  suggestions.className = "settings-suggestions"; suggestions.setAttribute("role", "listbox");
-  suggestions.setAttribute("aria-label", "Setting suggestions"); suggestions.hidden = true;
-  menu.prepend(suggestions); menu.prepend(field);
+  suggestions.className = "settings-suggestions";
+  suggestions.setAttribute("role", "listbox");
+  suggestions.setAttribute("aria-label", "Setting suggestions");
+  suggestions.hidden = true;
+  menu.prepend(suggestions);
+  menu.prepend(field);
+
   const entries = [];
   [...menu.querySelectorAll("p")].forEach((label) => {
     const target = label.nextElementSibling;
     if (!target || !target.matches("button,a")) return;
-    entries.push({ label: label.querySelector("strong")?.textContent.trim() || target.textContent.trim(),
-      description: label.querySelector("span")?.textContent.trim() || "", target });
+    entries.push({
+      label: label.querySelector("strong")?.textContent.trim() || target.textContent.trim(),
+      description: label.querySelector("span")?.textContent.trim() || "",
+      target
+    });
   });
-  let active = -1;
+
   const choose = (index) => {
-    const item = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(field.value.trim().toLowerCase()))[index];
+    const q = field.value.trim().toLowerCase();
+    const item = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(q))[index];
     if (!item) return;
     if (item.target.tagName === "A") { location.href = item.target.href; return; }
     item.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
     item.target.click();
-    item.target.classList.remove("setting-found"); void item.target.offsetWidth; item.target.classList.add("setting-found");
+    item.target.classList.remove("setting-found");
+    void item.target.offsetWidth;
+    item.target.classList.add("setting-found");
     window.setTimeout(() => item.target.classList.remove("setting-found"), 2200);
-    suggestions.hidden = true; field.value = item.label;
+    suggestions.hidden = true;
+    field.value = item.label;
   };
+
   const render = () => {
-    const q = field.value.trim().toLowerCase(); suggestions.replaceChildren(); active = -1;
+    const q = field.value.trim().toLowerCase();
+    suggestions.replaceChildren();
     if (!q) { suggestions.hidden = true; return; }
     const matches = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(q));
     matches.forEach((entry, index) => {
-      const option = document.createElement("button"); option.type = "button"; option.className = "settings-suggestion";
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "settings-suggestion";
       option.setAttribute("role", "option");
-      const title = document.createElement("strong"); title.textContent = entry.label;
-      const detail = document.createElement("span"); detail.textContent = entry.description;
-      option.append(title, detail); option.addEventListener("click", () => choose(index)); suggestions.append(option);
+      const title = document.createElement("strong");
+      title.textContent = entry.label;
+      const detail = document.createElement("span");
+      detail.textContent = entry.description;
+      option.append(title, detail);
+      option.addEventListener("click", () => choose(index));
+      suggestions.append(option);
     });
-    if (!matches.length) { const empty = document.createElement("p"); empty.className = "settings-no-results"; empty.textContent = "No matching settings"; suggestions.append(empty); }
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "settings-no-results";
+      empty.textContent = "No matching settings";
+      suggestions.append(empty);
+    }
     suggestions.hidden = false;
   };
+
   field.addEventListener("input", render);
   field.addEventListener("keydown", (event) => {
     if (event.key === "Enter") { event.preventDefault(); choose(0); }
     if (event.key === "Escape") { field.value = ""; render(); field.blur(); }
   });
 })();
-</script>
 
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
 </body>
 </html>

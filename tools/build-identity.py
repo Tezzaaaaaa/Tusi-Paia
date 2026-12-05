@@ -5,7 +5,7 @@ import os, sys, base64
 import pymupdf
 from PIL import Image
 
-REPO = "/home/user/Tusi-Paia"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(REPO, "assets")
 MOTIFS = os.path.join(ASSETS, "motifs")
 
