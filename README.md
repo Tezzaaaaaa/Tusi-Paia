@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="landing.html">Project home</a> ·
+  <a href="index.html">Project home</a> ·
   <a href="bible.html">Read the Bible</a> ·
-  <a href="index.html">Explore the history</a>
+  <a href="history.html">Explore the history</a>
 </p>
 
 ---
@@ -51,9 +51,10 @@
 
 | File | Purpose |
 | --- | --- |
-| [`landing.html`](landing.html) | Project landing page |
+| [`index.html`](index.html) | Project landing page |
+| [`landing.html`](landing.html) | Legacy landing page redirect |
 | [`bible.html`](bible.html) | Bilingual Bible reader |
-| [`index.html`](index.html) | Illustrated historical guide |
+| [`history.html`](history.html) | Illustrated historical guide |
 | [`bible-kjv.json`](bible-kjv.json) | King James Version text |
 | [`bible-samoan.json`](bible-samoan.json) | 1887 Samoan Bible text |
 
@@ -61,7 +62,7 @@
 
 ## Official Identity
 
-The visual identity follows the locked **Tusi Paʻia Brand Board**: six colours (ink, terracotta, olive, apricot, linen, sand), three typefaces (Fraunces, Lora, Space Mono), the official teuila-over-open-book mark, and the official fala/tapa motif library. Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
+The reader and historical guide follow the **Tusi Paʻia Brand Board**; the refreshed homepage uses a softer, complementary presentation with the same official marks. The original board specifies: six colours (ink, terracotta, olive, apricot, linen, sand), three typefaces (Fraunces, Lora, Space Mono), the official teuila-over-open-book mark, and the official fala/tapa motif library. Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
 
 ### Official Marks
 
@@ -218,8 +219,8 @@ python3 -m http.server 8000
 Then open:
 
 - Reader: http://localhost:8000/bible.html
-- Landing page: http://localhost:8000/landing.html
-- Historical guide: http://localhost:8000/index.html
+- Landing page: http://localhost:8000/index.html
+- Historical guide: http://localhost:8000/history.html
 
 ## Data Format
 
