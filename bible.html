@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#241D17">
 <title>Tusi Paʻia — Bible reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader: the complete King James Version and the complete 1887 Samoan Bible side by side, with search in both languages, chapter navigation, three reading modes, a night theme and offline support.">
-<meta property="og:title" content="Tusi Paʻia — Bible reader">
+<meta property="og:title" content="Tusi Paʻia — English & Samoan Bible Reader">
 <meta property="og:description" content="The complete King James Version and the complete 1887 Samoan Bible side by side. Search in both languages, read offline.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/social-card.png">
@@ -307,35 +307,44 @@ body.night-reader .quick-reference input{background:#2E2620;color:#EFE6D4;border
 body.night-reader .quick-reference select option{background:#2E2620;color:#EFE6D4}
 body.night-reader .center code{background:#3A342C;color:var(--linen)}
 
+
+/* Brand Board Terracotta Chapter Band & Tab Fix */
+:root{--terracotta:#A84F33;--terracotta-text:#94452C;--olive:#5B6C3C;--apricot:#F4B36A;--sand:#D8CDB6;--linen:#EFE6D4;}
+.chapter-head{background:var(--terracotta);color:#FBF6EC;padding:28px 24px 24px;border-radius:10px;margin-bottom:24px;text-align:center;position:relative;overflow:hidden}
+.chapter-head .crumb{color:#FBF6EC;font-family:"Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.chapter-head h1.chapter-title{color:#FBF6EC;font-family:"Fraunces",Georgia,serif;font-weight:700;margin:6px 0 4px}
+.chapter-head .sm-name{color:#F7F1E3;opacity:.92}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tabs button{font-size:11px;padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em}
+.verse .en{color:#241D17}.verse .sm{color:#5A4E40}
+body.night-reader .verse .en{color:#F1EBDD}body.night-reader .verse .sm{color:#C0B7A9}
+.chapter-head h1,.chapter-head .crumb,.chapter-head .sm-name{color:#FBF6EC !important}
+body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
 </head>
 <body>
 <link rel="preload" as="image" href="assets/icons/lucide-sprite.svg" crossorigin>
 <div class="flag"></div>
-<header class="top">
+<header class="top site-header">
   <div class="in">
     <a class="brand" href="landing.html" aria-label="Tusi Paʻia home">
       <img src="assets/mark-linen.png" alt="" width="34" height="28">
       <span>TUSI PAIA<small>Bible reader · Gagana Samoa / English</small></span>
     </a>
-    <button class="iconbtn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library">
-      <svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg>
-    </button>
-    <form class="search" role="search" id="searchForm" onsubmit="return false">
-      <svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
-      <input id="q" type="search" placeholder="Search books or verses…" aria-label="Search books or verses" autocomplete="off" spellcheck="false">
-      <kbd>/</kbd>
-    </form>
-    <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Show the Samoan text alongside English">
-      <span aria-hidden="true" id="langIcon">SM+EN</span><span class="lbl" id="langLabel">Both</span>
-    </button>
-    <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
-      <span aria-hidden="true">A⁺</span>
-    </button>
-    <button class="iconbtn theme-toggle" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to night reading mode" title="Switch to night reading mode">
-      <span aria-hidden="true" id="themeIcon" class="theme-icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-moon"/></svg></span><span class="lbl" id="themeLabel">Night</span>
-    </button>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="reader-nav-cta" href="#reader"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Bible reader</a>
+      <details class="header-settings" id="settings">
+        <summary><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>Settings</summary>
+        <div class="settings-menu">
+          <p><strong>Reading language</strong><span>Choose which Bible text appears.</span></p>
+          <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Change reading language"><span aria-hidden="true" id="langIcon"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>SM+EN</span><span class="lbl" id="langLabel">Both</span></button>
+          <p><strong>Text size</strong><span>Adjust the Bible reading text.</span></p>
+          <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-text"/></svg>A⁺</button>
+          <p class="settings-note">Night mode is always on.</p>
+        </div>
+      </details>
+    </nav>
   </div>
 </header>
 
@@ -370,6 +379,11 @@ body.night-reader .center code{background:#3A342C;color:var(--linen)}
 
     <div id="reader" hidden>
       <div class="reader">
+      <div class="reader-tools-row"><button class="iconbtn reader-menu-btn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg> Books</button><form class="search reader-search" role="search" id="searchForm" onsubmit="return false">
+          <svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
+          <input id="q" type="search" placeholder="Search books or verses…" aria-label="Search books or verses" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </form></div>
         <form class="quick-reference" id="quickReference" aria-label="Jump directly to a Bible verse">
           <div class="quick-reference-heading"><strong>Quick verse lookup</strong><span>Go straight to a book, chapter and verse</span></div>
           <label>Book<select id="quickBook" required aria-label="Bible book"></select></label>
@@ -378,6 +392,13 @@ body.night-reader .center code{background:#3A342C;color:var(--linen)}
           <button class="quick-go" type="submit">Go to verse<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></button>
           <p id="quickReferenceMessage" role="status" aria-live="polite"></p>
         </form>
+        <section class="study-tools" aria-label="Study tools">
+          <div class="study-actions">
+            <button type="button" class="study-action" id="bookmarkCurrent"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg>Save chapter</button>
+            <button type="button" class="study-action" id="openSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-list"/></svg>Saved verses <span id="savedCount">0</span></button>
+          </div>
+          <div class="saved-panel" id="savedPanel" hidden><div class="saved-heading"><strong>Saved passages</strong><button type="button" class="study-action" id="closeSaved"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-x"/></svg>Close</button></div><div id="savedList" class="saved-list"></div></div>
+        </section>
         <div class="results" id="searchResults" role="region" aria-label="Search results" hidden></div>
         <article id="chapterView">
           <div class="crumb" id="crumb"></div>
@@ -390,7 +411,6 @@ body.night-reader .center code{background:#3A342C;color:var(--linen)}
           <p class="sm-name" id="chapterSm"></p>
           <div class="chapters" id="chapterChips" role="group" aria-label="Choose a chapter"></div>
           <div class="toolbar">
-            <button class="iconbtn" id="smToggle" type="button" aria-pressed="true">Reading: English + Samoan</button>
             <span class="spacer"></span>
             <button class="iconbtn" id="prevBtn" type="button"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-left"/></svg>Previous</button>
             <button class="iconbtn" id="nextBtn" type="button">Next<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></button>
@@ -398,8 +418,8 @@ body.night-reader .center code{background:#3A342C;color:var(--linen)}
           <div id="smNotice" class="notice" hidden></div>
           <div class="verses" id="verses"></div>
           <nav class="pager" aria-label="Chapter navigation">
-            <button type="button" id="prevChapter"><span>Previous</span><b id="prevChapterLabel"></b></button>
-            <button type="button" id="nextChapter"><span>Next</span><b id="nextChapterLabel"></b></button>
+            <button type="button" id="prevChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-left"/></svg><span>Previous</span><b id="prevChapterLabel"></b></button>
+            <button type="button" id="nextChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-right"/></svg><span>Next</span><b id="nextChapterLabel"></b></button>
           </nav>
           <p class="endnote" id="endnote"></p>
         </article>
@@ -410,7 +430,7 @@ body.night-reader .center code{background:#3A342C;color:var(--linen)}
 
 <footer class="site">
   <div class="in">
-    <div>Tusi Paʻia · King James Version (1769), public domain · Samoan samples from the Samoan Edited Old Version (SOV, 2017).</div>
+    <div>Tusi Paʻia · King James Version (1769), public domain · Samoan samples from the Samoan Edited Old Version (SOV, 1887).</div>
     <div><a href="landing.html">Home</a> · <a href="index.html">History guide</a> · <a href="README.md">Read me</a></div>
   </div>
 </footer>
@@ -455,21 +475,21 @@ const store = {
 
 /* ---------------- boot ---------------- */
 async function boot() {
+  let en;
   try {
-    const [en, sm] = await Promise.all([
-      fetch(TEXTS.en.file, { cache: "force-cache" }).then(loadJson),
-      fetch(TEXTS.sm.file, { cache: "force-cache" }).then(loadJson)
-    ]);
-    state.data = { en: en, sm: sm };
+    // Load the smaller English text first so the reader can open immediately.
+    en = await fetch(TEXTS.en.file).then(loadJson);
   } catch (err) {
     $("loading").hidden = true;
     $("error").hidden = false;
-    $("errorText").textContent = "The reader needs to fetch bible-kjv.json and bible-samoan.json, but that request failed (" +
+    $("errorText").textContent = "The English Bible text could not be loaded (" +
       (err && err.message ? err.message : "unknown error") + "). Browsers block this on file:// pages, so serve the folder over HTTP:";
     return;
   }
-  // Books come from the English file; the Samoan file uses the same ids and order.
-  state.books = state.data.en.books;
+
+  state.data = { en: en, sm: null };
+  state.books = en.books;
+  makeChapterOrder();
   state.books.forEach((b) => { state.bookIndex[b.id] = b; });
   populateQuickBooks();
   const saved = store.get("langView", "both");
@@ -479,6 +499,7 @@ async function boot() {
 
   buildBooks();
   buildRecent();
+  renderSaved();
   syncLangButtons();
   $("loading").hidden = true;
   $("reader").hidden = false;
@@ -488,6 +509,16 @@ async function boot() {
   if (fromHash) openChapter(fromHash.book, fromHash.chapter, { push: false });
   else if (last && state.bookIndex[last.book]) openChapter(last.book, last.chapter, { push: false });
   else openChapter("GEN", 1, { push: false });
+
+  // Fetch Samoan in the background; it must not block first paint or navigation.
+  fetch(TEXTS.sm.file).then(loadJson).then((sm) => {
+    state.data.sm = sm;
+    if (state.mode === "read") renderChapter();
+    else if (state.search.trim().length >= 2) runSearch(state.search.trim());
+  }).catch((err) => {
+    $("smNotice").hidden = false;
+    $("smNotice").textContent = "The Samoan text could not be loaded. English reading remains available; try refreshing to load the bilingual text.";
+  });
 }
 
 function loadJson(res) {
@@ -643,7 +674,7 @@ function renderChapter() {
   // verses — English and Samoan share verse numbers, so they are paired here
   const wrap = $("verses");
   wrap.textContent = "";
-  const smVerses = ((state.data.sm.text[state.book] || [])[ch - 1] || []);
+  const smVerses = state.data.sm ? ((state.data.sm.text[state.book] || [])[ch - 1] || []) : [];
   const smByVerse = {};
   smVerses.forEach((v) => { smByVerse[v.v] = v.t; });
   let paired = 0;
@@ -674,6 +705,20 @@ function renderChapter() {
       enSpan.classList.add("fallback");
       row.appendChild(el("span", "sm", "— no Samoan text recorded for this verse"));
     }
+    const actions = el("div", "verse-actions");
+    const key = verseKey(state.book, ch, v.v);
+    const saved = studyStore.get();
+    const mark = el("button", "verse-action", saved.bookmarks.includes(key) ? "★ Saved" : "☆ Save");
+    mark.type = "button"; mark.setAttribute("aria-pressed", String(saved.bookmarks.includes(key)));
+    mark.addEventListener("click", () => toggleStudyItem("bookmarks", key));
+    const highlight = el("button", "verse-action", saved.highlights.includes(key) ? "Highlighted" : "Highlight");
+    highlight.type = "button"; highlight.setAttribute("aria-pressed", String(saved.highlights.includes(key)));
+    highlight.addEventListener("click", () => toggleStudyItem("highlights", key));
+    const note = el("button", "verse-action", saved.notes[key] ? "Edit note" : "Add note");
+    note.type = "button"; note.addEventListener("click", () => editVerseNote(key));
+    actions.append(mark, highlight, note);
+    row.appendChild(actions);
+    if (saved.highlights.includes(key)) row.classList.add("user-highlight");
     wrap.appendChild(row);
   });
 
@@ -770,6 +815,7 @@ function runSearch(q) {
   const hits = [];
   const scan = (which) => {
     const books = state.books;
+    if (!state.data[which]) return;
     const text = state.data[which].text;
     for (let bi = 0; bi < books.length; bi++) {
       const b = books[bi];
@@ -833,13 +879,8 @@ function resetSearchInput(clearValue) {
 
 /* ---------------- controls ---------------- */
 function applyReaderTheme() {
-  const night = store.get("readerTheme", "day") === "night";
-  document.body.classList.toggle("night-reader", night);
-  $("themeBtn").setAttribute("aria-pressed", String(night));
-  $("themeBtn").setAttribute("aria-label", night ? "Switch to day reading mode" : "Switch to night reading mode");
-  $("themeBtn").title = night ? "Switch to day reading mode" : "Switch to night reading mode";
-  $("themeIcon").innerHTML = '<svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-' + (night ? "sun" : "moon") + '"/></svg>';
-  $("themeLabel").textContent = night ? "Day" : "Night";
+  // Night is the only supported site theme; ignore any legacy saved day setting.
+  document.body.classList.add("night-reader");
 }
 
 function applyFont() {
@@ -861,8 +902,10 @@ function syncLangButtons() {
   $("samoanBtn").title = meta.title;
   $("samoanBtn").setAttribute("aria-pressed", String(state.langView !== "en"));
   const t = $("smToggle");
-  t.textContent = meta.button;
-  t.setAttribute("aria-pressed", String(state.langView !== "en"));
+  if (t) {
+    t.textContent = meta.button;
+    t.setAttribute("aria-pressed", String(state.langView !== "en"));
+  }
 }
 
 function cycleLangView() {
@@ -880,16 +923,15 @@ function closeMenu() {
 
 function wire() {
   applyReaderTheme();
-  $("themeBtn").addEventListener("click", () => {
-    const night = !document.body.classList.contains("night-reader");
-    store.set("readerTheme", night ? "night" : "day");
-    applyReaderTheme();
-  });
   $("quickReference").addEventListener("submit", jumpToReference);
+  $("bookmarkCurrent").addEventListener("click",()=>{const d=studyStore.get(),key=state.book+"."+state.chapter+".1";const i=d.bookmarks.indexOf(key);if(i<0)d.bookmarks.push(key);else d.bookmarks.splice(i,1);studyStore.save(d);renderSaved();$("bookmarkCurrent").textContent=i<0?"★ Chapter start saved":"☆ Save chapter start";});
+  $("openSaved").addEventListener("click",()=>{$("savedPanel").hidden=false;renderSaved();});
+  $("closeSaved").addEventListener("click",()=>$("savedPanel").hidden=true);
   $("quickBook").addEventListener("change", () => { $("quickChapter").value = "1"; $("quickVerse").value = "1"; $("quickReferenceMessage").textContent = ""; });
   $("quickReference").addEventListener("input", () => { $("quickReferenceMessage").textContent = ""; });
   $("q").addEventListener("input", onSearchInput);
   $("q").addEventListener("search", onSearchInput);
+  $("q").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();$("q").value="";state.search="";if(state.mode==="search"){state.mode="read";renderChapter();}buildBooks();$("q").blur();}});
 
   document.querySelectorAll("[data-testament]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -904,7 +946,6 @@ function wire() {
 
   $("samoanBtn").addEventListener("click", cycleLangView);
 
-  $("smToggle").addEventListener("click", cycleLangView);
 
   $("fontBtn").addEventListener("click", () => {
     state.fontStep = (state.fontStep + 1) % 4;
@@ -937,6 +978,78 @@ function wire() {
   });
 }
 
+
+// Personal study data is stored only in this browser; no account or server upload.
+const STUDY_KEY = "tusiPaia.study.v1";
+const PLAN_KEY = "tusiPaia.plan.v1";
+const CHAPTER_TOTAL = 1189;
+const chapterOrder = [];
+function verseKey(book, chapter, verse) { return book + "." + chapter + "." + verse; }
+function studyData() {
+  try { return JSON.parse(localStorage.getItem(STUDY_KEY)) || {}; } catch (e) { return {}; }
+}
+const studyStore = {
+  get() {
+    const d = studyData();
+    return { bookmarks:Array.isArray(d.bookmarks)?d.bookmarks:[], highlights:Array.isArray(d.highlights)?d.highlights:[], notes:d.notes&&typeof d.notes==="object"?d.notes:{} };
+  },
+  save(d) { try { localStorage.setItem(STUDY_KEY, JSON.stringify(d)); } catch(e) {} }
+};
+function parseVerseKey(key) {
+  const m = /^([A-Z0-9]+)\.(\d+)\.(\d+)$/.exec(key);
+  return m ? {book:m[1],chapter:Number(m[2]),verse:Number(m[3])} : null;
+}
+function toggleStudyItem(type,key) {
+  const d=studyStore.get(), i=d[type].indexOf(key);
+  if(i<0)d[type].push(key); else d[type].splice(i,1);
+  studyStore.save(d); renderChapter(); renderSaved();
+}
+function editVerseNote(key) {
+  const d=studyStore.get(), value=window.prompt("Your private note for this verse:",d.notes[key]||"");
+  if(value===null)return;
+  if(value.trim())d.notes[key]=value.trim(); else delete d.notes[key];
+  studyStore.save(d); renderChapter(); renderSaved();
+}
+function renderSaved() {
+  const d=studyStore.get(), list=$("savedList");
+  if(!list)return;
+  list.textContent="";
+  const entries=[
+    ...d.bookmarks.map(key=>({key,type:"Bookmark"})),
+    ...Object.keys(d.notes).map(key=>({key,type:"Note"}))
+  ];
+  $("savedCount").textContent=String(entries.length);
+  if(!entries.length){list.appendChild(el("p","empty","No saved passages yet. Use Save or Add note beside a verse."));return;}
+  entries.forEach(item=>{
+    const p=parseVerseKey(item.key); if(!p||!state.bookIndex[p.book])return;
+    const b=state.bookIndex[p.book], row=el("div","saved-item");
+    const open=el("button","saved-open",b.en+" "+p.chapter+":"+p.verse+" · "+item.type);
+    open.type="button";open.addEventListener("click",()=>{openChapter(p.book,p.chapter);requestAnimationFrame(()=>{const n=$("v"+p.verse);if(n)n.scrollIntoView({behavior:"smooth",block:"center"});});$("savedPanel").hidden=true;});
+    row.appendChild(open);
+    if(item.type==="Note")row.appendChild(el("p","saved-note",d.notes[item.key]));
+    list.appendChild(row);
+  });
+}
+function makeChapterOrder() {
+  state.books.forEach(b=>{for(let c=1;c<=b.chapters;c++)chapterOrder.push({book:b.id,chapter:c});});
+}
+function getPlan() {
+  try { const p=JSON.parse(localStorage.getItem(PLAN_KEY))||{};return {completed:Array.isArray(p.completed)?p.completed:[],started:p.started||new Date().toISOString().slice(0,10)}; }
+  catch(e){return {completed:[],started:new Date().toISOString().slice(0,10)};}
+}
+function todayPlanIndex() {
+  const p=getPlan(), start=new Date(p.started+"T12:00:00"), now=new Date();
+  return Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000));
+}
+function planRange(day) {
+  return {start:Math.floor(day*CHAPTER_TOTAL/365),end:Math.floor((day+1)*CHAPTER_TOTAL/365)};
+}
+function planReading() {
+  const range=planRange(todayPlanIndex());
+  return chapterOrder.slice(range.start,range.end);
+}
+
+
 wire();
 boot();
 
@@ -946,5 +1059,59 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 }
 </script>
+
+<script>
+(() => {
+  const menu = document.querySelector(".header-settings .settings-menu");
+  if (!menu || menu.dataset.searchReady) return;
+  menu.dataset.searchReady = "true";
+  const field = document.createElement("input");
+  field.type = "search"; field.className = "settings-search";
+  field.placeholder = "Find a setting…"; field.setAttribute("aria-label", "Search settings");
+  field.autocomplete = "off"; field.spellcheck = false;
+  const suggestions = document.createElement("div");
+  suggestions.className = "settings-suggestions"; suggestions.setAttribute("role", "listbox");
+  suggestions.setAttribute("aria-label", "Setting suggestions"); suggestions.hidden = true;
+  menu.prepend(suggestions); menu.prepend(field);
+  const entries = [];
+  [...menu.querySelectorAll("p")].forEach((label) => {
+    const target = label.nextElementSibling;
+    if (!target || !target.matches("button,a")) return;
+    entries.push({ label: label.querySelector("strong")?.textContent.trim() || target.textContent.trim(),
+      description: label.querySelector("span")?.textContent.trim() || "", target });
+  });
+  let active = -1;
+  const choose = (index) => {
+    const item = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(field.value.trim().toLowerCase()))[index];
+    if (!item) return;
+    if (item.target.tagName === "A") { location.href = item.target.href; return; }
+    item.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    item.target.click();
+    item.target.classList.remove("setting-found"); void item.target.offsetWidth; item.target.classList.add("setting-found");
+    window.setTimeout(() => item.target.classList.remove("setting-found"), 2200);
+    suggestions.hidden = true; field.value = item.label;
+  };
+  const render = () => {
+    const q = field.value.trim().toLowerCase(); suggestions.replaceChildren(); active = -1;
+    if (!q) { suggestions.hidden = true; return; }
+    const matches = entries.filter((entry) => (entry.label + " " + entry.description).toLowerCase().includes(q));
+    matches.forEach((entry, index) => {
+      const option = document.createElement("button"); option.type = "button"; option.className = "settings-suggestion";
+      option.setAttribute("role", "option");
+      const title = document.createElement("strong"); title.textContent = entry.label;
+      const detail = document.createElement("span"); detail.textContent = entry.description;
+      option.append(title, detail); option.addEventListener("click", () => choose(index)); suggestions.append(option);
+    });
+    if (!matches.length) { const empty = document.createElement("p"); empty.className = "settings-no-results"; empty.textContent = "No matching settings"; suggestions.append(empty); }
+    suggestions.hidden = false;
+  };
+  field.addEventListener("input", render);
+  field.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { event.preventDefault(); choose(0); }
+    if (event.key === "Escape") { field.value = ""; render(); field.blur(); }
+  });
+})();
+</script>
+
 </body>
 </html>

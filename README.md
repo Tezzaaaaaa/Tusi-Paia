@@ -195,7 +195,7 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 ### Contrast
 
-Both themes are held to WCAG AA. Body text sits at 4.5:1 or better — ink on linen 13.4:1, linen on olive 4.6:1, linen on ink 13.4:1, ink on sand 10.6:1 — and UI borders at 3:1, measured against the actual token pairs rather than by eye. Two deliberate exceptions follow the locked board: its terracotta↔linen pair measures 4.4:1, used for accent labels, links and hero copy exactly as the board's own cream-on-terracotta panels use it, and apricot on terracotta measures 3:1, which is reserved there for large display accents where 3:1 is the threshold. Decorative motif opacity is ornamental and carries no information.
+Measured principal body-text pairs include ink on linen 13.4:1, linen on olive 4.6:1, linen on ink 13.4:1, ink on sand 10.6:1 — and UI borders at 3:1, measured against the actual token pairs rather than by eye. Two deliberate exceptions follow the locked board: its terracotta↔linen pair measures 4.4:1, used for accent labels, links and hero copy exactly as the board's own cream-on-terracotta panels use it, and apricot on terracotta measures 3:1, which is reserved there for large display accents where 3:1 is the threshold. Decorative motif opacity is ornamental and carries no information.
 
 
 
@@ -203,7 +203,7 @@ Both themes are held to WCAG AA. Body text sits at 4.5:1 or better — ink on li
 
 The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on linen, terracotta or olive — with linen type on the coloured grounds — in Fraunces 600/700 display, Lora 400 body and Space Mono 400 labels, with the official mark and motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
 
-Light and night reading both work from the same block. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
+The reader uses night mode, while the guide and landing pages use light surfaces. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
 
 ## Run Locally
 
