@@ -2,62 +2,217 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="Read the Bible in English and Gagana Samoa, and explore the history of the Samoan Bible.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE6D4">
+  <meta name="description" content="Read the Bible side by side in English (1769 King James Version) and Gagana Sāmoa (1887 O le Tusi Paia), and explore the illustrated history of the Samoan Bible.">
   <meta property="og:title" content="Tusi Paʻia — The Word, close to home">
-  <meta property="og:description" content="A bilingual Bible reader and a place to explore the story behind the text.">
+  <meta property="og:description" content="A bilingual Samoan &amp; English Bible reader and illustrated historical companion.">
+  <meta property="og:type" content="website">
   <meta property="og:image" content="assets/social-card.png">
   <title>Tusi Paʻia — The Word, close to home</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" href="assets/icons/lucide-sprite.svg" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/shadcnspace-ui.css">
   <link rel="stylesheet" href="assets/home.css">
-  <script>if (/^#(history|manuscripts|maps|parallel-history|samoa|sources)$/.test(location.hash)) location.replace('history.html' + location.hash);</script>
-<link rel="stylesheet" href="assets/site-header.css">
-<link rel="stylesheet" href="assets/page-polish.css">
-<script src="assets/site-header.js" defer></script>
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/page-polish.css">
+  <script>
+    if (/^#(history|manuscripts|maps|parallel-history|compare|samoa|sources)$/.test(location.hash)) {
+      location.replace("history.html" + location.hash);
+    }
+  </script>
+  <script src="assets/site-header.js" defer></script>
 </head>
 <body class="home-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="tp-announcement"><span>O LE TUSI PAʻIA</span><span aria-hidden="true">✦</span> A home for scripture and story <span aria-hidden="true">↗</span></div>
-  <header class="tp-header">
-  <div class="tp-header-inner">
-    <a class="tp-brand" href="index.html" aria-label="Tusi Paʻia home"><img src="assets/mark-ink.png" alt=""><span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span></a>
-    <nav class="tp-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="bible.html">Bible reader</a><a href="history.html">Our history</a><a href="index.html#about">About</a></nav>
-    <div class="tp-header-actions"><a class="tp-settings-link" href="bible.html#settings" aria-label="Reader settings" title="Reader settings"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg></a><a class="tp-start" href="bible.html">Start reading <svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
-      <details class="tp-mobile-menu"><summary aria-label="Open navigation"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg></summary><nav aria-label="Mobile navigation"><a href="index.html" aria-current="page">Home</a><a href="bible.html">Bible reader</a><a href="history.html">Our history</a><a href="index.html#about">About</a></nav></details>
-    </div>
+  <a class="tp-skip" href="#main">Skip to content</a>
+
+  <div class="tp-announcement">
+    <span>O LE TUSI PAʻIA</span>
+    <span aria-hidden="true">✦</span>
+    A home for scripture and story
   </div>
-</header>
+
+  <header class="tp-header">
+    <div class="tp-header-inner">
+      <a class="tp-brand" href="index.html" aria-label="Tusi Paʻia home">
+        <img src="assets/mark-ink.png" alt="">
+        <span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span>
+      </a>
+      <nav class="tp-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="bible.html">Bible reader</a>
+        <a href="history.html">Our history</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="tp-header-actions">
+        <a class="tp-settings-link" href="bible.html#settings" aria-label="Reader settings" title="Reader settings">
+          <svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>
+        </a>
+        <a class="tp-start" href="bible.html">
+          Start reading
+          <svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
+        </a>
+        <details class="tp-mobile-menu">
+          <summary aria-label="Open navigation">
+            <svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="bible.html">Bible reader</a>
+            <a href="history.html">Our history</a>
+            <a href="#about">About</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
   <main id="main">
     <section class="hero container">
       <div class="hero-copy">
         <div class="eyebrow"><span></span> FAITH, LANGUAGE &amp; HERITAGE</div>
         <h1>The Word,<br><em>close to home.</em></h1>
-        <p class="hero-lead">A place to read, reflect, and reconnect with scripture in English and Gagana Samoa.</p>
-        <div class="hero-actions"><a class="button button-primary" href="bible.html">Open the Bible <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a><a class="button button-outline" href="history.html">Explore our history <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a></div>
-        <div class="hero-note"><div class="note-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg></div><div><strong>One Bible, two languages</strong><span>Read side by side, at your own pace.</span></div></div>
+        <p class="hero-lead">A quiet place to read, study, and reconnect with all sixty-six books of Scripture in English and Gagana Sāmoa — offline-ready, free, and without distractions.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="bible.html">
+            Open the Bible
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
+          </a>
+          <a class="button button-outline" href="history.html">
+            Explore our history
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
+          </a>
+        </div>
+        <div class="hero-note">
+          <div class="note-icon">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>
+          </div>
+          <div>
+            <strong>One Bible, two languages</strong>
+            <span>Read side by side in the 1769 King James Version &amp; 1887 O le Tusi Paia.</span>
+          </div>
+        </div>
       </div>
+
       <div class="hero-visual">
-        <img class="landscape" src="assets/hero-samoa.jpg" alt="A lush tropical island coastline, inspired by Samoa">
+        <img class="landscape" src="assets/hero-samoa.jpg" alt="A lush tropical island coastline inspired by Sāmoa">
         <div class="image-label"><span></span> ROOTED IN SĀMOA</div>
-        <div class="verse-card"><div class="verse-top"><span>WORDS TO LIVE BY</span><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg></div><blockquote>“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote><div class="verse-ref">PSALM 119:105 <span>·</span> KJV</div></div>
+        <aside class="verse-card" aria-label="Featured bilingual verse">
+          <div class="verse-top">
+            <span>WORDS TO LIVE BY</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg>
+          </div>
+          <blockquote>“Thy word is a lamp unto my feet, and a light unto my path.”</blockquote>
+          <p class="verse-sm" lang="sm">“O lau afioga o le sulu lea i oʻu vae, ma le malamalama i loʻu ala.”</p>
+          <div class="verse-ref">PSALM 119:105 <span>·</span> KJV &amp; 1887 SAMOAN BIBLE</div>
+        </aside>
       </div>
     </section>
-    <div class="container"><div class="value-strip"><div><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg><span><strong>Two languages</strong><small>English &amp; Gagana Samoa</small></span></div><div><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg><span><strong>Complete scripture</strong><small>66 books to explore</small></span></div><div><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg><span><strong>Made for reflection</strong><small>Read at your own pace</small></span></div><div><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-circle-check"/></svg><span><strong>Always accessible</strong><small>Free to read; offline after loading</small></span></div></div></div>
+
+    <div class="container">
+      <div class="value-strip">
+        <div>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>
+          <span><strong>Two languages</strong><small>English &amp; Gagana Sāmoa</small></span>
+        </div>
+        <div>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
+          <span><strong>Complete scripture</strong><small>66 books · 1,189 chapters</small></span>
+        </div>
+        <div>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-bookmark"/></svg>
+          <span><strong>Made for reflection</strong><small>Bookmarks, highlights &amp; notes</small></span>
+        </div>
+        <div>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-circle-check"/></svg>
+          <span><strong>Always accessible</strong><small>Free to read · offline after loading</small></span>
+        </div>
+      </div>
+    </div>
+
     <section class="explore container" id="about">
-      <div class="section-heading"><div><div class="eyebrow"><span></span> A PLACE TO BEGIN</div><h2>More than a Bible.<br><em>A connection to home.</em></h2></div><p>Whether you’re opening the Bible for the first time or returning to familiar words, there’s a place for you here.</p></div>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span></span> A PLACE TO BEGIN</div>
+          <h2>More than a Bible.<br><em>A connection to home.</em></h2>
+        </div>
+        <p>Whether you are opening Scripture for the first time, leading family lotu, or returning to familiar Samoan words, everything is arranged for calm study.</p>
+      </div>
+
       <div class="cards">
-        <a class="feature-card" href="bible.html"><div class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg></div><div class="card-label">01 / THE READER</div><h3>Read the Word</h3><p>Discover scripture in English and Samoan, together or in the language that speaks to you.</p><span class="card-link">Open the Bible <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span></a>
-        <a class="feature-card" href="history.html"><div class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-list"/></svg></div><div class="card-label">02 / THE STORY</div><h3>Explore the history</h3><p>Follow the journey of the Bible across centuries, languages and the islands of Sāmoa.</p><span class="card-link">Discover the story <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span></a>
-        <a class="feature-card" href="history.html#sources"><div class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg></div><div class="card-label">03 / GO DEEPER</div><h3>Learn with context</h3><p>Explore the sources, translations and traditions that shape the story of these texts.</p><span class="card-link">View the sources <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span></a>
+        <a class="feature-card" href="bible.html">
+          <div class="card-icon">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
+          </div>
+          <div class="card-label">01 / THE READER</div>
+          <h3>Read the Word</h3>
+          <p>Read every chapter in parallel English and Gagana Sāmoa, or focus on a single language with instant verse search, bookmarks, and personal study notes.</p>
+          <span class="card-link">Open the Bible <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
+
+        <a class="feature-card" href="history.html">
+          <div class="card-icon">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-list"/></svg>
+          </div>
+          <div class="card-label">02 / THE STORY</div>
+          <h3>Explore the history</h3>
+          <p>Trace the journey of the Bible from ancient scrolls and codices to Malua’s printing press and the nineteenth-century translators across the islands of Sāmoa.</p>
+          <span class="card-link">Discover the story <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
+
+        <a class="feature-card" href="history.html#sources">
+          <div class="card-icon">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
+          </div>
+          <div class="card-label">03 / GO DEEPER</div>
+          <h3>Learn with context</h3>
+          <p>Compare key passages side by side and inspect curated museum manuscripts, Pacific cartography, and open-access archival collections.</p>
+          <span class="card-link">View the sources <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
       </div>
     </section>
-    <section class="closing"><div class="container closing-inner"><div><div class="eyebrow light"><span></span> WORD · LIGHT · LIFE</div><h2>Wherever you are,<br><em>the Word is with you.</em></h2><p>Take a quiet moment and begin reading today.</p><a class="button button-light" href="bible.html">Begin reading <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a></div><img src="assets/mark-linen.png" alt="" aria-hidden="true"></div></section>
+
+    <section class="closing">
+      <div class="container closing-inner">
+        <div>
+          <div class="eyebrow light"><span></span> WORD · LIGHT · LIFE</div>
+          <h2>Wherever you are,<br><em>the Word is with you.</em></h2>
+          <p>Take a quiet moment and begin reading today — no account, no adverts, and saved offline on your device.</p>
+          <a class="button button-light" href="bible.html">
+            Begin reading
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
+          </a>
+        </div>
+        <img src="assets/mark-linen.png" alt="" aria-hidden="true">
+      </div>
+    </section>
   </main>
-  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img src="assets/mark-ink.png" alt=""><span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span></a><p>A bilingual Bible reader and historical companion.<br>Made for reading, reflection, and connection.</p><div><a href="bible.html">Bible reader</a><a href="history.html">History guide</a><a href="https://github.com/Tezzaaaaaa/Tusi-Paia">GitHub</a></div></div><div class="container footer-bottom"><span>© Tusi Paʻia</span><span>English / Gagana Samoa</span></div></footer>
-<div class="tp-page-motif" aria-hidden="true"></div>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/mark-linen.png" alt="">
+        <span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span>
+      </a>
+      <p>A bilingual Samoan &amp; English Bible reader and historical companion.<br>Public-domain 1769 King James Version &amp; 1887 O le Tusi Paia (BFBS).</p>
+      <div>
+        <a href="bible.html">Bible reader</a>
+        <a href="history.html">History guide</a>
+        <a href="https://github.com/Tezzaaaaaa/Tusi-Paia" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© Tusi Paʻia</span>
+      <span>English / Gagana Sāmoa</span>
+    </div>
+  </footer>
+
+  <div class="tp-page-motif" aria-hidden="true"></div>
+  <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }</script>
 </body>
 </html>

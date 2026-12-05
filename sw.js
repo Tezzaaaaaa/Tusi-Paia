@@ -1,10 +1,11 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v27";
+const CACHE = "tusi-paia-v28";
 const CORE = [
   "./bible.html",
   "./index.html",
   "./landing.html",
   "./history.html",
+  "./assets/shadcnspace-ui.css",
   "./assets/home.css",
   "./assets/site-header.css",
   "./assets/page-polish.css",
@@ -15,12 +16,23 @@ const CORE = [
   "./bible-samoan.json",
   "./assets/fonts/fonts.css",
   "./assets/fonts/fraunces-latin-600-normal.woff2",
+  "./assets/fonts/fraunces-latin-ext-600-normal.woff2",
+  "./assets/fonts/fraunces-latin-600-italic.woff2",
+  "./assets/fonts/fraunces-latin-ext-600-italic.woff2",
   "./assets/fonts/fraunces-latin-400-normal.woff2",
   "./assets/fonts/fraunces-latin-700-normal.woff2",
+  "./assets/fonts/fraunces-latin-ext-700-normal.woff2",
   "./assets/fonts/lora-latin-400-normal.woff2",
   "./assets/fonts/lora-latin-ext-400-normal.woff2",
+  "./assets/fonts/lora-latin-400-italic.woff2",
+  "./assets/fonts/lora-latin-ext-400-italic.woff2",
   "./assets/fonts/space-mono-latin-400-normal.woff2",
   "./assets/fonts/space-mono-latin-ext-400-normal.woff2",
+  "./assets/fonts/okina-fraunces-600.woff2",
+  "./assets/fonts/okina-fraunces-700.woff2",
+  "./assets/fonts/okina-fraunces-600-italic.woff2",
+  "./assets/fonts/okina-fraunces-700-italic.woff2",
+  "./assets/fonts/okina-space-mono-400.woff2",
   "./assets/mark-ink.png",
   "./assets/mark-linen.png",
   "./assets/wordmark-ink.png",
@@ -47,7 +59,6 @@ const CORE = [
   "./assets/motifs/weave.png",
   "./assets/motifs/weave-linen.png",
   "./assets/motifs/starburst-linen.png",
-  "./assets/shadcnspace-ui.css",
   "./assets/icons/lucide-sprite.svg"
 ];
 
