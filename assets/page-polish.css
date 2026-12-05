@@ -1,0 +1,97 @@
+/* A shared editorial rhythm and restrained use of the official motif library. */
+:root{--tp-forest:#344f3c;--tp-forest-deep:#263e2e;--tp-sage:#91a789;--tp-paper:#f8f7f2}
+.home-page main,.history-page main{overflow:hidden}
+.home-page .hero,.history-page .hero,.reader-page .chap-band{isolation:isolate}
+
+/* A quiet rosette in the title field, and the same triangle frieze at its foot. */
+.home-page .hero{position:relative;padding-bottom:84px}
+.home-page .hero::before{content:"";position:absolute;left:-110px;bottom:5px;width:300px;height:300px;background:url("motifs/compass-rosette.png") center/contain no-repeat;opacity:.035;pointer-events:none;z-index:-1}
+.home-page .hero::after,.history-page .hero::after,.reader-page .chap-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:url("motifs/band-triangles.png") center/auto 28px repeat-x;opacity:.22;pointer-events:none}
+.home-page .hero::after{border-top:1px solid #bdcbbb}
+.home-page .hero h1{max-width:590px;line-height:1.06}
+.home-page .hero-lead{max-width:430px}
+.home-page .section-heading h2,.history-page .section-title,.history-page .intro h2{letter-spacing:-.04em;line-height:1.12}
+.home-page .feature-card{min-height:260px;display:flex;flex-direction:column}.home-page .feature-card .card-link{margin-top:auto;padding-top:18px}.home-page .feature-card p{min-height:0}
+.home-page .closing{position:relative;overflow:hidden}.home-page .closing::before{content:"";position:absolute;right:3%;top:-100px;width:320px;height:320px;background:url("motifs/compass-rosette-linen.png") center/contain no-repeat;opacity:.045;pointer-events:none}
+
+/* The historical title matches the site's editorial hierarchy while remaining bilingual. */
+.history-page .hero{background:var(--tp-forest-deep);color:#f8f7ee}
+.history-page .hero::before{content:"";position:absolute;right:2%;top:50%;width:min(36vw,390px);height:min(36vw,390px);transform:translateY(-50%);background:url("motifs/compass-rosette-linen.png") center/contain no-repeat;opacity:.09;pointer-events:none}
+.history-page .hero::after{width:auto;box-shadow:none;border:0;border-radius:0;top:auto;background-image:url("motifs/band-triangles-linen.png");opacity:.35}
+.history-page .hero-inner{max-width:1308px;padding:80px 34px 96px}
+.history-page .hero h1{font-size:clamp(52px,6.2vw,78px);line-height:1.06;margin:20px 0 24px;max-width:740px}
+.history-page .hero h1 em{color:#c5d1bb}
+.history-page .hero .eyebrow{font-size:10px;letter-spacing:.17em;opacity:.82}
+.history-page .hero p:not(.hero-tag){max-width:610px;font-size:16px;line-height:1.8}
+.history-page .hero-aside{bottom:49px}
+.history-page .intro,.history-page .section{max-width:1308px}
+.history-page .intro{padding-top:78px;padding-bottom:66px}
+.history-page .section-head{padding-bottom:24px;border-bottom:1px solid #d5cbb9}
+.history-page .section-head .kicker,.history-page .intro .kicker{font-weight:600;letter-spacing:.16em}
+.history-page .history-card,.history-page .translation article,.history-page .artifact,.history-page .source-list a{border-radius:6px}
+.history-page .history-card,.history-page .timeline-image-card{transition:box-shadow .2s ease,border-color .2s ease}
+.history-page .history-card:hover,.history-page .timeline-image-card:hover{box-shadow:0 6px 24px #241d1714}
+.history-page .source-list a:hover{border-color:#748767}
+.history-page .compare .section-head{border-color:#ffffff30}
+
+/* Reader controls stay compact; the chapter itself remains the primary heading. */
+.reader-page .reader{padding-top:30px}
+.reader-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 24px;padding:0 0 22px;border-bottom:1px solid #57493c}
+.reader-intro-copy{min-width:0}.reader-eyebrow{display:block;color:#c4b9a7;font:600 10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.15em}
+.reader-intro-title{margin:9px 0 6px;color:#f1ebdd;font:600 clamp(27px,3vw,36px)/1.12 'Fraunces',Georgia,serif;letter-spacing:-.035em}
+.reader-intro-copy p:last-child{margin:0;color:#c3b9a9;font:13px/1.6 Arial,Helvetica,sans-serif}
+.reader-intro-icon{width:42px;height:42px;padding:10px;flex:none;border:1px solid #685b4e;border-radius:6px;color:#d8cdb6}
+.reader-page .quick-reference{padding:20px;border-radius:6px}
+.reader-page .quick-reference-heading{padding-bottom:10px;margin-bottom:2px;border-bottom:1px solid #57493c}
+.reader-page .quick-reference-heading strong{font-size:20px}
+.reader-page .study-tools{margin-bottom:28px}
+.reader-page .crumb{font-size:10px;letter-spacing:.16em}
+.reader-page .chap-band{min-height:172px;padding:28px 64px 43px;background:var(--tp-forest-deep);border-color:#69806b;box-shadow:0 8px 24px #0002}
+.reader-page .chap-band::before{content:"";position:absolute;right:4%;top:50%;width:160px;height:160px;transform:translateY(-50%);background:url("motifs/compass-rosette-linen.png") center/contain no-repeat;opacity:.09;pointer-events:none}
+.reader-page .chap-band::after{background-image:url("motifs/band-triangles-linen.png");opacity:.33;height:24px;background-size:auto 24px}
+.reader-page .chap-band .center{position:relative;z-index:1;padding:0;margin:0;max-width:none}
+.reader-page .chap-band .fern{position:relative;z-index:1;height:38px;opacity:.8}
+.reader-page .chap-band .rose{display:none}
+.reader-page .chap-band h1.chapter-title{font-size:clamp(34px,4.4vw,50px);line-height:1.1}
+.reader-page .chap-band .lab{font:600 10px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.18em}
+.reader-page .sm-name{line-height:1.6;margin:0 0 22px}
+.reader-page .chapters{margin-top:16px}
+
+/* Finish every page with the same understated woven edge. */
+.tp-page-motif{height:32px;position:relative;overflow:hidden;background:#304b39}
+.tp-page-motif::after{content:"";position:absolute;inset:0;background:url("motifs/band-triangles-linen.png") center/auto 32px repeat-x;opacity:.55}
+@media(max-width:760px){
+ .home-page .hero{padding-bottom:58px}.home-page .hero::after,.history-page .hero::after{height:20px;background-size:auto 20px}
+ .history-page .hero-inner{padding:65px 24px 77px}.history-page .hero h1{font-size:clamp(44px,11vw,65px)}
+ .history-page .hero::before{width:230px;height:230px;right:-75px;top:40%}.history-page .hero-aside{bottom:33px;font-size:8px}
+ .history-page .intro{padding:56px 22px}.history-page .section-head{padding-bottom:20px}
+ .reader-page .reader{padding-top:22px}.reader-intro{margin-bottom:20px}.reader-intro-icon{width:38px;height:38px;padding:9px}
+ .reader-page .chap-band{padding:25px 34px 40px;min-height:145px}.reader-page .chap-band .fern{height:28px}.reader-page .chap-band::before{width:120px;height:120px}
+ .tp-page-motif{height:24px}.tp-page-motif::after{background-size:auto 24px}
+}
+@media(max-width:420px){.reader-page .chap-band{gap:10px;padding-left:20px;padding-right:20px}.reader-page .chap-band .fern{height:24px}.reader-intro-title{font-size:27px}.reader-intro-copy p:last-child{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.history-page .history-card,.history-page .timeline-image-card{transition:none}}
+
+/* Reader toolbar: keep the book drawer trigger beside the search field. */
+.reader-page .reader-tools-row{display:flex;align-items:stretch;gap:10px;width:100%;min-width:0;margin:0 0 18px}
+.reader-page .reader-tools-row .reader-menu-btn{flex:0 0 auto;align-items:center;justify-content:center;min-height:44px;padding:0 13px;white-space:nowrap}
+.reader-page .reader-tools-row .reader-search{flex:1 1 0;min-width:0;max-width:none;margin:0}
+.reader-page .reader-search input{display:block;width:100%;min-width:0;height:44px;padding:0 42px 0 40px}
+.reader-page .reader-search svg{width:17px;height:17px;left:14px;pointer-events:none}
+.reader-page .reader-search kbd{pointer-events:none}
+.reader-page .quick-reference label{min-width:0}
+.reader-page .quick-reference select,.reader-page .quick-reference input{min-width:0}
+.reader-page .pager button{display:flex;align-items:center;gap:10px;min-width:0}
+.reader-page .pager button:last-child{justify-content:flex-end;text-align:right}
+.reader-page .pager .pager-copy{display:block;min-width:0;margin:0;font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+.reader-page .pager .pager-copy span{display:block}
+.reader-page .pager .pager-copy b{display:block;overflow-wrap:anywhere}
+@media(max-width:880px){
+ .reader-page .reader-search input{padding-right:12px;font-size:16px}
+}
+@media(max-width:600px), (min-width:881px) and (max-width:1100px){
+ .reader-page .quick-reference{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reader-page .quick-reference-heading{display:grid;gap:4px}
+ .reader-page .quick-reference label:first-of-type,.reader-page .quick-go{grid-column:1/-1}
+}
+@media(max-width:380px){.reader-page .reader-tools-row{gap:8px}.reader-page .reader-tools-row .reader-menu-btn{padding:0 9px}.reader-page .reader-search input{padding-left:36px}.reader-page .reader-search svg{left:11px}}

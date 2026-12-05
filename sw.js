@@ -1,9 +1,15 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v23";
+const CACHE = "tusi-paia-v27";
 const CORE = [
   "./bible.html",
   "./index.html",
   "./landing.html",
+  "./history.html",
+  "./assets/home.css",
+  "./assets/site-header.css",
+  "./assets/page-polish.css",
+  "./assets/site-header.js",
+  "./assets/hero-samoa.jpg",
   "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
