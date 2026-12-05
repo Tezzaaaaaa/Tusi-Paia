@@ -322,29 +322,30 @@ body.night-reader .verse .en{color:#F1EBDD}body.night-reader .verse .sm{color:#C
 body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
 </style>
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
+<link rel="stylesheet" href="assets/site-header.css">
+<link rel="stylesheet" href="assets/page-polish.css">
+<script src="assets/site-header.js" defer></script>
 </head>
-<body>
+<body class="reader-page">
+<a class="tp-skip" href="#main">Skip to content</a>
 <link rel="preload" as="image" href="assets/icons/lucide-sprite.svg" crossorigin>
-<div class="flag"></div>
-<header class="top site-header">
-  <div class="in">
-    <a class="brand" href="landing.html" aria-label="Tusi Paʻia home">
-      <img src="assets/mark-linen.png" alt="" width="34" height="28">
-      <span>TUSI PAIA<small>Bible reader · Gagana Samoa / English</small></span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a class="reader-nav-cta" href="#reader"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>Bible reader</a>
-      <details class="header-settings" id="settings">
-        <summary><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg>Settings</summary>
+<div class="tp-announcement"><span>O LE TUSI PAʻIA</span><span aria-hidden="true">✦</span> A home for scripture and story <span aria-hidden="true">↗</span></div>
+<header class="tp-header">
+  <div class="tp-header-inner">
+    <a class="tp-brand" href="index.html" aria-label="Tusi Paʻia home"><img src="assets/mark-ink.png" alt=""><span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span></a>
+    <nav class="tp-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="bible.html" aria-current="page">Bible reader</a><a href="history.html">Our history</a><a href="index.html#about">About</a></nav>
+    <div class="tp-header-actions"><details class="header-settings tp-settings" id="settings">
+        <summary aria-label="Reader settings" title="Reader settings"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-settings"/></svg></summary>
         <div class="settings-menu">
           <p><strong>Reading language</strong><span>Choose which Bible text appears.</span></p>
-          <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Change reading language"><span aria-hidden="true" id="langIcon"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>SM+EN</span><span class="lbl" id="langLabel">Both</span></button>
+          <button class="iconbtn" id="samoanBtn" type="button" aria-pressed="true" title="Change reading language"><span aria-hidden="true" id="langIcon"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-languages"/></svg>SM+EN</span><span class="lbl" id="langLabel">Both</span></button>
           <p><strong>Text size</strong><span>Adjust the Bible reading text.</span></p>
-          <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-text"/></svg>A⁺</button>
+          <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-text"/></svg>A⁺</button>
           <p class="settings-note">Night mode is always on.</p>
         </div>
-      </details>
-    </nav>
+      </details><a class="tp-start" href="bible.html">Start reading <svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></a>
+      <details class="tp-mobile-menu"><summary aria-label="Open navigation"><svg class="tp-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg></summary><nav aria-label="Mobile navigation"><a href="index.html">Home</a><a href="bible.html" aria-current="page">Bible reader</a><a href="history.html">Our history</a><a href="index.html#about">About</a></nav></details>
+    </div>
   </div>
 </header>
 
@@ -374,11 +375,15 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
       <h2>The text didn't load</h2>
       <p id="errorText">The reader needs to fetch <code>bible-kjv.json</code>. Browsers block that on <code>file://</code> pages, so serve the folder over HTTP:</p>
       <p><code>python3 -m http.server 8000</code> then open <code>http://localhost:8000/bible.html</code></p>
-      <p><a class="btn" href="index.html">Open the history guide instead</a></p>
+      <p><a class="btn" href="history.html">Open the history guide instead</a></p>
     </div>
 
     <div id="reader" hidden>
       <div class="reader">
+      <div class="reader-intro">
+        <div class="reader-intro-copy"><span class="reader-eyebrow">THE BIBLE READER · O LE TUSI PAʻIA</span><p class="reader-intro-title">A quiet place for the Word.</p><p>Read, search and reflect in English and Gagana Samoa.</p></div>
+        <svg class="reader-intro-icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
+      </div>
       <div class="reader-tools-row"><button class="iconbtn reader-menu-btn" id="menuBtn" type="button" aria-label="Show book list" aria-expanded="false" aria-controls="library"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg> Books</button><form class="search reader-search" role="search" id="searchForm" onsubmit="return false">
           <svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
           <input id="q" type="search" placeholder="Search books or verses…" aria-label="Search books or verses" autocomplete="off" spellcheck="false">
@@ -418,8 +423,8 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
           <div id="smNotice" class="notice" hidden></div>
           <div class="verses" id="verses"></div>
           <nav class="pager" aria-label="Chapter navigation">
-            <button type="button" id="prevChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-left"/></svg><span>Previous</span><b id="prevChapterLabel"></b></button>
-            <button type="button" id="nextChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-right"/></svg><span>Next</span><b id="nextChapterLabel"></b></button>
+            <button type="button" id="prevChapter"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-left"/></svg><span class="pager-copy"><span>Previous</span><b id="prevChapterLabel"></b></span></button>
+            <button type="button" id="nextChapter"><span class="pager-copy"><span>Next</span><b id="nextChapterLabel"></b></span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-chevron-right"/></svg></button>
           </nav>
           <p class="endnote" id="endnote"></p>
         </article>
@@ -430,10 +435,11 @@ body:not(.night-reader) h2,body:not(.night-reader) h3{color:#241D17 !important}
 
 <footer class="site">
   <div class="in">
-    <div>Tusi Paʻia · King James Version (1769), public domain · Samoan samples from the Samoan Edited Old Version (SOV, 1887).</div>
-    <div><a href="landing.html">Home</a> · <a href="index.html">History guide</a> · <a href="README.md">Read me</a></div>
+    <div>Tusi Paʻia · King James Version (1769), public domain · 1887 Samoan Bible, public domain.</div>
+    <div><a href="index.html">Home</a> · <a href="history.html">History guide</a> · <a href="README.md">Read me</a></div>
   </div>
 </footer>
+<div class="tp-page-motif" aria-hidden="true"></div>
 
 <script>
 "use strict";
@@ -918,6 +924,7 @@ function cycleLangView() {
 function closeMenu() {
   $("library").classList.remove("open");
   $("scrim").classList.remove("open");
+  $("scrim").hidden = true;
   $("menuBtn").setAttribute("aria-expanded", "false");
 }
 
@@ -956,11 +963,18 @@ function wire() {
   $("menuBtn").addEventListener("click", () => {
     const open = !$("library").classList.contains("open");
     $("library").classList.toggle("open", open);
-    $("scrim").hidden = false;
+    $("scrim").hidden = !open;
     $("scrim").classList.toggle("open", open);
     $("menuBtn").setAttribute("aria-expanded", String(open));
   });
   $("scrim").addEventListener("click", closeMenu);
+  window.addEventListener("resize", () => { if (window.innerWidth > 880) closeMenu(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && $("library").classList.contains("open")) {
+      closeMenu();
+      $("menuBtn").focus();
+    }
+  });
 
   $("prevBtn").addEventListener("click", () => $("prevChapter").click());
   $("nextBtn").addEventListener("click", () => $("nextChapter").click());
@@ -971,7 +985,7 @@ function wire() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input,textarea")) return;
+    if (e.target instanceof Element && e.target.closest('input,textarea,select,button,[contenteditable="true"]')) return;
     if (e.key === "/") { e.preventDefault(); $("q").focus(); }
     if (e.key === "ArrowLeft") $("prevChapter").click();
     if (e.key === "ArrowRight") $("nextChapter").click();
