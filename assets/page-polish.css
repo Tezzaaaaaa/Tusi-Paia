@@ -143,33 +143,23 @@
   }
 }
 
-/* Final layout refinement: centered editorial rhythm and readable scripture. */
-.home-page .hero-copy,
-.home-page .section-heading,
-.home-page .section-heading > *,
-.home-page .feature-card,
-.home-page .closing-inner > div,
+/* Editorial rhythm. The homepage now opens left-aligned like a printed title
+   page — the mark, the headline and the two routes share one margin, so the
+   hierarchy reads at a glance. The historical guide stays centred. */
+.home-page .hero-copy { text-align: left; }
+.home-page .hero-copy .eyebrow { justify-content: flex-start; }
+.home-page .hero-lead { margin-inline: 0; }
+.home-page .hero-actions { justify-content: flex-start; }
+.home-page .footer-inner {
+  align-items: center;
+  /* footer is a three-column grid in home.css: brand | provenance | links */
+  justify-content: initial;
+}
 .history-page .hero-inner,
 .history-page .section-head,
 .history-page .intro {
   text-align: center;
 }
-.home-page .hero-copy .eyebrow,
-.home-page .closing .eyebrow { justify-content: center; }
-.home-page .hero-lead,
-.home-page .section-heading p,
-.home-page .closing p { margin-inline: auto; }
-.home-page .hero-actions,
-.home-page .hero-note,
-.home-page .card-icon,
-.home-page .card-link { justify-content: center; margin-inline: auto; }
-.home-page .hero-note { text-align: left; max-width: 480px; }
-.home-page .feature-card { align-items: center; padding: clamp(24px, 3vw, 36px); }
-.home-page .feature-card p { max-width: 34ch; }
-.home-page .value-strip > div { justify-content: center; }
-.home-page .closing-inner { justify-content: center; text-align: center; }
-.home-page .closing img { margin: 0; }
-.home-page .footer-inner { align-items: center; justify-content: space-between; }
 .history-page .hero-inner { display: flex; flex-direction: column; align-items: center; }
 .history-page .hero h1,
 .history-page .hero p.lead { margin-inline: auto; }
@@ -208,8 +198,180 @@ body.reader-page .verse-note-editor { text-align: left; }
 body.reader-page .verse .sm { padding-left: 1rem; }
 
 @media (max-width: 760px) {
-  .home-page .value-strip > div { justify-content: center; text-align: left; }
   .home-page .footer-inner,
   .home-page .footer-inner > div { justify-content: center; text-align: center; }
   body.reader-page .reader { padding-inline: 16px; }
+}
+
+/* ==========================================================================
+   Scripture ornament layer
+   --------------------------------------------------------------------------
+   The brand's Samoan motifs, used the way a printed Bible uses rules and
+   fleurons: to open a book, close a reading, and mark a real break. Nothing
+   here sits between verses, and nothing is drawn anew — every element reuses
+   art from `assets/motifs/` at its original proportions.
+   ========================================================================== */
+
+/* ---- 1. Chapter band ornaments ------------------------------------------
+   The band already carries a fern either side and the compass rosette. These
+   additions give it a printed-plate frame: linen corner rules drawn as
+   gradients, so no extra asset is needed and the geometry stays crisp. The
+   terracotta ground itself is untouched. */
+.reader-page .chap-band {
+  background-image:
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen)),
+    linear-gradient(var(--tp-linen), var(--tp-linen));
+  background-repeat: no-repeat;
+  background-size:
+    38px 1px, 1px 14px,
+    38px 1px, 1px 14px,
+    38px 1px, 1px 14px,
+    38px 1px, 1px 14px;
+  background-position:
+    20px 12px, 20px 12px,
+    calc(100% - 20px) 12px, calc(100% - 20px) 12px,
+    20px calc(100% - 12px), 20px calc(100% - 12px),
+    calc(100% - 20px) calc(100% - 12px), calc(100% - 20px) calc(100% - 12px);
+  background-color: var(--tp-terracotta);
+}
+
+/* The fern fronds sit fractionally quieter than the title. */
+.reader-page .chap-band .fern {
+  opacity: 0.82;
+}
+
+/* ---- 2. Book intro ornament --------------------------------------------
+   A small symmetrical rosette seated under the Samoan book name. One motif,
+   centred, used once per chapter — a fleuron, not decoration on every row. */
+.reader-page .sm-name {
+  position: relative;
+  padding-bottom: 26px;
+  margin-bottom: 22px;
+}
+
+.reader-page .sm-name::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  transform: translateX(-50%);
+  background: url("motifs/compass-rosette.png") center / contain no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Hairline either side of the fleuron, so it reads as a divider. */
+.reader-page .sm-name::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 13px;
+  width: min(220px, 42%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--tp-ink) 26%, transparent) 18%,
+    transparent 42%,
+    transparent 58%,
+    color-mix(in srgb, var(--tp-ink) 26%, transparent) 82%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ---- 3. Closing rule after the last verse ------------------------------
+   The reader ends on the pager, so the reading itself is closed with a band
+   of siapō triangles at the end of the verse list, fading into the page. */
+.reader-page .verses::after {
+  content: "";
+  display: block;
+  height: 22px;
+  margin: 34px auto 8px;
+  width: min(420px, 68%);
+  background: url("motifs/band-triangles.png") center / auto 22px repeat-x;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+body.night-reader .verses::after {
+  background-image: url("motifs/band-triangles-linen.png");
+  opacity: 0.26;
+}
+
+/* ---- 4. Reader page edge ------------------------------------------------
+   A continuous hairline of chevrons down the far edge of the reading column,
+   at low opacity, so the column feels bound rather than floating. */
+@media (min-width: 1100px) {
+  .reader-page #chapterView {
+    position: relative;
+  }
+  .reader-page #chapterView::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -34px;
+    width: 10px;
+    background: url("motifs/chevron.png") center / 10px auto repeat-y;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+}
+
+/* ---- 5. Night-mode adjustments -----------------------------------------
+   Motifs invert to the linen variants and hold a slightly lower opacity so
+   they never compete with scripture on the dark surface. */
+body.night-reader .reader-page .sm-name::after,
+body.night-reader .reader-page .chap-band .fern {
+  filter: brightness(1.6) saturate(0.7);
+}
+
+body.night-reader .reader-page .sm-name::after {
+  opacity: 0.38;
+}
+
+body.night-reader .reader-page .sm-name::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, #EFE6D4 30%, transparent) 18%,
+    transparent 42%,
+    transparent 58%,
+    color-mix(in srgb, #EFE6D4 30%, transparent) 82%,
+    transparent
+  );
+}
+
+body.night-reader .reader-page #chapterView::before {
+  opacity: 0.12;
+  filter: brightness(1.7);
+}
+
+@media (max-width: 760px) {
+  .reader-page .sm-name {
+    padding-bottom: 22px;
+    margin-bottom: 18px;
+  }
+  .reader-page .sm-name::after {
+    width: 20px;
+    height: 20px;
+  }
+  .reader-page .sm-name::before {
+    bottom: 10px;
+  }
+  .reader-page .verses::after {
+    height: 16px;
+    margin-top: 26px;
+    background-size: auto 16px;
+  }
 }

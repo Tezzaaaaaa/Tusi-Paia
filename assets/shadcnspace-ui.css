@@ -10,10 +10,12 @@
        --tp-linen       #EFE6D4  Main background and type on dark grounds
        --tp-sand        #D8CDB6  Recessed grounds, hover states, marked verses
 
-     Typography (3 self-hosted cuts of the Samoan Bible type revival):
+     Typography (3 revival cuts + the scripture reading face):
        --display        'Tusi Paia Revival Display' 600/700 — wordmark, chapter
                         titles, headings (condensed book cut, upright)
-       --serif          'Tusi Paia Revival' 400 — scripture and all reading text
+       --serif          'Tusi Paia Revival' 400 — interface prose, notes, UI copy
+       --scripture      'EB Garamond' 400/500/700 + italic — all Scripture,
+                        verse text, footnotes and references, both languages
        --sans           'Tusi Paia Label' 400/600 — spaced caps labels (+0.2em),
                         nav & controls
 
@@ -54,6 +56,10 @@
   /* ---- Locked three-typeface system ----------------------------------- */
   --display: "Tusi Paia Revival Display", "Tusi Paia Revival", Georgia, "Times New Roman", serif;
   --serif: "Tusi Paia Revival", Georgia, "Times New Roman", serif;
+  /* Scripture reading face. EB Garamond sits ahead of the revival text cut so
+     the holy text reads at a comfortable, familiar book proportion, while every
+     heading, label and piece of interface chrome keeps the brand cuts. */
+  --scripture: "EB Garamond", "Tusi Paia Revival", Georgia, "Times New Roman", serif;
   --wordmark: "Tusi Paia Revival", Georgia, "Times New Roman", serif;
   --sans: "Tusi Paia Label", ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
@@ -1765,9 +1771,12 @@ body.night-reader .verse-action[aria-pressed="true"] {
   color: var(--muted-foreground);
 }
 
+/* Samoan is not a gloss. It is set in the same ink as the English and
+   separated only by a rules colour, so neither column reads as secondary. */
 .verse .sm {
-  color: var(--tp-olive);
-  border-left-color: var(--tp-sand);
+  color: var(--foreground);
+  border-left-color: var(--tp-terracotta);
+  border-left-width: 2px;
 }
 
 body.night-reader .verse .n {
@@ -1779,8 +1788,8 @@ body.night-reader .verse .en {
 }
 
 body.night-reader .verse .sm {
-  color: #D8CDB6;
-  border-left-color: color-mix(in srgb, #F4B36A 55%, transparent);
+  color: #EFE6D4;
+  border-left-color: color-mix(in srgb, #F4B36A 46%, transparent);
 }
 
 body.night-reader .verses.only-sm .verse .sm {
