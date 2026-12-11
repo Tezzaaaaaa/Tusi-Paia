@@ -24,8 +24,13 @@
 <link rel="stylesheet" href="assets/page-polish.css">
 <script src="assets/site-header.js" defer></script>
 <style>
+/* Scripture reading scale. The reader script overwrites --reading with the
+   value picked in the settings menu; these are the shipped defaults, set at
+   EB Garamond's optical sweet spot for a 58–72 character measure. */
 :root {
-  --reading: 20px;
+  --reading: 21px;
+  --reading-sm: 19px;
+  --scripture-lh: 1.75;
 }
 
 button {
@@ -149,7 +154,9 @@ main#main {
 }
 
 .reader {
-  max-width: 780px;
+  /* 64rem keeps a ~66 character measure at the 21px default: the classic
+     book column, not a web paragraph. */
+  max-width: 64rem;
   margin: 0 auto;
   padding: 32px 24px 0;
 }
@@ -226,22 +233,41 @@ main#main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
   background: var(--tp-terracotta);
   color: var(--tp-linen);
   border: 1px solid color-mix(in srgb, #EFE6D4 28%, transparent);
   border-radius: var(--radius-lg);
-  padding: 24px 64px;
+  padding: 30px 68px 28px;
   margin: 0 0 14px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
 
+/* Two hairlines frame the title inside the band, so the book name reads as a
+   printed plate rather than a coloured bar. */
+.chap-band::before,
+.chap-band::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  width: 1px;
+  background: color-mix(in srgb, #EFE6D4 26%, transparent);
+  pointer-events: none;
+}
+
+.chap-band::before { left: 58px; }
+.chap-band::after { right: 58px; }
+
 .chap-band .fern {
-  height: 48px;
+  /* fern-linen is a 174x244 frond: cap the height and let the width follow so
+     the ornament never outweighs the title beside it. */
+  height: 44px;
   width: auto;
-  opacity: 0.95;
+  opacity: 0.9;
   flex: 0 0 auto;
+  align-self: center;
 }
 
 .chap-band .rose {
@@ -258,6 +284,8 @@ main#main {
 .chap-band .chap-band-copy {
   text-align: center;
   min-width: 0;
+  flex: 0 1 auto;
+  padding-inline: 4px;
 }
 
 .chap-band .lab {
@@ -272,11 +300,20 @@ main#main {
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(30px, 4.4vw, 46px);
-  line-height: 1.08;
-  letter-spacing: 0;
+  line-height: 1.06;
+  letter-spacing: 0.004em;
   color: var(--tp-linen);
+  text-wrap: balance;
 }
 
+.chap-band .lab {
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The Samoan book name under the band belongs to the book display, so it stays
+   in the revival serif like the chapter title — it is a title, not a verse. */
 .sm-name {
   font-family: var(--serif);
   font-style: italic;
@@ -312,24 +349,43 @@ main#main {
 }
 
 /* ---------- Bilingual Verses ---------- */
+/* Scripture is set in EB Garamond in both languages, at the same size and the
+   same colour weight. Samoan is distinguished by a linen rule, not by being
+   smaller: the two texts are equals here. */
 .verses {
-  font-family: var(--serif);
+  font-family: var(--scripture);
   font-size: var(--reading);
-  line-height: 1.84;
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums;
+  font-kerning: normal;
+  font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
+  line-height: var(--scripture-lh);
+  letter-spacing: 0.002em;
 }
 
 .verse {
   position: relative;
-  padding: 6px 10px 6px 38px;
+  padding: 7px 10px 7px 40px;
   scroll-margin-top: 90px;
 }
 
 .verse .n {
+  /* Absolutely placed so every verse keeps a true hanging number, then pinned
+     to the first line's baseline with an explicit line box rather than an
+     eyeballed top offset: cap-height aligned with the opening capital. */
   position: absolute;
-  left: 6px;
-  top: 10px;
-  width: 24px;
+  left: 2px;
+  top: 0;
+  width: 26px;
   text-align: right;
+  font-family: var(--scripture);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  /* Half the verse leading lifts the number out of its 1.0 line box and onto
+     the first verse line's baseline. */
+  padding-top: calc((var(--scripture-lh) - 1) / 2 * var(--reading));
 }
 
 .verse .en {
@@ -339,11 +395,11 @@ main#main {
 
 .verse .sm {
   display: block;
-  margin-top: 6px;
-  padding-left: 12px;
+  margin-top: 5px;
+  padding-left: 13px;
   border-left: 2px solid var(--tp-sand);
-  font-size: clamp(17px, calc(var(--reading) - 2px), 23px);
-  line-height: 1.78;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .verses.only-sm .verse > .en:not(.fallback) {
@@ -354,8 +410,15 @@ main#main {
   margin-top: 0;
   padding-left: 0;
   border-left: 0;
-  font-size: var(--reading);
-  line-height: 1.84;
+}
+
+/* Scripture notes, references and fallbacks stay in the reading face. */
+.verse .verse-ref,
+.verse-note-preview,
+.verse-note-editor textarea,
+.endnote,
+.crumb {
+  font-family: var(--scripture);
 }
 
 .verse-note-editor {
@@ -589,11 +652,28 @@ footer.site .foot-brand {
     pointer-events: auto;
   }
   .reader {
-    padding: 22px 16px 0;
+    padding: 22px clamp(14px, 3.5vw, 20px) 0;
   }
+  /* Mobile scripture drops to the small reading step but keeps the same face,
+     line-height and colour balance as desktop. */
   .verses {
-    font-size: calc(var(--reading) - 1px);
-    line-height: 1.8;
+    font-size: min(var(--reading), var(--reading-sm));
+    line-height: 1.72;
+  }
+  .verse {
+    padding: 6px 4px 6px 30px;
+  }
+  .verse .n {
+    left: 0;
+    width: 22px;
+  }
+  /* In Samoan-only view the verse row already carries the hanging indent, so
+     the span itself must not add a second one. */
+  .verses.only-sm .verse {
+    padding-left: 30px;
+  }
+  .verses.only-sm .verse .sm {
+    padding-left: 0;
   }
 }
 
@@ -605,13 +685,20 @@ footer.site .foot-brand {
 
 @media (max-width: 640px) {
   .chap-band {
-    padding: 18px 40px;
+    padding: 20px 34px 18px;
+    gap: 12px;
   }
+  .chap-band::before { left: 30px; }
+  .chap-band::after { right: 30px; }
   .chap-band .fern {
-    height: 34px;
+    height: 30px;
   }
   .chap-band .rose {
     display: none;
+  }
+  .chap-band h1.chapter-title {
+    font-size: clamp(26px, 7.4vw, 34px);
+    line-height: 1.12;
   }
   .quick-reference {
     grid-template-columns: 1fr 1fr;
@@ -630,15 +717,10 @@ footer.site .foot-brand {
 </head>
 <body class="night-reader reader-page">
 <a class="tp-skip" href="#main">Skip to content</a>
-<div class="tp-announcement">
-  <span>O LE TUSI PAʻIA</span>
-  <span aria-hidden="true">✦</span>
-  A home for scripture and story
-</div>
 <header class="tp-header">
   <div class="tp-header-inner">
     <a class="tp-brand" href="index.html" aria-label="Tusi Paʻia home">
-      <img src="assets/mark-linen.png" alt="">
+      <img src="assets/identity/mark-linen.svg" alt="">
       <span>Tusi Paʻia<small>THE SAMOAN BIBLE</small></span>
     </a>
     <nav class="tp-nav" aria-label="Primary">
@@ -661,7 +743,7 @@ footer.site .foot-brand {
           <p><strong>Text size</strong><span>Cycle through four comfortable scripture reading sizes.</span></p>
           <button class="iconbtn" id="fontBtn" type="button" title="Change text size" aria-label="Change text size">
             <span><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons/lucide-sprite.svg#icon-text"/></svg> Size</span>
-            <span id="fontLabel">Medium (20px)</span>
+            <span id="fontLabel">Medium (21px)</span>
           </button>
           <p class="settings-note">Shortcuts: press <code>/</code> to search, or <code>←</code> and <code>→</code> to turn chapters.</p>
         </div>
@@ -773,12 +855,12 @@ footer.site .foot-brand {
         <article id="chapterView">
           <div class="crumb" id="crumb"></div>
           <div class="chap-band">
-            <img class="fern" src="assets/motifs/fern-linen.png" alt="" width="34" height="48">
+            <img class="fern" src="assets/motifs/fern-linen.png" alt="" width="174" height="244">
             <div class="chap-band-copy">
               <span class="lab" id="chapLabel"></span>
               <h1 class="chapter-title" id="chapterTitle" tabindex="-1"></h1>
             </div>
-            <img class="fern" src="assets/motifs/fern-linen.png" alt="" width="34" height="48">
+            <img class="fern" src="assets/motifs/fern-linen.png" alt="" width="174" height="244">
             <img class="rose" src="assets/motifs/compass-rosette-linen.png" alt="" width="32" height="32">
           </div>
           <p class="sm-name" id="chapterSm"></p>
@@ -819,7 +901,7 @@ footer.site .foot-brand {
 <footer class="site">
   <div class="in">
     <div class="foot-brand">
-      <img src="assets/mark-linen.png" alt="" width="30" height="18" style="width:30px;height:auto">
+      <img src="assets/identity/mark-linen.svg" alt="" width="30" height="18" style="width:30px;height:auto">
       <span><b>Tusi Paʻia</b> · King James Version (1769) &amp; O le Tusi Paʻia (1887 BFBS edition), public domain</span>
     </div>
     <div>
@@ -839,12 +921,15 @@ const TEXTS = {
   sm: { file: "bible-samoan.json", label: "O le Tusi Paʻia, 1887 edition", short: "SM" }
 };
 
+/* Scripture reading sizes. 21px is the shipped default for EB Garamond; the
+   smaller steps stay legible on phones and the larger steps suit low vision. */
 const FONT_SIZES = [
-  { px: 20, label: "Medium (20px)" },
-  { px: 22, label: "Large (22px)" },
-  { px: 24, label: "X-Large (24px)" },
-  { px: 26, label: "XX-Large (26px)" }
+  { px: 19, label: "Small (19px)" },
+  { px: 21, label: "Medium (21px)" },
+  { px: 24, label: "Large (24px)" },
+  { px: 27, label: "X-Large (27px)" }
 ];
+const DEFAULT_FONT_STEP = 1;
 
 const state = {
   data: null,
@@ -854,7 +939,7 @@ const state = {
   chapter: 1,
   testament: "OT",
   langView: "both",   /* both | sm | en */
-  fontStep: 0,
+  fontStep: 1,
   search: "",
   mode: "read"
 };
@@ -908,8 +993,8 @@ async function boot() {
 
   const saved = store.get("langView", "both");
   state.langView = LANG_ORDER.includes(saved) ? saved : "both";
-  const step = Number(store.get("fontStep", 0));
-  state.fontStep = Number.isInteger(step) && step >= 0 && step < FONT_SIZES.length ? step : 0;
+  const step = Number(store.get("fontStep", DEFAULT_FONT_STEP));
+  state.fontStep = Number.isInteger(step) && step >= 0 && step < FONT_SIZES.length ? step : DEFAULT_FONT_STEP;
   applyFont();
 
   buildBooks();
@@ -1378,6 +1463,9 @@ function applyReaderTheme() {
 function applyFont() {
   const current = FONT_SIZES[state.fontStep] || FONT_SIZES[0];
   document.documentElement.style.setProperty("--reading", current.px + "px");
+  /* Phones read one step smaller. Both values move with the setting, so the
+     size control keeps working on mobile instead of being capped. */
+  document.documentElement.style.setProperty("--reading-sm", (current.px - 2) + "px");
   if ($("fontLabel")) $("fontLabel").textContent = current.label;
 }
 

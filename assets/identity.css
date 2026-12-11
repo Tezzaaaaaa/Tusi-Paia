@@ -452,6 +452,15 @@
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+.sample--scripture {
+  font-family: var(--scripture);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.75;
+  color: #241D17;
+  margin: 0;
+  max-width: 62ch;
+}
+
 .sample--text {
   font-family: var(--serif);
   font-size: 1.125rem;

@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v31";
+const CACHE = "tusi-paia-v32";
 const CORE = [
   "./bible.html",
   "./index.html",
@@ -41,6 +41,18 @@ const CORE = [
   "./assets/fonts/tp-label-latin-600-normal.woff2",
   "./assets/fonts/tp-label-latin-ext-600-normal.woff2",
   "./assets/fonts/tp-label-okina-400.woff2",
+  "./assets/fonts/eb-garamond-latin-400-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-400-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-400-italic.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-400-italic.woff2",
+  "./assets/fonts/eb-garamond-latin-500-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-500-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-500-italic.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-500-italic.woff2",
+  "./assets/fonts/eb-garamond-latin-700-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-700-normal.woff2",
+  "./assets/fonts/eb-garamond-latin-700-italic.woff2",
+  "./assets/fonts/eb-garamond-latin-ext-700-italic.woff2",
   "./assets/identity/mark-ink.svg",
   "./assets/identity/mark-linen.svg",
   "./assets/identity/mark-terra.svg",
