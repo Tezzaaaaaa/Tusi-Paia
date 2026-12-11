@@ -10,10 +10,12 @@
        --tp-linen       #EFE6D4  Main background and type on dark grounds
        --tp-sand        #D8CDB6  Recessed grounds, hover states, marked verses
 
-     Typography (3 self-hosted typefaces, one system):
-       --display        'Fraunces' 600/700 — wordmark, chapter titles, headings
-       --serif          'Lora' 400         — scripture and all reading text
-       --sans           'Space Mono' 400   — small caps labels (+0.2em), nav & controls
+     Typography (3 self-hosted cuts of the Samoan Bible type revival):
+       --display        'Tusi Paia Revival Display' 600/700 — wordmark, chapter
+                        titles, headings (condensed book cut, upright)
+       --serif          'Tusi Paia Revival' 400 — scripture and all reading text
+       --sans           'Tusi Paia Label' 400/600 — spaced caps labels (+0.2em),
+                        nav & controls
 
    Component anatomy, tokens, radii and states follow shadcn/ui.
    Static CSS only — no framework, no runtime.
@@ -50,9 +52,10 @@
   --line: var(--tp-ink);
 
   /* ---- Locked three-typeface system ----------------------------------- */
-  --display: "Fraunces", "Lora", Georgia, serif;
-  --serif: "Lora", Georgia, "Times New Roman", serif;
-  --sans: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display: "Tusi Paia Revival Display", "Tusi Paia Revival", Georgia, "Times New Roman", serif;
+  --serif: "Tusi Paia Revival", Georgia, "Times New Roman", serif;
+  --wordmark: "Tusi Paia Revival", Georgia, "Times New Roman", serif;
+  --sans: "Tusi Paia Label", ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* ---- shadcn/ui semantic tokens mapped onto the brand board ---------- */
   --background: var(--paper);
@@ -135,23 +138,24 @@ a {
 h1, h2, h3, h4, .section-title, .card-title {
   font-family: var(--display);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-wrap: balance;
   color: var(--foreground);
 }
 
 h1 {
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  letter-spacing: -0.004em;
+  line-height: 1.06;
 }
 
 h2, .section-title {
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.002em;
 }
 
 h3, h4 {
-  line-height: 1.24;
+  line-height: 1.26;
+  letter-spacing: 0.002em;
 }
 
 p, li, dd, dt, blockquote {
@@ -159,7 +163,7 @@ p, li, dd, dt, blockquote {
   overflow-wrap: break-word;
 }
 
-/* Space Mono small-caps labels with wide +0.2em tracking (Brand Board spec) */
+/* Tusi Paia Label caps with wide +0.2em tracking (brand spec) */
 .eyebrow,
 .kicker,
 .label,
@@ -255,10 +259,10 @@ header.top > .in {
   align-items: center;
   gap: 0.6875rem;
   text-decoration: none;
-  font-family: var(--display);
-  font-size: 1.125rem;
+  font-family: var(--wordmark);
+  font-size: 1.1875rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: inherit;
   white-space: nowrap;
 }
@@ -894,7 +898,7 @@ footer b {
   margin: 0 0 0.5rem;
 }
 
-/* Badges — pill labels in Space Mono */
+/* Badges — pill labels in Tusi Paia Label */
 .card .n,
 .history-card .date,
 .event time,
@@ -963,7 +967,8 @@ section.compare .section-title {
 .hero h1 em,
 .cta h2 em,
 .strip h2 em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 400;
   color: var(--tp-apricot);
 }
 

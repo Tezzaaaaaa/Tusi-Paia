@@ -3,7 +3,8 @@
    Locked onto the Tusi Paʻia Brand Board & shadcn/ui design system:
      Palette: Ink #241D17, Terracotta #A84F33, Olive #5B6C3C, Apricot #F4B36A,
               Linen #EFE6D4, Sand #D8CDB6
-     Fonts:   Fraunces (display), Lora (body), Space Mono (labels & controls)
+     Fonts:   Tusi Paia Revival Display (headings), Tusi Paia Revival (body),
+              Tusi Paia Label (labels & controls)
    ========================================================================== */
 
 body.home-page {
@@ -80,9 +81,9 @@ body.home-page {
 .home-page .hero h1 {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.875rem, 5.4vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(3rem, 5.8vw, 4.875rem);
+  line-height: 1.06;
+  letter-spacing: -0.004em;
   margin: 22px 0 22px;
   max-width: 600px;
   color: var(--tp-ink, #241D17);
@@ -90,7 +91,7 @@ body.home-page {
 
 .home-page .hero h1 em,
 .home-page .section-heading h2 em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: #8F4229;
 }
@@ -396,9 +397,9 @@ body.home-page {
 .home-page .closing h2 {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2.125rem, 3.6vw, 3rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.25rem);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.002em;
   margin: 14px 0 0;
 }
 
@@ -454,7 +455,7 @@ body.home-page {
   font-family: var(--display);
   font-weight: 600;
   font-size: 1.5rem;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   margin: 10px 0;
   color: var(--tp-ink, #241D17);
 }
@@ -530,7 +531,7 @@ body.home-page {
 }
 
 .home-page .closing h2 em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--tp-apricot, #F4B36A);
 }
@@ -544,10 +545,10 @@ body.home-page {
 }
 
 .home-page .closing img {
-  width: 136px;
-  height: 136px;
+  width: min(340px, 40vw);
+  height: auto;
   object-fit: contain;
-  opacity: 0.88;
+  opacity: 0.9;
   margin-right: clamp(0px, 5vw, 72px);
 }
 
@@ -573,12 +574,12 @@ body.home-page {
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.002em;
 }
 
 .home-page .footer-inner .brand img {
-  width: 38px;
-  height: 38px;
+  width: 58px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -683,8 +684,8 @@ body.home-page {
     align-items: flex-start;
   }
   .home-page .closing img {
-    width: 84px;
-    height: 84px;
+    width: min(260px, 66vw);
+    height: auto;
     margin: 0;
   }
   .home-page .footer-inner {

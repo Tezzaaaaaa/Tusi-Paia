@@ -1,205 +1,211 @@
 /* Tusi Paʻia — brand typefaces, self-hosted so the site works offline.
-   Fraunces (display), Lora (body), Space Mono (labels) — all SIL OFL, see OFL.txt.
-   Latin-ext subsets are included so Samoan macrons (ā ē ī ō ū) render correctly.
-   Three typefaces, one system: the brand board is locked. */
+   --------------------------------------------------------------------------
+   The system is now built on the Samoan Bible type revival:
 
-/* ---------------- Fraunces · display ---------------- */
+     Tusi Paia Revival Display — the display cut: Noto Serif Display condensed
+                                 to the proportions of the 1887 BFISA book
+                                 type. Used with tight tracking; the capitals
+                                 are the identity, so headings are set upright
+                                 rather than italic.
+     Tusi Paia Revival          — the text cut: same design at normal width,
+                                 for scripture, body copy and interface text.
+     Tusi Paia Label            — the spaced capital label face (Jost), set
+                                 wide (+0.2em) for eyebrows, nav and controls.
+
+   All three are SIL Open Font License 1.1 (see OFL.txt). Latin-ext subsets are
+   included so Samoan macrons (ā ē ī ō ū) render correctly, and the label face
+   carries a patched ʻokina (U+02BB) drawn from its own comma form. */
+
+/* ---------------- Tusi Paia Revival Display · headings ---------------- */
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Tusi Paia Revival Display";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fraunces-latin-400-normal.woff2") format("woff2");
+  src: url("tp-display-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
-  font-style: italic;
+  font-family: "Tusi Paia Revival Display";
+  font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fraunces-latin-400-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fraunces-latin-600-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fraunces-latin-ext-600-normal.woff2") format("woff2");
+  src: url("tp-display-latin-ext-400-normal.woff2") format("woff2");
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
-  font-style: italic;
+  font-family: "Tusi Paia Revival Display";
+  font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("fraunces-latin-600-italic.woff2") format("woff2");
+  src: url("tp-display-latin-600-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
-  font-style: italic;
+  font-family: "Tusi Paia Revival Display";
+  font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("fraunces-latin-ext-600-italic.woff2") format("woff2");
+  src: url("tp-display-latin-ext-600-normal.woff2") format("woff2");
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Tusi Paia Revival Display";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("fraunces-latin-700-normal.woff2") format("woff2");
+  src: url("tp-display-latin-700-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Tusi Paia Revival Display";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("fraunces-latin-ext-700-normal.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fraunces-latin-700-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fraunces-latin-ext-700-italic.woff2") format("woff2");
+  src: url("tp-display-latin-ext-700-normal.woff2") format("woff2");
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------------- Lora · body / scripture ---------------- */
 @font-face {
-  font-family: "Lora";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("lora-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Lora";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("lora-latin-ext-400-normal.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Lora";
+  font-family: "Tusi Paia Revival Display";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("lora-latin-ext-400-italic.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("tp-display-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Lora";
+  font-family: "Tusi Paia Revival Display";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("lora-latin-400-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Lora";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("lora-latin-500-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Lora";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("lora-latin-ext-500-normal.woff2") format("woff2");
+  src: url("tp-display-latin-ext-400-italic.woff2") format("woff2");
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Lora";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("lora-latin-ext-500-italic.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* ---------------- Space Mono · labels ---------------- */
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("space-mono-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("space-mono-latin-ext-400-normal.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* ---------------- ʻokina (U+02BB) patches — keep these last ---------------- */
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("okina-fraunces-600.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("okina-fraunces-700.woff2") format("woff2");
-  unicode-range: U+02BB;
-}
-@font-face {
-  font-family: "Fraunces";
+  font-family: "Tusi Paia Revival Display";
   font-style: italic;
   font-weight: 600;
   font-display: swap;
-  src: url("okina-fraunces-600-italic.woff2") format("woff2");
-  unicode-range: U+02BB;
+  src: url("tp-display-latin-600-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Tusi Paia Revival Display";
   font-style: italic;
-  font-weight: 700;
+  font-weight: 600;
   font-display: swap;
-  src: url("okina-fraunces-700-italic.woff2") format("woff2");
-  unicode-range: U+02BB;
+  src: url("tp-display-latin-ext-600-italic.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* ---------------- Tusi Paia Revival · text ---------------- */
 @font-face {
-  font-family: "Space Mono";
+  font-family: "Tusi Paia Revival";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("okina-space-mono-400.woff2") format("woff2");
-  unicode-range: U+02BB;
+  src: url("tp-revival-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-revival-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-revival-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-revival-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("tp-revival-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("tp-revival-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("tp-revival-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Revival";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("tp-revival-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* ---------------- Tusi Paia Label · spaced caps ---------------- */
+@font-face {
+  font-family: "Tusi Paia Label";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-label-okina-400.woff2") format("woff2");
+  unicode-range: U+02BB;
+}
+@font-face {
+  font-family: "Tusi Paia Label";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-label-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Label";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("tp-label-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Label";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("tp-label-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tusi Paia Label";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("tp-label-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Display italics live in the display family; the text family also carries an
+   italic for emphasis inside scripture and prose. Nothing else is loaded. */

@@ -1,0 +1,25 @@
+TUSI PA’IA TYPEFACE REVIVAL — VERSION 1.1
+
+A digital revival project based on the supplied historical Samoan Bible scans.
+The second scan, showing the Bible’s running body text, is the primary visual
+reference; the title-page scan is a secondary reference.
+
+FONT
+- Tusi_Paia_Revival.ttf — installable TrueType font (SemiBold)
+
+CHARACTER COVERAGE
+- Basic Latin uppercase and lowercase A–Z
+- Numerals and common punctuation
+- Samoan macron vowels: Ā Ē Ī Ō Ū / ā ē ī ō ū
+- Additional Latin characters inherited from the upstream font
+
+DESIGN AND ACCURACY
+This is a digital interpretation, not a verified reconstruction of the exact
+historical metal type used in the original printing. The supplied scans do not
+show every glyph. The font’s outlines are adapted from Noto Serif Display
+Condensed and horizontally condensed for a period-book appearance. The font
+metadata and project naming have been corrected to Tusi Pa’ia Revival.
+
+LICENSE
+The font is distributed under the SIL Open Font License 1.1. See OFL.txt.
+The upstream Noto Serif Display design is by Google and Noto contributors.

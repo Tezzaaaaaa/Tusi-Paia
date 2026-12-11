@@ -1,181 +1,422 @@
 #!/usr/bin/env python3
-"""Regenerate identity assets: wordmark/tagline extracts, lockups, app icons,
-favicons and the social card — all from the official brand board art."""
-import os, sys, base64
-import pymupdf
-from PIL import Image
+"""Regenerate the Tusi Paʻia identity assets from the revival mark and typefaces.
+
+Everything this script writes comes from two sources:
+
+  1. assets/identity/mark-base.svg — the vector-traced revival mark.
+  2. assets/fonts/tp-*.woff2       — the Tusi Paia Revival / Label cuts.
+
+It emits the marks in every brand colour, the stacked and horizontal lockups,
+the wordmark and tagline plates, the type specimen, the app icons and favicons,
+and the 1200x630 social card.
+
+Requirements
+    python3 -m pip install pillow fonttools brotli
+    node   +  @resvg/resvg-js   (for SVG rasterisation)
+
+Usage
+    python3 tools/build-identity.py [--node-modules /path/to/node_modules]
+
+The -js binding is the only non-Python dependency; if it is missing the script
+falls back to ImageMagick's `convert`, which cannot honour the custom ʻokina
+subset but will still produce usable plates.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(REPO, "assets")
-MOTIFS = os.path.join(ASSETS, "motifs")
+FONTS = os.path.join(ASSETS, "fonts")
+IDENTITY = os.path.join(ASSETS, "identity")
+MARK_SVG = os.path.join(IDENTITY, "mark-base.svg")
 
-INK = (36, 29, 23); TERRA = (168, 79, 51); OLIVE = (91, 108, 60)
-APRICOT = (244, 179, 106); LINEN = (239, 230, 212); SAND = (216, 205, 182)
+INK = "#241D17"
+TERRA = "#A84F33"
+OLIVE = "#5B6C3C"
+APRICOT = "#F4B36A"
+LINEN = "#EFE6D4"
+SAND = "#D8CDB6"
 
-PDF = sys.argv[1] if len(sys.argv) > 1 else "/tmp/brand-board.pdf"
-doc = pymupdf.open(PDF)
+BRAND = {
+    "ink": INK,
+    "linen": LINEN,
+    "terra": TERRA,
+    "olive": OLIVE,
+    "apricot": APRICOT,
+    "sand": SAND,
+}
 
-def render(page_no, zoom):
-    pix = doc[page_no].get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False)
-    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+# Font faces loaded by resvg. Latin-ext is listed after latin so macrons resolve.
+FONT_FILES = [
+    "tp-revival-latin-400-normal.woff2", "tp-revival-latin-ext-400-normal.woff2",
+    "tp-revival-latin-600-normal.woff2", "tp-revival-latin-ext-600-normal.woff2",
+    "tp-revival-latin-700-normal.woff2", "tp-revival-latin-ext-700-normal.woff2",
+    "tp-revival-latin-400-italic.woff2", "tp-revival-latin-ext-400-italic.woff2",
+    "tp-display-latin-400-normal.woff2", "tp-display-latin-ext-400-normal.woff2",
+    "tp-display-latin-600-normal.woff2", "tp-display-latin-ext-600-normal.woff2",
+    "tp-display-latin-700-normal.woff2", "tp-display-latin-ext-700-normal.woff2",
+    "tp-display-latin-400-italic.woff2", "tp-display-latin-ext-400-italic.woff2",
+    "tp-display-latin-600-italic.woff2", "tp-display-latin-ext-600-italic.woff2",
+    "tp-label-latin-400-normal.woff2", "tp-label-latin-ext-400-normal.woff2",
+    "tp-label-latin-600-normal.woff2", "tp-label-latin-ext-600-normal.woff2",
+    "tp-label-okina-400.woff2",
+]
 
-def to_alpha(img, bg, fg, lo=0.10):
-    """Generic: map a two-tone crop (bg colour -> fg colour) to transparent fg art."""
-    L = img.convert("L")
-    px = L.load()
-    w, h = L.size
-    out = Image.new("RGBA", (w, h))
-    opx = out.load()
-    for y in range(h):
-        for x in range(w):
-            v = px[x, y]
-            al = (v - bg) / float(fg - bg)
-            al = 0.0 if al < lo else (1.0 if al > 1 else al)
-            opx[x, y] = (INK[0], INK[1], INK[2], int(al * 255))
-    return out
+OKINA = "&#699;"          # U+02BB, written as an entity so the source stays ASCII-safe
 
-def trim(img, pad=4):
-    bbox = img.getchannel("A").getbbox()
-    if not bbox:
-        return img
-    x0, y0, x1, y1 = bbox
-    return img.crop((max(0, x0 - pad), max(0, y0 - pad),
-                     min(img.width, x1 + pad), min(img.height, y1 + pad)))
 
-def tint(img, rgb):
-    out = img.copy()
-    r, g, b, a = out.split()
-    solid = Image.new("RGBA", out.size, (rgb[0], rgb[1], rgb[2], 0))
-    solid.putalpha(a)
-    return solid
+# --------------------------------------------------------------------------- mark
 
-def save(img, path, maxdim=None):
-    if maxdim and max(img.size) > maxdim:
-        s = maxdim / float(max(img.size))
-        img = img.resize((int(img.width * s), int(img.height * s)), Image.LANCZOS)
-    img.save(path)
-    print("wrote", os.path.relpath(path, REPO), img.size)
-    return img
+def read_mark() -> tuple[str, str, float, float, float, float]:
+    """Return (path d, inner svg, viewBox x, y, w, h) for the revival mark."""
+    svg = open(MARK_SVG, encoding="utf-8").read()
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+    d = re.search(r'd="([^"]+)"', svg).group(1)
+    inner = re.sub(r"^<svg[^>]*>", "", svg)
+    inner = re.sub(r"</svg>\s*$", "", inner)
+    return d, inner, vb[0], vb[1], vb[2], vb[3]
 
-def scaled(img, width=None, height=None):
-    w, h = img.size
-    if width:
-        s = width / float(w); return img.resize((width, int(h * s)), Image.LANCZOS)
-    s = height / float(h); return img.resize((int(w * s), height), Image.LANCZOS)
 
-# ---- wordmark + taglines straight off the board (real Fraunces / Space Mono art)
-p0 = render(0, 6)                                   # 6480 x 4500
-wordmark = trim(to_alpha(p0.crop((int(79 * 6), int(211 * 6), int(489 * 6), int(277 * 6))), 232, 34))
-save(wordmark, f"{ASSETS}/wordmark-ink.png", maxdim=1600)
-save(tint(wordmark, LINEN), f"{ASSETS}/wordmark-linen.png", maxdim=1600)
+MARK_D, MARK_INNER, VBX, VBY, VBW, VBH = read_mark()
+ASPECT = VBW / VBH
 
-tag_samoan = trim(to_alpha(p0.crop((int(79 * 6), int(304 * 6), int(203 * 6), int(315 * 6))), 232, 34))
-save(tag_samoan, f"{ASSETS}/tagline-samoan-bible-ink.png", maxdim=800)
-save(tint(tag_samoan, LINEN), f"{ASSETS}/tagline-samoan-bible-linen.png", maxdim=800)
 
-p1 = render(1, 6)                                   # 5400 x 3240, terracotta panel
-tag_wll = trim(to_alpha(p1.crop((int(154 * 6), int(382 * 6), int(285 * 6), int(393 * 6))), 108, 226))
-save(tag_wll, f"{ASSETS}/tagline-word-light-life-linen.png", maxdim=800)
-save(tint(tag_wll, INK), f"{ASSETS}/tagline-word-light-life-ink.png", maxdim=800)
+def mark_at(fill: str, width: float, x: float, y: float) -> str:
+    """The mark placed at (x, y) scaled to `width`, filled with `fill`."""
+    s = width / VBW
+    return (
+        f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.6f}) '
+        f'translate({-VBX:.2f} {-VBY:.2f})"><path d="{MARK_D}" fill="{fill}"/></g>'
+    )
 
-MARK = Image.open(f"{ASSETS}/mark-ink.png")
-WORD = Image.open(f"{ASSETS}/wordmark-ink.png")
-TAG_S = Image.open(f"{ASSETS}/tagline-samoan-bible-ink.png")
-TAG_W = Image.open(f"{ASSETS}/tagline-word-light-life-linen.png")
 
-# ---- lockups (vertical + horizontal, ink + linen)
-def vertical(rgb):
-    mark = scaled(tint(MARK, rgb), width=420)
-    word = scaled(tint(WORD, rgb), width=560)
-    tag = scaled(tint(TAG_S, rgb), width=250)
-    gap1, gap2 = 46, 30
-    h = mark.height + gap1 + word.height + gap2 + tag.height
-    out = Image.new("RGBA", (560, h), (0, 0, 0, 0))
-    y = 0
-    for part, w in ((mark, 420), (word, 560), (tag, 250)):
-        out.paste(part, ((560 - w) // 2, y), part)
-        y += part.height + (gap1 if part is mark else gap2 if part is word else 0)
-    return out
+def mark_svg(fill: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VBX} {VBY} {VBW} {VBH}" '
+        f'fill="{fill}" role="img" aria-label="Tusi Pa{OKINA}ia"><path d="{MARK_D}"/></svg>'
+    )
 
-def horizontal(rgb):
-    mark = scaled(tint(MARK, rgb), height=150)
-    word = scaled(tint(WORD, rgb), height=64)
-    tag = scaled(tint(TAG_S, rgb), height=20)
-    right_w = max(word.width, tag.width)
-    gap = 34
-    out = Image.new("RGBA", (mark.width + gap + right_w, max(mark.height, word.height + 18 + tag.height)), (0, 0, 0, 0))
-    out.paste(mark, (0, (out.height - mark.height) // 2), mark)
-    rx = mark.width + gap
-    ry = (out.height - (word.height + 18 + tag.height)) // 2
-    out.paste(word, (rx, ry), word)
-    out.paste(tag, (rx, ry + word.height + 18), tag)
-    return out
 
-save(vertical(INK), f"{ASSETS}/lockup-vertical-ink.png")
-save(vertical(LINEN), f"{ASSETS}/lockup-vertical-linen.png")
-save(horizontal(INK), f"{ASSETS}/lockup-horizontal-ink.png")
-save(horizontal(LINEN), f"{ASSETS}/lockup-horizontal-linen.png")
+# --------------------------------------------------------------------------- raster
 
-# ---- app icons: rounded squircle, mark centred
-def icon(size, ground, mark_frac, radius=None, bg=INK):
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    from PIL import ImageDraw
-    dr = ImageDraw.Draw(d)
-    r = radius if radius else int(size * 0.2237)
-    dr.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill=ground)
-    img = Image.alpha_composite(img, d)
-    m = tint(MARK, bg)
-    mw = int(size * mark_frac)
-    m = scaled(m, width=mw)
-    img.paste(m, ((size - m.width) // 2, (size - m.height) // 2), m)
-    return img
+class Raster:
+    """Rasterise SVG strings, preferring @resvg/resvg-js then ImageMagick."""
 
-for name, size in (("icon-192", 192), ("icon-512", 512), ("icon-1024", 1024)):
-    save(icon(size, TERRA, 0.62), f"{ASSETS}/{name}.png")
-for name, size in (("icon-maskable-512", 512), ("icon-maskable-1024", 1024)):
-    save(icon(size, TERRA, 0.50, radius=0), f"{ASSETS}/{name}.png")
-save(icon(512, LINEN, 0.62), f"{ASSETS}/app-icon-light-512.png")
-save(icon(512, OLIVE, 0.62), f"{ASSETS}/app-icon-olive-512.png")
-save(icon(180, LINEN, 0.60, radius=0), f"{ASSETS}/apple-touch-180.png")
+    def __init__(self, node_modules: str | None):
+        self.tmp = tempfile.mkdtemp(prefix="tusi-paia-")
+        self.has_resvg = False
+        self.module = None
+        # NODE_PATH may list several directories; try each for @resvg/resvg-js
+        candidates = [p for p in (node_modules or "").split(os.pathsep) if p]
+        for cand in candidates:
+            for base in (cand, os.path.join(cand, "node_modules")):
+                # resvg-js may be installed at <base>/@resvg/resvg-js or be the
+                # package root itself (unpacked tarball); require() tells us which.
+                for spec in (base, os.path.join(base, "@resvg", "resvg-js")):
+                    probe = os.path.join(self.tmp, "probe.js")
+                    open(probe, "w").write(
+                        "try { const m = require(" + json.dumps(spec) + "); "
+                        "if (m && m.Resvg) console.log('ok'); } catch (e) { console.error('no') }"
+                    )
+                    r = subprocess.run(["node", probe], capture_output=True, text=True)
+                    if "ok" in r.stdout:
+                        self.has_resvg = True
+                        self.module = spec
+                        return
 
-# favicons
-f32 = icon(32, TERRA, 0.72, radius=7)
-f64 = icon(64, TERRA, 0.72, radius=14)
-save(f32, f"{ASSETS}/favicon-32.png")
-save(f64, f"{ASSETS}/favicon-64.png")
-f16 = icon(16, TERRA, 0.78, radius=3)
-f16.resize((16, 16)).save(f"{ASSETS}/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-print("wrote assets/favicon.ico")
+    def render(self, svg: str, out: str, width: int) -> None:
+        if self.has_resvg:
+            self._resvg(svg, out, width)
+        else:
+            self._magick(svg, out, width)
 
-def svg_wrap(png_path, size):
-    data = base64.b64encode(open(png_path, "rb").read()).decode()
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
-            f'role="img" aria-label="Tusi Paʻia — The Samoan Bible"><image '
-            f'x="0" y="0" width="{size}" height="{size}" href="data:image/png;base64,{data}"/></svg>')
+    def _ttf_fonts(self) -> str:
+        """resvg's fontdb mis-reads some WOFF2 encodings, so rasterise from
+        decompressed TTF copies. The shipped web fonts are unaffected."""
+        if getattr(self, "_ttfs", None) is not None:
+            return self._ttfs
+        from fontTools.ttLib import TTFont
+        paths = []
+        for name in FONT_FILES:
+            src = os.path.join(FONTS, name)
+            dst = os.path.join(self.tmp, name.replace(".woff2", ".ttf"))
+            font = TTFont(src)
+            font.flavor = None
+            font.save(dst)
+            paths.append(dst)
+        self._ttfs = json.dumps(paths)
+        return self._ttfs
 
-open(f"{ASSETS}/favicon.svg", "w").write(svg_wrap(f"{ASSETS}/favicon-64.png", 64))
-open(f"{ASSETS}/app-icon.svg", "w").write(svg_wrap(f"{ASSETS}/icon-512.png", 512))
-open(f"{ASSETS}/app-icon-light.svg", "w").write(svg_wrap(f"{ASSETS}/app-icon-light-512.png", 512))
-print("wrote favicon.svg, app-icon.svg, app-icon-light.svg")
+    def _resvg(self, svg: str, out: str, width: int) -> None:
+        svg_path = os.path.join(self.tmp, "in.svg")
+        js_path = os.path.join(self.tmp, "run.js")
+        # resvg chokes on HTML comments in some builds; strip them defensively
+        open(svg_path, "w", encoding="utf-8").write(re.sub(r"<!--.*?-->", "", svg, flags=re.S))
+        fonts = self._ttf_fonts()
+        mod = json.dumps(self.module)
+        open(js_path, "w").write(f"""
+const fs = require('fs');
+const {{ Resvg }} = require({mod});
+const svg = fs.readFileSync({json.dumps(svg_path)}, 'utf8');
+const r = new Resvg(svg, {{
+  font: {{ fontFiles: {fonts}, loadSystemFonts: false, defaultFontFamily: 'Tusi Paia Revival' }},
+  fitTo: {{ mode: 'width', value: {width} }}
+}});
+fs.writeFileSync({json.dumps(out)}, r.render().asPng());
+""")
+        subprocess.run(["node", js_path], check=True, capture_output=True)
 
-# ---- social card 1200x630 on terracotta
-card = Image.new("RGBA", (1200, 630), TERRA + (255,))
-rose = Image.open(f"{MOTIFS}/compass-rosette-linen.png")
-rose = scaled(rose, width=430)
-rose.putalpha(rose.getchannel("A").point(lambda v: int(v * 0.14)))
-card.paste(rose, (1200 - rose.width + 60, 630 - rose.height + 50), rose)
-fern = Image.open(f"{MOTIFS}/fern-linen.png")
-fern = scaled(fern, height=250)
-fern.putalpha(fern.getchannel("A").point(lambda v: int(v * 0.10)))
-card.paste(fern, (-40, 630 - fern.height + 30), fern)
-mark = scaled(tint(MARK, LINEN), width=190)
-word = scaled(tint(WORD, LINEN), width=470)
-tag = scaled(tint(TAG_W, LINEN), width=250)
-y = 118
-for part in (mark, word, tag):
-    card.paste(part, ((1200 - part.width) // 2, y), part)
-    y += part.height + (44 if part is mark else 30 if part is word else 0)
-card.convert("RGB").save(f"{ASSETS}/social-card.png")
-print("wrote assets/social-card.png", card.size)
-print("ALL DONE")
+    def _magick(self, svg: str, out: str, width: int) -> None:
+        svg_path = os.path.join(self.tmp, "in.svg")
+        open(svg_path, "w", encoding="utf-8").write(svg)
+        subprocess.run(["convert", "-background", "none", svg_path, "-resize", f"{width}x",
+                        out], check=True, capture_output=True)
+
+
+# --------------------------------------------------------------------------- plates
+
+def wordmark_plate(colour: str) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="240" viewBox="0 0 1040 240">
+<text x="6" y="176" font-family="Tusi Paia Revival" font-size="190" font-weight="600" fill="{colour}">Tusi Pa{OKINA}ia</text></svg>'''
+
+
+def stacked_lockup(colour: str) -> str:
+    mw = 620
+    mh = mw / ASPECT
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="{int(mh) + 430}" viewBox="0 0 1100 {int(mh) + 430}">
+{mark_at(colour, mw, (1100 - mw) / 2, 0)}
+<text x="550" y="{int(mh) + 190}" text-anchor="middle" font-family="Tusi Paia Revival" font-size="150" font-weight="600" fill="{colour}">Tusi Pa{OKINA}ia</text>
+<text x="550" y="{int(mh) + 262}" text-anchor="middle" font-family="Tusi Paia Label" font-size="28" letter-spacing="17" fill="{colour}">SAMOAN BIBLE</text>
+<text x="550" y="{int(mh) + 322}" text-anchor="middle" font-family="Tusi Paia Label" font-size="22" letter-spacing="9.5" fill="{colour}">TUSI PA{OKINA}IA I LE GAGANA SAMOA</text>
+</svg>'''
+
+
+def horizontal_lockup(colour: str) -> str:
+    mh = 230
+    mw = mh * ASPECT
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400">
+{mark_at(colour, mw, 0, (400 - mh) / 2)}
+<text x="{mw + 62:.0f}" y="238" font-family="Tusi Paia Revival" font-size="138" font-weight="600" fill="{colour}">Tusi Pa{OKINA}ia</text>
+<text x="{mw + 68:.0f}" y="304" font-family="Tusi Paia Label" font-size="26" letter-spacing="13" fill="{colour}">SAMOAN BIBLE</text>
+<text x="{mw + 69:.0f}" y="352" font-family="Tusi Paia Label" font-size="20" letter-spacing="7.4" fill="{colour}">TUSI PA{OKINA}IA I LE GAGANA SAMOA</text>
+</svg>'''
+
+
+def specimen_plate(width: int = 1600) -> str:
+    pad, cx = 96, width / 2
+    total = width - 2 * pad
+    rows = []
+
+    def row(chars: str, y: int, size: int, weight: int) -> None:
+        step = total / len(chars)
+        for i, ch in enumerate(chars):
+            x = pad + step * (i + 0.5)
+            rows.append(
+                f'<text x="{x:.1f}" y="{y}" text-anchor="middle" font-family="Tusi Paia Revival" '
+                f'font-size="{size}" font-weight="{weight}" fill="{INK}">{ch}</text>'
+            )
+
+    row("ABCDEFGHIJKLM", 430, 120, 600)
+    row("NOPQRSTUVWXYZ", 566, 120, 600)
+    row("abcdefghijklm", 706, 88, 400)
+    row("nopqrstuvwxyz", 800, 88, 400)
+    row("0123456789", 936, 94, 400)
+
+    macrons = [("&#256;", "&#257;"), ("&#274;", "&#275;"), ("&#298;", "&#299;"),
+               ("&#332;", "&#333;"), ("&#362;", "&#363;")]
+    for i, (up, low) in enumerate(macrons):
+        x = pad + total * (i + 0.5) / len(macrons)
+        rows.append(f'<text x="{x:.1f}" y="1054" text-anchor="middle" font-family="Tusi Paia Revival" '
+                    f'font-size="76" font-weight="600" fill="{TERRA}">{up}</text>')
+        rows.append(f'<text x="{x:.1f}" y="1136" text-anchor="middle" font-family="Tusi Paia Revival" '
+                    f'font-size="76" font-weight="400" fill="{TERRA}">{low}</text>')
+
+    body = "\n".join(rows)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="1300" viewBox="0 0 {width} 1300">
+<rect width="{width}" height="1300" fill="{LINEN}"/>
+<text x="{cx}" y="158" text-anchor="middle" font-family="Tusi Paia Revival" font-size="106" font-weight="600" letter-spacing="4" fill="{INK}">TUSI PA{OKINA}IA</text>
+<text x="{cx}" y="226" text-anchor="middle" font-family="Tusi Paia Label" font-size="26" letter-spacing="15" fill="{INK}">SAMOAN BIBLE  TYPE  REVIVAL</text>
+<line x1="{pad}" y1="286" x2="{width - pad}" y2="286" stroke="{INK}" stroke-width="3"/>
+{body}
+<line x1="{pad}" y1="1186" x2="{width - pad}" y2="1186" stroke="{INK}" stroke-width="3"/>
+<text x="{cx}" y="1248" text-anchor="middle" font-family="Tusi Paia Label" font-size="25" letter-spacing="6" fill="{INK}">O LE FEAGAIGA FOU LEA &#183; NA OLA SETU I TAUSAGA E TASI LE SELAU MA LE LIMA</text>
+</svg>'''
+
+
+def text_tagline(text: str, colour: str, size: int, tracking: float) -> str:
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{int(size * 2.2)}" '
+            f'viewBox="0 0 1000 {int(size * 2.2)}">'
+            f'<text x="0" y="{int(size * 1.3)}" font-family="Tusi Paia Label" font-size="{size}" '
+            f'letter-spacing="{tracking}" fill="{colour}">{text}</text></svg>')
+
+
+def social_card() -> str:
+    mark_w = 300
+    mark_h = mark_w / ASPECT
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="{TERRA}"/>
+<g opacity="0.13" fill="none" stroke="{LINEN}" stroke-width="1.5" transform="translate(940 300)">
+  <circle r="210"/><circle r="168"/><circle r="126"/>
+  <path d="M0 -226 L0 226 M-226 0 L226 0 M-160 -160 L160 160 M-160 160 L160 -160"/>
+</g>
+{mark_at(LINEN, mark_w, (1200 - mark_w) / 2, 56)}
+<text x="600" y="472" text-anchor="middle" font-family="Tusi Paia Revival" font-size="92" font-weight="600" fill="{LINEN}">Tusi Pa{OKINA}ia</text>
+<text x="600" y="528" text-anchor="middle" font-family="Tusi Paia Label" font-size="22" letter-spacing="14" fill="{LINEN}">SAMOAN BIBLE</text>
+<text x="600" y="574" text-anchor="middle" font-family="Tusi Paia Label" font-size="17" letter-spacing="7.2" fill="{APRICOT}">TUSI PA{OKINA}IA I LE GAGANA SAMOA</text>
+</svg>'''
+
+
+# --------------------------------------------------------------------------- icons
+
+def icon_glyph(fill: str, ground: str) -> str:
+    """Simplified mark for 16–180 px: open book, cross and wheat knocked out."""
+    return (
+        f'<path fill="{fill}" d="M50 30 C38 24 22 27 7 33 C4 47 4 66 8 82 C23 77 38 78 50 85 '
+        f'C62 78 77 77 92 82 C96 66 96 47 93 33 C78 27 62 24 50 30 Z"/>'
+        f'<path d="M50 31 L50 84" stroke="{ground}" stroke-width="2.2" fill="none"/>'
+        f'<rect x="26" y="40" width="5.6" height="24" rx="0.5" fill="{ground}"/>'
+        f'<rect x="20.4" y="46.6" width="16.8" height="5.4" rx="0.5" fill="{ground}"/>'
+        f'<path d="M64 81 C60 70 61.5 60 67 51" stroke="{ground}" stroke-width="2.2" fill="none" '
+        f'stroke-linecap="round"/>'
+        f'<path fill="{ground}" d="M66.4 62.5 C69.4 58.2 74 58.2 76.8 60.8 C73.2 65 68.8 66 66.4 62.5 Z"/>'
+        f'<path fill="{ground}" d="M67.2 54 C70.2 49.7 74.8 49.7 77.6 52.3 C74 56.5 69.6 57.5 67.2 54 Z"/>'
+        f'<path fill="{ground}" d="M67.8 69.5 C70.8 65.2 75.4 65.2 78.2 67.8 C74.6 72 70.2 73 67.8 69.5 Z"/>'
+    )
+
+
+def glyph_tile(size: int, radius_frac: float, fill_frac: float,
+               ground: str = TERRA, fill: str = LINEN, stroke: str | None = None) -> str:
+    r = round(size * radius_frac) if radius_frac else 0
+    s = size / 100.0 * fill_frac
+    off = (size - 100 * s) / 2
+    rx = f'rx="{r}"' if r else ""
+    border = ""
+    if stroke:
+        border = (f'<rect x="0.7" y="0.7" width="{size - 1.4}" height="{size - 1.4}" '
+                  f'rx="{max(r - 1, 0)}" fill="none" stroke="{stroke}" '
+                  f'stroke-width="{max(size * 0.011, 1):.2f}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
+            f'viewBox="0 0 {size} {size}"><rect width="{size}" height="{size}" {rx} fill="{ground}"/>'
+            f'{border}<g transform="translate({off:.2f} {off:.2f}) scale({s:.5f})">'
+            f'{icon_glyph(fill, ground)}</g></svg>')
+
+
+def mark_tile(size: int, fill_frac: float, ground: str, fill: str,
+              radius_frac: float = 0.2237, stroke: str | None = None) -> str:
+    r = round(size * radius_frac) if radius_frac else 0
+    mw = size * fill_frac
+    mh = mw / ASPECT
+    rx = f'rx="{r}"' if r else ""
+    border = ""
+    if stroke:
+        border = (f'<rect x="0.7" y="0.7" width="{size - 1.4}" height="{size - 1.4}" '
+                  f'rx="{max(r - 1, 0)}" fill="none" stroke="{stroke}" '
+                  f'stroke-width="{max(size * 0.008, 1):.2f}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
+            f'viewBox="0 0 {size} {size}"><rect width="{size}" height="{size}" {rx} fill="{ground}"/>'
+            f'{border}{mark_at(fill, mw, (size - mw) / 2, (size - mh) / 2)}</svg>')
+
+
+# --------------------------------------------------------------------------- main
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--node-modules", default=os.environ.get("NODE_PATH"),
+                    help="directory containing @resvg/resvg-js")
+    args = ap.parse_args()
+
+    os.makedirs(IDENTITY, exist_ok=True)
+    raster = Raster(args.node_modules)
+    print("rasteriser:", "resvg" if raster.has_resvg else "imagemagick")
+
+    def out(path: str) -> str:
+        return os.path.join(ASSETS, path)
+
+    # 1. marks in every brand colour, vector + raster
+    for name, colour in BRAND.items():
+        svg = mark_svg(colour)
+        open(os.path.join(IDENTITY, f"mark-{name}.svg"), "w", encoding="utf-8").write(svg)
+        raster.render(svg, os.path.join(IDENTITY, f"mark-{name}.png"), 1400)
+        print("mark", name)
+    # lowercase aliases used by the pages and the service worker
+    for name, colour in (("ink", INK), ("linen", LINEN), ("terra", TERRA)):
+        svg = mark_svg(colour)
+        open(out(f"mark-{name}.svg"), "w", encoding="utf-8").write(svg)
+        raster.render(svg, out(f"mark-{name}.png"), 1400)
+
+    # 2. wordmark and taglines
+    for name, colour in (("ink", INK), ("linen", LINEN)):
+        raster.render(wordmark_plate(colour), out(f"wordmark-{name}.png"), 1400)
+        raster.render(text_tagline("SAMOAN BIBLE", colour, 58, 28),
+                      out(f"tagline-samoan-bible-{name}.png"), 1400)
+        raster.render(text_tagline(f"TUSI PA{OKINA}IA I LE GAGANA SAMOA", colour, 46, 22),
+                      out(f"tagline-gagana-samoa-{name}.png"), 1400)
+        raster.render(text_tagline("WORD &#183; LIGHT &#183; LIFE", colour, 50, 24),
+                      out(f"tagline-word-light-life-{name}.png"), 1400)
+    print("wordmark + taglines")
+
+    # 3. lockups
+    for name, colour in (("ink", INK), ("linen", LINEN)):
+        stacked = stacked_lockup(colour)
+        open(out(f"lockup-vertical-{name}.svg"), "w", encoding="utf-8").write(stacked)
+        raster.render(stacked, out(f"lockup-vertical-{name}.png"), 1100)
+        horizontal = horizontal_lockup(colour)
+        open(out(f"lockup-horizontal-{name}.svg"), "w", encoding="utf-8").write(horizontal)
+        raster.render(horizontal, out(f"lockup-horizontal-{name}.png"), 1600)
+    print("lockups")
+
+    # 4. specimen
+    specimen = specimen_plate()
+    open(out("type-specimen.svg"), "w", encoding="utf-8").write(specimen)
+    raster.render(specimen, out("type-specimen.png"), 1600)
+    print("specimen")
+
+    # 5. icons
+    for size in (192, 512, 1024):
+        raster.render(mark_tile(size, 0.70, TERRA, LINEN), out(f"icon-{size}.png"), size)
+    for size in (512, 1024):
+        raster.render(mark_tile(size, 0.56, TERRA, LINEN, radius_frac=0),
+                      out(f"icon-maskable-{size}.png"), size)
+    raster.render(mark_tile(512, 0.70, OLIVE, LINEN), out("app-icon-olive-512.png"), 512)
+    light = mark_tile(512, 0.70, LINEN, INK, stroke=INK)
+    open(out("app-icon-light.svg"), "w", encoding="utf-8").write(light)
+    raster.render(light, out("app-icon-light-512.png"), 512)
+    open(out("app-icon.svg"), "w", encoding="utf-8").write(mark_tile(512, 0.70, TERRA, LINEN))
+
+    # small glyph icons
+    small = {"f16": (16, 0.24, 0.98, None), "f32": (32, 0.22, 0.96, None),
+             "f48": (48, 0.20, 0.94, None), "f64": (64, 0.20, 0.94, None),
+             "apple": (180, 0.0, 0.80, INK)}
+    for name, (size, rad, fill, stroke) in small.items():
+        raster.render(glyph_tile(size, rad, fill, stroke=stroke),
+                      os.path.join(raster.tmp, f"{name}.png"), size)
+    open(out("favicon.svg"), "w", encoding="utf-8").write(glyph_tile(64, 0.20, 0.94))
+
+    from PIL import Image
+    Image.open(os.path.join(raster.tmp, "f32.png")).convert("RGBA").save(out("favicon-32.png"))
+    Image.open(os.path.join(raster.tmp, "f64.png")).convert("RGBA").save(out("favicon-64.png"))
+    Image.open(os.path.join(raster.tmp, "f64.png")).convert("RGBA").save(
+        out("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    Image.open(os.path.join(raster.tmp, "apple.png")).convert("RGB").save(out("apple-touch-180.png"))
+    print("icons + favicons")
+
+    # 6. social card
+    raster.render(social_card(), out("social-card.png"), 1200)
+    print("social card")
+
+    shutil.rmtree(raster.tmp, ignore_errors=True)
+    print("ALL DONE")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

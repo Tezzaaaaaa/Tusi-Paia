@@ -3,7 +3,8 @@
    Locked onto the Tusi Paʻia Brand Board:
      Palette: Ink #241D17, Terracotta #A84F33, Olive #5B6C3C, Apricot #F4B36A,
               Linen #EFE6D4, Sand #D8CDB6
-     Fonts:   Fraunces (display), Lora (body), Space Mono (labels & controls)
+     Fonts:   Tusi Paia Revival Display (headings), Tusi Paia Revival (body),
+              Tusi Paia Label (labels & controls)
    ========================================================================== */
 
 .home-page main,
@@ -82,7 +83,7 @@
   font-weight: 600;
   font-size: clamp(1.625rem, 2.8vw, 2.25rem);
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.002em;
 }
 
 .reader-intro-copy p:last-child {
