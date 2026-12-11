@@ -14,7 +14,9 @@
 <p align="center">
   <a href="index.html">Project home</a> ·
   <a href="bible.html">Read the Bible</a> ·
-  <a href="history.html">Explore the history</a>
+  <a href="history.html">Explore the history</a> ·
+  <a href="design-board.html">Brand board</a> ·
+  <a href="style-sheet.html">Style sheet</a>
 </p>
 
 ---
@@ -55,6 +57,8 @@
 | [`landing.html`](landing.html) | Legacy landing page redirect |
 | [`bible.html`](bible.html) | Bilingual Bible reader |
 | [`history.html`](history.html) | Illustrated historical guide |
+| [`design-board.html`](design-board.html) | Brand board — mark, type revival, colour, lockups, icons |
+| [`style-sheet.html`](style-sheet.html) | Style sheet — live type scale, tokens and components |
 | [`bible-kjv.json`](bible-kjv.json) | King James Version text |
 | [`bible-samoan.json`](bible-samoan.json) | 1887 Samoan Bible text |
 
@@ -62,26 +66,35 @@
 
 ## Official Identity
 
-The reader and historical guide follow the **Tusi Paʻia Brand Board**; the refreshed homepage uses a softer, complementary presentation with the same official marks. The original board specifies: six colours (ink, terracotta, olive, apricot, linen, sand), three typefaces (Fraunces, Lora, Space Mono), the official teuila-over-open-book mark, and the official fala/tapa motif library. Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
+The site follows **Tusi Paʻia brand board edition 2.0**, documented on [`design-board.html`](design-board.html) with its implementation companion [`style-sheet.html`](style-sheet.html). The board keeps the six-colour palette and the fala/tapa motif library, and replaces the edition-1.0 mark and typefaces with the **Samoan Bible type revival**:
+
+| | Edition 1.0 — retired | Edition 2.0 — current |
+| --- | --- | --- |
+| **Mark** | Teuila flower over an open book | Open book with the cross en relief and a head of wheat across the gutter |
+| **Display** | Fraunces 600/700 | Tusi Paia Revival Display 400/600/700 (condensed book cut) |
+| **Text** | Lora 400 | Tusi Paia Revival 400 (normal width, same design) |
+| **Labels** | Space Mono 400 | Tusi Paia Label 400/600 (spaced capitals, patched ʻokina) |
+
+Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
 
 ### Official Marks
 
 <table>
 <tr>
 <td align="center" width="50%">
-<img src="assets/mark-ink.png" alt="Official ink Tusi Paʻia mark" width="180" /><br />
+<img src="assets/identity/mark-ink.svg" alt="Official ink Tusi Paʻia mark" width="240" /><br />
 <strong>Ink mark</strong><br />
 <sub>For linen and sand surfaces</sub>
 </td>
 <td align="center" width="50%">
-<img src="assets/mark-linen.png" alt="Official linen Tusi Paʻia mark" width="180" /><br />
+<img src="assets/identity/mark-linen.svg" alt="Official linen Tusi Paʻia mark" width="240" /><br />
 <strong>Linen mark</strong><br />
 <sub>For terracotta, olive and ink surfaces</sub>
 </td>
 </tr>
 </table>
 
-The mark represents the **teuila** (Samoa's national flower) rising over an **open book** (the Bible). One ink, line art, on light ground — the board's construction is preserved exactly as extracted from the board artwork.
+The mark is an **open book** — the Bible, its pages falling open from the gutter — with the **cross** standing in relief on the left page and a **head of wheat** laid diagonally across the spread, the Word and the harvest it feeds. It is line art in one ink, vector-traced from the supplied artwork, with transparent grounds, so it holds from a 20 px favicon to a wall. The simplified icon glyph (book, cross, wheat) carries the same idea at 16–64 px.
 
 ### Colour Palette
 
@@ -109,11 +122,13 @@ The mark represents the **teuila** (Samoa's national flower) rising over an **op
 
 ### Typography
 
-Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Latin Extended support for Samoan diacritics. Three typefaces, one system — the board is locked.
+Fonts are self-hosted in `assets/fonts/` (SIL Open Font License 1.1), including Latin Extended subsets for Samoan macrons. Three cuts, one system — the board is locked.
 
-- **Fraunces 600/700** — wordmark, chapter titles and headings.
-- **Lora 400** — scripture and all reading text.
-- **Space Mono 400** — small caps labels with wide tracking (+.2em), navigation and interface controls.
+- **Tusi Paia Revival Display 400/600/700** — the display cut, condensed to the proportion of the 1887 book type. Wordmark, chapter titles and headings, set **upright**; the emphasis line inside a heading takes terracotta or apricot rather than a slant.
+- **Tusi Paia Revival 400/600/700** — the text cut. Scripture, body copy, notes and interface text.
+- **Tusi Paia Label 400/600** — spaced capitals at +0.2em for eyebrows, navigation and controls; the face ships a patched ʻokina (U+02BB).
+
+The revival is adapted from Noto Serif Display; the label cut from Jost. Both are named and licensed as Tusi Paia fonts, and the display cut is generated by instancing the upstream variable font at `wdth 62.5` and `wght 600/700`. See `assets/fonts/OFL.txt`.
 
 ### Logo Lockups & App Icons
 
@@ -127,18 +142,25 @@ Fonts are self-hosted in `assets/fonts/` (SIL Open Font License), including Lati
   <img src="assets/app-icon.svg" alt="Terracotta app icon" width="120" />
   &nbsp;&nbsp;
   <img src="assets/app-icon-light.svg" alt="Linen app icon" width="120" />
+  &nbsp;&nbsp;
+  <img src="assets/favicon-64.png" alt="Favicon" width="64" />
 </p>
 
 | Asset | Intended use |
 | --- | --- |
 | `assets/lockup-vertical-ink.png` / `-linen.png` | Primary stacked lockup, light or dark ground |
 | `assets/lockup-horizontal-ink.png` / `-linen.png` | Horizontal lockup for headers and compact spaces |
-| `assets/mark-ink.png` / `assets/mark-linen.png` | Official mark, one ink per ground |
+| `assets/identity/mark-*.svg` / `.png` | Official mark in ink, linen, terracotta, olive, apricot and sand |
+| `assets/mark-ink.png` / `assets/mark-linen.png` | Lowercase aliases of the same mark, one ink per ground |
+| `assets/type-specimen.svg` / `.png` | Full character set of the revival face |
 | `assets/wordmark-*.png`, `assets/tagline-*.png` | Wordmark and taglines extracted from the board |
 | `assets/app-icon.svg`, `assets/app-icon-light.svg` | App icon variants (terracotta / linen) |
 | `assets/favicon.svg`, `assets/favicon.ico` | Favicons |
 | `assets/social-card.png` | Social/link preview |
 | `assets/motifs/` | Official motif library extracted from the board (single ink, + linen variants) |
+| `assets/brand/mark-photo-2026.jpeg` | Source photograph of the cross-and-wheat book mark |
+| `assets/brand/revival-specimen-reference.png` | Supplied revival specimen page, kept as the typographic reference |
+| `assets/identity/mark-base.svg` | Traced vector master that every mark and icon is generated from |
 
 ### Official Motifs
 
@@ -202,13 +224,21 @@ Measured principal body-text pairs include ink on linen 13.4:1, linen on olive 4
 
 `assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
 
-The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on linen, terracotta or olive — with linen type on the coloured grounds — in Fraunces 600/700 display, Lora 400 body and Space Mono 400 labels, with the official mark and motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
+The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on linen, terracotta or olive — with linen type on the coloured grounds — in Tusi Paia Revival Display for headings, Tusi Paia Revival for body and Tusi Paia Label for spaced caps, with the official mark and motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
 
 The reader uses night mode, while the guide and landing pages use light surfaces. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
 
 ## Run Locally
 
-This is a static site built with HTML, CSS, and JavaScript. There is no build process or external runtime dependency.
+This is a static site built with HTML, CSS, and JavaScript. There is no build step to serve it and no runtime dependency: everything in `assets/` is committed.
+
+The brand assets are the one generated thing. `tools/build-identity.py` reads `assets/identity/mark-base.svg` and the fonts in `assets/fonts/`, then redraws every mark, wordmark, lockup, icon, favicon and the social card. It needs Python and `@resvg/resvg-js` to rasterise:
+
+```bash
+NODE_PATH=/path/to/node_modules python3 tools/build-identity.py
+```
+
+Skip it unless you are changing the mark or the type.
 
 The historical guide can be opened directly. The reader should be served over HTTP because browsers restrict fetching local JSON files from `file://`.
 

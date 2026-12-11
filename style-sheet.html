@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EFE6D4">
+<title>Tusi Paʻia — Style Sheet</title>
+<meta name="description" content="The Tusi Paʻia style sheet: typographic scale, colour tokens, component anatomy and voice, rendered live from the site's own stylesheets.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-180.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/shadcnspace-ui.css">
+<link rel="stylesheet" href="assets/site-header.css">
+<link rel="stylesheet" href="assets/page-polish.css">
+<link rel="stylesheet" href="assets/identity.css">
+<style>
+  /* Live component demos — the same tokens the site uses, no local overrides
+     beyond a wrapper so the swatch plates sit tidy on the sheet. */
+  .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
+  .sheet-page .type-row .sample + .sample { border-top: 0; }
+  .scale-table td { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.06em; color: #5C5145; }
+  .scale-table td.spec { font-family: var(--serif); color: var(--tp-ink); font-size: 1rem; letter-spacing: 0; }
+  .demo-row .tag,
+  .demo-row .n {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    border-radius: var(--radius-pill); background: var(--sand);
+    padding: 0.1875rem 0.625rem; font-family: var(--sans);
+    font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+  }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 0; }
+  .token { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--tp-ink) 28%, transparent); background: var(--tp-linen); }
+  .token i { width: 16px; height: 16px; flex: none; border: 1px solid var(--tp-ink); }
+  .token code { font-family: var(--sans); font-size: 0.75rem; }
+  .token span { font-family: var(--sans); font-size: 0.5938rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5C5145; margin-left: auto; }
+</style>
+</head>
+<body class="sheet-page">
+<a class="board-skip" href="#main">Skip to content</a>
+
+<header class="board-bar">
+  <a class="bar-brand" href="index.html">
+    <img src="assets/identity/mark-ink.svg" alt="">
+    <span>Tusi Paʻia<small>Style sheet · edition 2.0</small></span>
+  </a>
+  <nav aria-label="Identity references">
+    <a href="design-board.html">Brand board</a>
+    <a href="style-sheet.html" aria-current="page">Style sheet</a>
+    <a href="index.html">Site</a>
+    <a href="bible.html">Reader</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="board-wrap">
+    <section class="board-masthead">
+      <div class="board-kicker">Implementation · edition 2.0</div>
+      <h1>A style sheet you can<br><em>read the site from.</em></h1>
+      <p class="lede">
+        This page loads the production stylesheets — <code>fonts.css</code>,
+        <code>shadcnspace-ui.css</code>, <code>site-header.css</code> and <code>page-polish.css</code>
+        — and demonstrates the live token layer. Every specimen below is set in the real
+        font files, at the real sizes, on the real grounds. If it works here it works on the site.
+      </p>
+      <div class="board-meta">
+        <span>Layer <b>shadcn/ui anatomy · brand tokens</b></span>
+        <span>Fonts <b>3 cuts · 24 WOFF2 files</b></span>
+        <span>Radius <b>0.375 rem base</b></span>
+        <span>Breakpoints <b>780 · 900 · 960</b></span>
+      </div>
+    </section>
+
+    <!-- ============================== TYPE SCALE -->
+    <section class="board-section" id="type-scale">
+      <header>
+        <div>
+          <div class="plate-no">01</div>
+          <h2>Type scale</h2>
+          <p class="note">Four roles, one serif. Headings are upright display at neutral tracking; the text cut carries scripture at 1.8 line-height; labels are spaced capitals at +0.2em.</p>
+        </div>
+      </header>
+
+      <div class="type-stack">
+        <div class="type-row">
+          <div class="label"><b>Display 600</b><span>h1 · clamp(3rem, 5.8vw, 4.875rem)</span></div>
+          <div class="sample"><span class="big sample--display">The Word, close to home.</span></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Display 600</b><span>h2 · clamp(2.25rem, 3.8vw, 3.25rem)</span></div>
+          <div class="sample"><span class="big sample--display" style="font-size:clamp(1.75rem,3vw,2.5rem)">More than a Bible.</span></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Display 600</b><span>h3 · 1.25rem – 1.375rem</span></div>
+          <div class="sample"><span class="big sample--display" style="font-size:1.375rem">Read the Word</span></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Display Italic 400</b><span>Pull quote · verse card · 1.0625rem</span></div>
+          <div class="sample"><span class="sample--display-italic">“Thy word is a lamp unto my feet, and a light unto my path.”</span></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Text 400</b><span>Scripture · 1.25rem · 1.84 line-height</span></div>
+          <div class="sample"><p class="sample--text" style="margin:0;text-align:justify">O lau afioga o le sulu lea i oʻu vae, ma le malamalama i loʻu ala. Ua faamatagofie lou upu, ua ou alofa i ai. “Thy word is a lamp unto my feet, and a light unto my path.”</p></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Text 400</b><span>Body · 1rem – 1.125rem · 1.75</span></div>
+          <div class="sample"><p class="sample--text" style="margin:0;font-size:1rem">A quiet place to read, study, and reconnect with all sixty-six books of Scripture in English and Gagana Sāmoa — offline-ready, free, and without distractions.</p></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Label 400</b><span>Eyebrow · 0.6875rem · +0.2em</span></div>
+          <div class="sample"><span class="big sample--label">Faith, language &amp; heritage</span></div>
+        </div>
+        <div class="type-row">
+          <div class="label"><b>Label 400</b><span>Meta · 0.625rem · +0.14em</span></div>
+          <div class="sample"><span class="big sample--label" style="font-size:0.625rem;letter-spacing:0.14em">Psalm 119:105 · KJV &amp; 1887 Samoan Bible</span></div>
+        </div>
+      </div>
+
+      <table class="asset-table scale-table" style="margin-top:24px">
+        <caption>Weights shipped</caption>
+        <thead><tr><th>Cut</th><th>Weights</th><th>Styles</th><th>Files</th></tr></thead>
+        <tbody>
+          <tr><td><code>Tusi Paia Revival Display</code></td><td>400 · 600 · 700</td><td>normal · italic</td><td>10</td></tr>
+          <tr><td><code>Tusi Paia Revival</code></td><td>400 · 600 · 700</td><td>normal · italic (400)</td><td>8</td></tr>
+          <tr><td><code>Tusi Paia Label</code></td><td>400 · 600</td><td>normal</td><td>5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============================== TOKENS -->
+    <section class="board-section" id="tokens">
+      <header>
+        <div>
+          <div class="plate-no">02</div>
+          <h2>Colour &amp; tokens</h2>
+          <p class="note">The six primitives feed the shadcn semantic layer. Dark pages restate the primitives on <code>body.night-reader</code>, so the same tokens resolve without a second stylesheet.</p>
+        </div>
+      </header>
+
+      <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#241D17"></div><div class="body"><b>Ink</b><code>--tp-ink · #241D17</code><p>foreground · border · dark ground</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#A84F33"></div><div class="body"><b>Terracotta</b><code>--tp-terracotta · #A84F33</code><p>primary · ring · labels</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#5B6C3C"></div><div class="body"><b>Olive</b><code>--tp-olive · #5B6C3C</code><p>editorial ground · Samoan text</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#F4B36A"></div><div class="body"><b>Apricot</b><code>--tp-apricot · #F4B36A</code><p>large accents only</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#EFE6D4"></div><div class="body"><b>Linen</b><code>--tp-linen · #EFE6D4</code><p>background · primary-foreground</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#D8CDB6"></div><div class="body"><b>Sand</b><code>--tp-sand · #D8CDB6</code><p>secondary · accent · hover</p></div></div>
+      </div>
+
+      <div class="tokens" style="margin-top:22px">
+        <div class="token"><i style="background:#EFE6D4"></i><code>--background</code><span>linen</span></div>
+        <div class="token"><i style="background:#241D17"></i><code>--foreground</code><span>ink</span></div>
+        <div class="token"><i style="background:#A84F33"></i><code>--primary</code><span>terracotta</span></div>
+        <div class="token"><i style="background:#D8CDB6"></i><code>--secondary</code><span>sand</span></div>
+        <div class="token"><i style="background:#EFE6D4"></i><code>--card</code><span>linen</span></div>
+        <div class="token"><i style="background:#241D17"></i><code>--border</code><span>ink</span></div>
+        <div class="token"><i style="background:#A84F33"></i><code>--ring</code><span>terracotta</span></div>
+        <div class="token"><i style="background:#5C5145"></i><code>--muted-foreground</code><span>#5C5145</span></div>
+      </div>
+    </section>
+
+    <!-- ============================== COMPONENTS -->
+    <section class="board-section" id="components">
+      <header>
+        <div>
+          <div class="plate-no">03</div>
+          <h2>Components</h2>
+          <p class="note">Button variants, cards, inputs, badges and the chapter band, rendered live from the production layer.</p>
+        </div>
+      </header>
+
+      <div class="plate plate--linen" style="display:grid;gap:22px">
+        <div class="demo-row">
+          <button class="btn primary" type="button">Primary</button>
+          <button class="btn" type="button" style="min-height:2.75rem;padding:0.75rem 1.25rem">Outline</button>
+          <button class="btn btn-secondary" type="button">Secondary</button>
+          <button class="btn dark" type="button">Dark</button>
+          <button class="btn ghost" type="button" style="background:#5B6C3C">Ghost on olive</button>
+        </div>
+        <div class="demo-row">
+          <span class="tag">1887</span>
+          <span class="tag">Samoan</span>
+          <span class="tag">BFBS edition</span>
+          <span class="search" style="flex:0 1 260px">
+            <input type="search" placeholder="Search John 3:16" aria-label="Search demo">
+            <kbd>/</kbd>
+          </span>
+        </div>
+        <div class="chap-band" style="margin:0">
+          <div class="chap-band-copy">
+            <span class="lab">O le Tusi Paʻia · Chapter</span>
+            <h1 class="chapter-title">Kenese 1</h1>
+          </div>
+        </div>
+      </div>
+      <div class="plate-caption"><span>Live components</span><span>shadcnspace-ui.css · page-polish.css</span></div>
+
+      <div class="lockup-grid" style="margin-top:22px">
+        <div class="card" style="padding:22px">
+          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:#8F4229">01 / The reader</div>
+          <h3 style="margin:10px 0 8px;font-size:1.375rem">Read the Word</h3>
+          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#5C5145">Read every chapter in parallel English and Gagana Sāmoa, or focus on a single language with verse search and notes.</p>
+        </div>
+        <div class="card" style="padding:22px;background:var(--tp-ink);color:var(--tp-linen);border-color:var(--tp-ink)">
+          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--tp-apricot)">02 / Night reader</div>
+          <h3 style="margin:10px 0 8px;font-size:1.375rem;color:var(--tp-linen)">Ink ground</h3>
+          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#D8CDB6">The reader's night mode restates the primitives on <code style="font-family:var(--sans);font-size:0.8125rem">body.night-reader</code>. Scripture stays linen on ink.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== READER -->
+    <section class="board-section" id="reader">
+      <header>
+        <div>
+          <div class="plate-no">04</div>
+          <h2>Reader text</h2>
+          <p class="note">The reading surface: justified scripture, Samoan column in olive, verse numbers in the label face, note and pager rows in the text cut.</p>
+        </div>
+      </header>
+
+      <div class="plate plate--linen">
+        <div class="verses" style="font-size:1.125rem">
+          <p class="verse" style="margin:0 0 14px">
+            <span class="n" style="font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.08em;color:#8F4229">1</span>
+            <span class="en">In the beginning God created the heaven and the earth.</span>
+          </p>
+          <p class="verse" style="margin:0">
+            <span class="n" style="font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.08em;color:#8F4229">1</span>
+            <span class="sm" style="color:var(--tp-olive)">Na faia e le Atua le lagi ma le lalolagi i le amataga.</span>
+          </p>
+        </div>
+      </div>
+      <div class="plate-caption"><span>Genesis 1:1 / Kenese 1:1</span><span>bible.html · night-reader</span></div>
+
+      <ul class="rule-list" style="margin-top:26px">
+        <li><b>Measure</b><p>Reader content column 1040&nbsp;px max, padding inline clamp(20px, 4vw, 56px). Scripture justifies with <code>text-align: justify</code> and auto hyphenation; verse actions stay left-aligned.</p></li>
+        <li><b>Language order</b><p>English first, Samoan second, in both bilingual and single-language modes. The Samoan line gets a 1rem inset on the left so the pair reads as a unit.</p></li>
+        <li><b>Text sizes</b><p>Four steps — 18, 20, 22 and 24&nbsp;px — stored on <code>--reading</code>; everything in the reading column inherits from it.</p></li>
+        <li><b>Marked verses</b><p>Sand ground, no border. Bookmark and note icons sit in the label face at 0.625rem, terracotta on linen and apricot on ink.</p></li>
+      </ul>
+    </section>
+
+    <!-- ============================== VOICE -->
+    <section class="board-section" id="voice">
+      <header>
+        <div>
+          <div class="plate-no">05</div>
+          <h2>Voice &amp; microcopy</h2>
+        </div>
+      </header>
+      <ul class="rule-list">
+        <li><b>Register</b><p>Quiet, literate, unhurried. Second person, active. Never exclamation marks; never "content" or "users". Say <i>reader</i>, <i>chapter</i>, <i>verse</i>, <i>note</i>.</p></li>
+        <li><b>Bilingual</b><p>Samoan carries the same weight as English, with macrons and the ʻokina (U+02BB) always set. Long copy uses the Gagana Sāmoa before the English gloss.</p></li>
+        <li><b>Labels</b><p>Spaced caps for interface, sentence case for headings, roman for scripture references. <code>Psalm 119:105</code>, <code>Kenese 1:1</code>, <code>Sal 23</code>.</p></li>
+        <li><b>Numbers</b><p>Lining figures from the revival cut. Thousands take a comma; verse and chapter references never take a leading zero.</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="board-foot">
+  <div class="board-wrap" style="display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between">
+    <span>Tusi Paʻia · Style sheet edition 2.0</span>
+    <span><a href="design-board.html">Brand board</a> · <a href="index.html">Site</a> · <a href="bible.html">Reader</a> · <a href="history.html">History</a></span>
+  </div>
+</footer>
+<div class="board-motif" aria-hidden="true"></div>
+</body>
+</html>
