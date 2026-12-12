@@ -1,509 +1,239 @@
-/* ==========================================================================
-   Tusi Paʻia — Homepage Styles (`assets/home.css`)
-   A minimal editorial landing page. Identity first, one clear route into
-   Scripture, one secondary route into the historical guide.
-
-     Palette: Ink #241D17, Terracotta #A84F33, Olive #5B6C3C, Apricot #F4B36A,
-              Linen #EFE6D4, Sand #D8CDB6
-     Fonts:   Tusi Paia Revival Display (headings), EB Garamond (verse),
-              Tusi Paia Label (labels & controls)
-   ========================================================================== */
-
-body.home-page {
-  margin: 0;
-  background: var(--tp-linen, #EFE6D4);
-  color: var(--tp-ink, #241D17);
-  font-family: var(--serif);
-}
-
-.home-page a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.home-page .container {
-  width: min(1180px, calc(100% - 64px));
-  margin: 0 auto;
-}
-
-.home-page .icon {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-
-/* ---------- Hero ----------------------------------------------------------
-   The mark sits above the headline at a genuinely prominent size, so the
-   page opens on the identity rather than a paragraph. */
-.home-page .hero {
+/* A wide, quiet margin on the photograph keeps the title and actions readable. */
+.welcome {
+  --paper-rgb: 252, 246, 233;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: clamp(32px, 5vw, 72px);
-  /* the copy column is the shorter of the two, so start both at the same
-     line: the mark then sits level with the top of the photograph */
-  align-items: start;
-  padding-top: clamp(40px, 5.4vw, 68px);
-  padding-bottom: clamp(56px, 6vw, 82px);
   isolation: isolate;
+  background: rgb(var(--paper-rgb));
+  padding-block: clamp(40px, 3.8vw, 64px) clamp(48px, 4.3vw, 76px);
+}
+.lagoon, .welcome::before {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  z-index: -1;
+}
+.lagoon {
+  width: 81%;
+  object-fit: cover;
+  object-position: 72% 55%;
+  z-index: -2;
+}
+.welcome::before {
+  content: "";
+  width: 100%;
+  background: linear-gradient(90deg,
+    rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.97) 29%,
+    rgba(var(--paper-rgb), 0.83) 37%, rgba(var(--paper-rgb), 0.26) 51%,
+    rgba(var(--paper-rgb), 0) 63%);
 }
 
-.home-page .hero::before {
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  color: var(--link);
+  font: 600 0.9375rem/1.5 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 1.1rem;
+}
+.greeting::after {
   content: "";
+  height: 1px;
+  width: 54px;
+  background: currentColor;
+  opacity: 0.65;
+}
+.welcome h1 {
+  margin: 0;
+  font: 600 clamp(3.75rem, 6vw, 5.375rem)/1.03 var(--display);
+  letter-spacing: -0.016em;
+}
+.welcome h1 em {
+  display: block;
+  color: var(--tp-terracotta);
+  font-style: normal;
+  font-weight: 400;
+}
+.welcome-lead {
+  max-width: min(43vw, 28rem);
+  margin: 1.25rem 0 0;
+  color: #382f25;
+  font: 400 1.375rem/1.48 var(--sans);
+  text-wrap: balance;
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 1.875rem;
+}
+.welcome-actions .tp-button {
+  min-height: 60px;
+  padding-inline: 1.35em;
+  font-size: 1.25rem;
+  box-shadow: 0 2px 4px rgb(52 29 14 / 0.08);
+}
+.welcome-actions .tp-button:not(.primary) { border-color: #705642; }
+
+/* Bilingual section links. The pictures are decorative, not the tap targets. */
+.pathways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.75vw, 28px);
+  margin-block: clamp(32px, 3vw, 48px);
+}
+.pathway {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(20px, 1.9vw, 30px);
+  min-height: 10.25rem;
+  background: linear-gradient(108deg, var(--surface) 22%, #f8efde);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  box-shadow: 0 3px 9px rgb(63 41 21 / 0.05);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.pathway:hover {
+  border-color: var(--tp-terracotta);
+  box-shadow: var(--shadow-md);
+}
+.pathway-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font: 400 1.1875rem/1.3 var(--sans);
+  color: var(--muted-foreground);
+}
+html[lang="en"] .pathway [lang="en"],
+html[lang="sm"] .pathway [lang="sm"] {
+  order: -1;
+  font: 600 clamp(1.625rem, 2.2vw, 2rem)/1.15 var(--display);
+  /* Fit both Talafaʻasolopito and New Testament on one line. */
+  font-size: min(clamp(1.625rem, 2.2vw, 2rem), 15cqi);
+  color: var(--tp-ink);
+}
+.pathway .icon { color: var(--link); width: 26px; height: 26px; }
+.pathway img {
   position: absolute;
-  left: -110px;
-  bottom: 6px;
-  width: 300px;
-  height: 300px;
-  background: url("motifs/compass-rosette.png") center / contain no-repeat;
-  opacity: 0.05;
-  pointer-events: none;
+  width: 46%;
+  height: auto;
+  right: 1%;
+  bottom: 8%;
+  mix-blend-mode: multiply;
   z-index: -1;
 }
 
-.home-page .hero-copy {
-  min-width: 0;
-  padding-top: 6px;
-}
-
-/* The hero mark: the page's visual anchor. */
-.home-page .hero-mark {
-  display: block;
-  width: clamp(104px, 11vw, 148px);
-  height: auto;
-  margin: 0 0 clamp(18px, 2.4vw, 26px);
-  color: var(--tp-ink);
-}
-
-.home-page .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #8F4229;
-  font-family: var(--sans);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.home-page .eyebrow > span {
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: currentColor;
-}
-
-.home-page .hero h1 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(2.875rem, 5.6vw, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.004em;
-  margin: 18px 0 20px;
-  max-width: 620px;
-  color: var(--tp-ink, #241D17);
-  text-wrap: balance;
-}
-
-.home-page .hero h1 em {
-  font-style: normal;
-  font-weight: 400;
-  color: #8F4229;
-}
-
-.home-page .hero-lead {
-  max-width: 46ch;
-  font-family: var(--serif);
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
-  line-height: 1.75;
-  color: #5C5145;
-  margin: 0;
-}
-
-.home-page .hero-actions {
+/* Verse of the day */
+.daily { padding-block: 4px 48px; text-align: center; }
+.daily h2 {
+  margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: clamp(24px, 3vw, 34px);
-}
-
-.home-page .button {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 50px;
-  padding: 0 24px;
-  border-radius: var(--radius-md, 0.3125rem);
-  border: 1px solid var(--tp-ink, #241D17);
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.14em;
+  color: var(--link);
+  font: 600 1rem/1.4 var(--sans);
   text-transform: uppercase;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  letter-spacing: 0.13em;
 }
-
-.home-page .button .icon {
-  width: 16px;
-  height: 16px;
-}
-
-.home-page .button-primary {
-  background: var(--tp-terracotta, #A84F33);
-  border-color: var(--tp-terracotta, #A84F33);
-  color: var(--tp-linen, #EFE6D4);
-}
-
-.home-page .button-primary:hover {
-  background: #8F4229;
-  border-color: #8F4229;
-  color: var(--tp-linen, #EFE6D4);
-}
-
-.home-page .button-outline {
-  background: transparent;
-  border-color: color-mix(in srgb, var(--tp-ink, #241D17) 55%, transparent);
-  color: var(--tp-ink, #241D17);
-}
-
-.home-page .button-outline:hover {
-  background: var(--tp-ink, #241D17);
-  border-color: var(--tp-ink, #241D17);
-  color: var(--tp-linen, #EFE6D4);
-}
-
-/* ---------- Hero visual & bilingual verse specimen ----------------------- */
-.home-page .hero-visual {
-  position: relative;
-  min-height: 430px;
-  border: 1px solid var(--tp-ink, #241D17);
-  border-radius: var(--radius-lg, 0.375rem);
-  overflow: hidden;
-  background: var(--tp-sand, #D8CDB6);
-  box-shadow: var(--shadow-md);
-}
-
-.home-page .landscape {
-  width: 100%;
-  height: 100%;
-  min-height: 430px;
-  object-fit: cover;
-  display: block;
-}
-
-.home-page .hero-visual::after {
+.daily h2 .icon { width: 30px; height: 30px; }
+.daily h2::before, .daily h2::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(36, 29, 23, 0.18), transparent 42%, rgba(36, 29, 23, 0.55));
-  pointer-events: none;
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+  margin-inline: 0 14px;
 }
-
-.home-page .image-label {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 1;
+.daily h2::after { margin-inline: 14px 0; }
+.daily blockquote {
+  margin: 1.25rem auto 0.5rem;
+  max-width: 48rem;
+  font: 500 clamp(1.625rem, 2.25vw, 2.125rem)/1.35 var(--scripture);
+}
+.daily p { margin: 0; text-wrap: balance; }
+.daily p[lang="en"] { margin-top: 0.65rem; font-size: 0.875em; color: var(--muted-foreground); }
+.daily a, #about a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 11px;
-  border: 1px solid color-mix(in srgb, var(--tp-linen, #EFE6D4) 40%, transparent);
-  border-radius: var(--radius-sm, 0.25rem);
-  background: color-mix(in srgb, var(--tp-ink, #241D17) 82%, transparent);
-  color: var(--tp-linen, #EFE6D4);
-  font-family: var(--sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  gap: 0.6rem;
+  min-height: 48px;
+  color: var(--link);
+  font: 600 1.125rem/1.4 var(--sans);
+  text-decoration: none;
 }
+.daily a:hover, #about a:hover { text-decoration: underline; }
 
-.home-page .image-label span {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: var(--tp-apricot, #F4B36A);
-  border-radius: 50%;
-}
-
-/* The verse card is Scripture, so it is set in the reading face. */
-.home-page .verse-card {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  left: auto;
-  z-index: 1;
-  width: min(330px, calc(100% - 40px));
-  background: var(--tp-linen, #EFE6D4);
-  border: 1px solid var(--tp-ink, #241D17);
-  border-radius: var(--radius-md, 0.3125rem);
-  padding: 20px 22px;
-  box-shadow: var(--shadow-lg);
-}
-
-.home-page .verse-card blockquote {
-  font-family: var(--scripture);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 1.62;
-  color: var(--tp-ink, #241D17);
-  margin: 4px 0 10px;
-}
-
-.home-page .verse-card .verse-sm {
-  font-family: var(--scripture);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #5C5145;
-  margin: 0 0 14px;
-}
-
-.home-page .verse-ref {
-  font-family: var(--sans);
-  font-size: 0.5625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #5C5145;
-}
-
-.home-page .verse-ref span {
-  padding: 0 4px;
-  color: #8F4229;
-}
-
-/* ---------- Two routes ---------------------------------------------------
-   One reader route, one history route. Nothing else competes. */
-.home-page .routes {
+#about { background: var(--wash); border-top: 1px solid var(--rule); }
+.about-inner {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--tp-ink, #241D17);
-  border-bottom: 1px solid var(--tp-ink, #241D17);
-  margin-bottom: clamp(56px, 6vw, 84px);
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(40px, 8vw, 130px);
+  padding-block: 4rem;
+  font: 400 1.25rem/1.6 var(--sans);
 }
-
-.home-page .route {
-  display: block;
-  padding: clamp(30px, 3.4vw, 46px) clamp(20px, 2.8vw, 40px);
-  transition: background-color 0.18s ease;
-}
-
-.home-page .route + .route {
-  border-left: 1px solid var(--tp-ink, #241D17);
-}
-
-.home-page .route:hover {
-  background: var(--tp-sand, #D8CDB6);
-}
-
-.home-page .route-label {
-  display: block;
-  font-family: var(--sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #8F4229;
-}
-
-.home-page .route h2 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
-  line-height: 1.14;
-  letter-spacing: -0.002em;
-  margin: 12px 0 10px;
-  color: var(--tp-ink, #241D17);
-}
-
-.home-page .route p {
-  font-family: var(--serif);
-  font-size: 0.9375rem;
-  line-height: 1.72;
-  color: #5C5145;
-  margin: 0;
-  max-width: 42ch;
-}
-
-.home-page .route-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  font-family: var(--sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tp-ink, #241D17);
-}
-
-.home-page .route:hover .route-link {
-  color: #8F4229;
-}
-
-.home-page .route-link .icon {
-  width: 14px;
-  height: 14px;
-}
-
-/* ---------- Footer ------------------------------------------------------- */
-.home-page footer {
-  background: var(--tp-ink, #241D17);
-  color: var(--tp-linen, #EFE6D4);
-}
-
-.home-page .footer-inner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(20px, 3vw, 44px);
-  padding: 48px 0 38px;
-}
-
-.home-page .footer-inner .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--tp-linen, #EFE6D4);
-  font-family: var(--display);
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.002em;
-}
-
-.home-page .footer-inner .brand img {
-  width: 58px;
-  height: auto;
-  object-fit: contain;
-}
-
-.home-page .footer-inner .brand small {
-  display: block;
-  margin-top: 5px;
-  color: var(--tp-sand, #D8CDB6);
-  font-family: var(--sans);
-  font-size: 0.5625rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.home-page .footer-inner p {
-  font-family: var(--serif);
-  font-size: 0.875rem;
-  line-height: 1.8;
-  color: var(--tp-sand, #D8CDB6);
-  margin: 0;
-}
-
-.home-page .footer-inner > div {
-  margin-left: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 22px;
-  font-family: var(--sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tp-linen, #EFE6D4);
-}
-
-.home-page .footer-inner > div a:hover {
-  color: var(--tp-apricot, #F4B36A);
-}
-
-.home-page .footer-bottom {
-  border-top: 1px solid color-mix(in srgb, var(--tp-linen, #EFE6D4) 22%, transparent);
+#about h2 { margin: 0 0 1rem; font-size: 2.375rem; }
+#about p { margin: 0 0 0.75rem; }
+.help details { border-block-start: 1px solid #c9bca7; }
+.help details:last-of-type { border-block-end: 1px solid #c9bca7; }
+.help summary {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 0 26px;
-  color: var(--tp-sand, #D8CDB6);
-  font-family: var(--sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  align-items: center;
+  gap: 1em;
+  padding: 0.75rem 0;
+  min-height: 56px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
 }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::after { content: "+"; color: var(--link); font-size: 1.5rem; }
+.help details[open] summary::after { content: "−"; }
+.help summary:hover { color: var(--link); }
 
-/* ---------- Responsive --------------------------------------------------- */
-@media (max-width: 960px) {
-  .home-page .container {
-    width: calc(100% - 40px);
-  }
-  .home-page .hero {
-    gap: 36px;
-  }
-  .home-page .hero-visual,
-  .home-page .landscape {
-    min-height: 390px;
-  }
+@media (max-width: 1100px) {
+  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.93) 37%, transparent 70%); }
+  .pathway { padding: 18px; }
+  .pathway img { bottom: 4%; right: 0; width: 44%; }
 }
-
+@media (max-width: 920px) {
+  .welcome-lead { max-width: 49vw; }
+  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.9) 43%, transparent 72%); }
+  .welcome-actions .tp-button { padding-inline: 0.9em; }
+  .pathway { justify-content: flex-start; min-height: 11rem; }
+  .pathway img { width: 58%; bottom: 1%; right: 1%; }
+}
 @media (max-width: 760px) {
-  .home-page .hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding-top: 30px;
-    padding-bottom: 48px;
-  }
-  .home-page .hero-mark {
-    width: 92px;
-    margin-bottom: 16px;
-  }
-  .home-page .hero h1 {
-    font-size: clamp(2.375rem, 10.6vw, 3rem);
-    margin: 14px 0 16px;
-  }
-  .home-page .hero-lead {
-    font-size: 1rem;
-  }
-  .home-page .hero-visual,
-  .home-page .landscape {
-    min-height: 330px;
-  }
-  .home-page .verse-card {
-    right: 14px;
-    bottom: 14px;
-    width: min(290px, calc(100% - 28px));
-    padding: 16px 18px;
-  }
-  .home-page .routes {
-    grid-template-columns: 1fr;
-  }
-  .home-page .route + .route {
-    border-left: 0;
-    border-top: 1px solid var(--tp-ink, #241D17);
-  }
-  .home-page .footer-inner {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 22px;
-    padding: 38px 0 30px;
-    text-align: center;
-  }
-  .home-page .footer-inner > div {
-    justify-content: center;
-  }
+  .welcome { --scene-height: clamp(190px, 50vw, 300px); padding-block: 30px var(--scene-height); }
+  .lagoon, .welcome::before { top: auto; bottom: 0; width: 100%; height: calc(var(--scene-height) + 3rem); }
+  .lagoon { object-position: 69% 70%; }
+  .welcome::before { background: linear-gradient(rgb(var(--paper-rgb)), rgba(var(--paper-rgb), 0.91) 8%, transparent 45%); }
+  .greeting { font-size: 0.875rem; margin-bottom: 0.85rem; }
+  .greeting img { width: 23px; height: 23px; }
+  .welcome h1 { font-size: clamp(3rem, 11.5vw, 4rem); }
+  .welcome-lead { font-size: 1.1875rem; margin-top: 1rem; max-width: 25rem; text-wrap: pretty; }
+  .welcome-actions { margin-top: 1.25rem; gap: 10px; }
+  .welcome-actions .tp-button { font-size: 1.125rem; min-height: 54px; gap: 0.45em; padding-inline: 0.85em; }
+  .tp-band { height: 13px; }
+  .pathways { grid-template-columns: 1fr; margin-block: 24px 32px; gap: 14px; }
+  .pathway { min-height: 8.375rem; justify-content: center; gap: 0.625rem; padding: 16px 20px; }
+  .pathway img { width: min(42%, 158px); bottom: 5%; right: 2%; }
+  .daily { padding-bottom: 30px; }
+  .daily h2 { gap: 8px; font-size: 0.9375rem; }
+  .daily h2::after, .daily h2::before { margin: 0; }
+  .about-inner { grid-template-columns: 1fr; gap: 28px; padding-block: 2rem; font-size: 1.125rem; }
+  #about h2 { font-size: 2rem; }
 }
-
-@media (max-width: 420px) {
-  .home-page .hero-actions {
-    gap: 10px;
-  }
-  .home-page .button {
-    flex: 1 1 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-page .route,
-  .home-page .button {
-    transition: none;
-  }
+@media (max-width: 480px) {
+  .welcome-actions .tp-button { padding-inline: 0.45em; flex: 1 0 auto; }
+  .pathway-copy { font-size: 1.125rem; }
 }
