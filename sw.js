@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v35";
+const CACHE = "tusi-paia-v37";
 const CORE = [
   "./",
   "./bible.html",
@@ -62,8 +62,6 @@ const CORE = [
   "./assets/fonts/eb-garamond-latin-ext-700-normal.woff2",
   "./assets/fonts/eb-garamond-latin-700-italic.woff2",
   "./assets/fonts/eb-garamond-latin-ext-700-italic.woff2",
-  "./assets/mark-ink.png",
-  "./assets/mark-linen.png",
   "./assets/tagline-word-light-life-linen.png",
   "./assets/tagline-word-light-life-ink.png",
   "./assets/tagline-samoan-bible-ink.png",
