@@ -407,15 +407,15 @@ def main() -> int:
     # 6. Preserve the supplied full-colour logo across all public-facing icons.
     # These canonical exports deliberately replace the legacy palette-based mark.
     logo_path = out("brand/tusi-paia-official-logo.png")
-    logo = Image.open(logo_path).convert("RGB")
+    logo = Image.open(logo_path).convert("RGBA")
     navy = (12, 25, 42)
 
     def logo_icon(size: int, scale: float = 1.0):
         side = round(size * scale)
         mark = logo.resize((side, side), Image.Resampling.LANCZOS)
-        canvas = Image.new("RGB", (size, size), navy)
-        canvas.paste(mark, ((size - side) // 2, (size - side) // 2))
-        return canvas
+        canvas = Image.new("RGBA", (size, size), (*navy, 255))
+        canvas.alpha_composite(mark, ((size - side) // 2, (size - side) // 2))
+        return canvas.convert("RGB")
 
     for size in (192, 512, 1024):
         logo_icon(size).save(out(f"icon-{size}.png"), optimize=True)
