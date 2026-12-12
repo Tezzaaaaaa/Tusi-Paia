@@ -29,7 +29,28 @@ html[data-size="3"] { font-size: 132%; }
   font-size: 1.125rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  text-align: center;
 }
+
+/* Site content is presented on a centered editorial axis. Scripture columns in
+   the Bible reader explicitly opt into traditional justified setting. */
+.home-page .welcome .tp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome-logo {
+  display: block;
+  width: clamp(5.5rem, 9vw, 7.5rem);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+.greeting { justify-content: center; }
+.welcome-lead { margin-inline: auto; }
+.welcome-actions { justify-content: center; }
+.pathway { align-items: center; text-align: center; }
+.tp-footer nav, .tp-footer-row { justify-content: center; text-align: center; }
+.tp-footer .tp-brand { justify-content: center; }
 
 .tp-wrap {
   width: min(1240px, 87.5%);
@@ -85,7 +106,7 @@ html[data-size="3"] { font-size: 132%; }
 
 .tp-footer { padding: 44px 0 20px; font: 400 1.0625rem/1.55 var(--sans); }
 .tp-footer .tp-brand { color: var(--tp-linen); text-decoration: none; font-size: 1.625rem; }
-.tp-footer .tp-brand img { width: 54px; }
+.tp-footer .tp-brand img { width: 52px; height: 52px; object-fit: contain; }
 .tp-footer nav, .tp-footer-row {
   display: flex;
   flex-wrap: wrap;
