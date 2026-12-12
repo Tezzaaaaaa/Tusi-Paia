@@ -408,12 +408,12 @@ def main() -> int:
     # These canonical exports deliberately replace the legacy palette-based mark.
     logo_path = out("brand/tusi-paia-official-logo.png")
     logo = Image.open(logo_path).convert("RGBA")
-    navy = (12, 25, 42)
+    ground = (255, 255, 255)
 
     def logo_icon(size: int, scale: float = 1.0):
         side = round(size * scale)
         mark = logo.resize((side, side), Image.Resampling.LANCZOS)
-        canvas = Image.new("RGBA", (size, size), (*navy, 255))
+        canvas = Image.new("RGBA", (size, size), (*ground, 255))
         canvas.alpha_composite(mark, ((size - side) // 2, (size - side) // 2))
         return canvas.convert("RGB")
 
@@ -427,7 +427,7 @@ def main() -> int:
     logo_icon(64).save(out("favicon-64.png"), optimize=True)
     logo_icon(64).save(out("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     logo_icon(180).save(out("apple-touch-180.png"), optimize=True)
-    social = Image.new("RGB", (1200, 630), navy)
+    social = Image.new("RGB", (1200, 630), ground)
     social.paste(logo_icon(560), ((1200 - 560) // 2, (630 - 560) // 2))
     social.save(out("social-card.png"), optimize=True)
 
@@ -437,6 +437,8 @@ def main() -> int:
     open(out("app-icon-light.svg"), "w", encoding="utf-8").write(image_svg)
     favicon_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><image href="favicon-64.png" width="64" height="64"/></svg>'
     open(out("favicon.svg"), "w", encoding="utf-8").write(favicon_svg)
+    mark_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760"><image href="brand/tusi-paia-official-logo.png" width="760" height="760"/></svg>'
+    open(out("tusi-paia-mark.svg"), "w", encoding="utf-8").write(mark_svg)
     print("official logo app icons, favicons + social card")
 
     shutil.rmtree(raster.tmp, ignore_errors=True)
