@@ -73,59 +73,24 @@
 
 ## Official Identity
 
-The site follows **Tusi Paʻia brand board edition 2.0**, documented on [`design-board.html`](design-board.html) with its implementation companion [`style-sheet.html`](style-sheet.html). The board keeps the six-colour palette and the fala/tapa motif library, and replaces the edition-1.0 mark and typefaces with the **Samoan Bible type revival**:
+The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, gold cross, crimson wheat and gold leaves on a deep navy square. It is shown prominently in the home masthead and consistently in the site header, footer, Bible loading state, browser icons, installed app and social preview. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
 
-| | Edition 1.0 — retired | Edition 2.0 — current |
-| --- | --- | --- |
-| **Mark** | Teuila flower over an open book | Open book with the cross en relief and a head of wheat across the gutter |
-| **Display** | Fraunces 600/700 | Tusi Paia Revival Display 400/600/700 (condensed book cut) |
-| **Text** | Lora 400 | Tusi Paia Revival 400 (normal width, same design) |
-| **Labels** | Space Mono 400 | Tusi Paia Label 400/600 (spaced capitals, patched ʻokina) |
+### Official Logo
 
-Use the supplied marks and motifs as the source artwork — do not redraw, distort, recolour, or add effects.
+<p align="center">
+  <img src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia official logo" width="240" />
+</p>
 
-### Official Marks
+| Asset | Use |
+| --- | --- |
+| `assets/brand/tusi-paia-official-logo.png` | Official full-colour logo used throughout the site |
+| `assets/favicon-32.png`, `assets/favicon-64.png`, `assets/favicon.ico` | Browser favicons |
+| `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png` | Installed app icons |
+| `assets/apple-touch-180.png` | iOS home-screen icon |
+| `assets/social-card.png` | Social and Open Graph preview |
+| `assets/motifs/` | Decorative Samoan-inspired motif library |
 
-<table>
-<tr>
-<td align="center" width="50%">
-<img src="assets/identity/mark-ink.svg" alt="Official ink Tusi Paʻia mark" width="240" /><br />
-<strong>Ink mark</strong><br />
-<sub>For linen and sand surfaces</sub>
-</td>
-<td align="center" width="50%">
-<img src="assets/identity/mark-linen.svg" alt="Official linen Tusi Paʻia mark" width="240" /><br />
-<strong>Linen mark</strong><br />
-<sub>For terracotta, olive and ink surfaces</sub>
-</td>
-</tr>
-</table>
-
-The mark is an **open book** — the Bible, its pages falling open from the gutter — with the **cross** standing in relief on the left page and a **head of wheat** laid diagonally across the spread, the Word and the harvest it feeds. It is line art in one ink, vector-traced from the supplied artwork, with transparent grounds, so it holds from a 20 px favicon to a wall. The simplified icon glyph (book, cross, wheat) carries the same idea at 16–64 px.
-
-### Colour Palette
-
-<table>
-<tr>
-<td bgcolor="#241D17" align="center" width="16%"><font color="#EFE6D4"><strong>INK</strong><br />#241D17</font></td>
-<td bgcolor="#A84F33" align="center" width="16%"><font color="#EFE6D4"><strong>TERRACOTTA</strong><br />#A84F33</font></td>
-<td bgcolor="#5B6C3C" align="center" width="16%"><font color="#EFE6D4"><strong>OLIVE</strong><br />#5B6C3C</font></td>
-<td bgcolor="#F4B36A" align="center" width="16%"><strong>APRICOT</strong><br />#F4B36A</td>
-<td bgcolor="#EFE6D4" align="center" width="16%"><strong>LINEN</strong><br />#EFE6D4</td>
-<td bgcolor="#D8CDB6" align="center" width="16%"><strong>SAND</strong><br />#D8CDB6</td>
-</tr>
-</table>
-
-| Token | Hex | Use |
-| --- | --- | --- |
-| Ink | `#241D17` | Text, line art, dark surfaces, hairline borders |
-| Terracotta | `#A84F33` | Primary accent: hero, chapter band, buttons, links |
-| Olive | `#5B6C3C` | Secondary ground: timeline strip, active reading states |
-| Apricot | `#F4B36A` | Large accents only (display italics, timeline dots) |
-| Linen | `#EFE6D4` | Main background and type on dark grounds |
-| Sand | `#D8CDB6` | Recessed grounds, hover states, marked verses |
-
-**Ground rule:** ink on linen, terracotta or olive; linen type on terracotta, olive or ink; apricot reserved for large accents.
+Keep the original square artwork intact: do not crop, stretch, recolour or add effects. The website's interface retains its warm paper palette, with centered page content; scripture columns in the Bible reader use traditional justified alignment.
 
 ### Typography
 
@@ -231,7 +196,7 @@ Measured principal body-text pairs include ink on linen 13.4:1, linen on olive 4
 
 `assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
 
-`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The designs use the official mark and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text on controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
+`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The site uses the supplied full-colour logo and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text on controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
 
 The reader uses the device’s light or dark preference initially. Its night mode button saves an override for the reader only. The guide and home page use light surfaces.
 
@@ -239,7 +204,7 @@ The reader uses the device’s light or dark preference initially. Its night mod
 
 This is a static site built with HTML, CSS, and JavaScript. There is no build step to serve it and no runtime dependency: everything in `assets/` is committed.
 
-The brand assets are the one generated thing. `tools/build-identity.py` reads `assets/identity/mark-base.svg` and the fonts in `assets/fonts/`, then redraws every mark, wordmark, lockup, icon, favicon and the social card. It needs Python and `@resvg/resvg-js` to rasterise:
+The typography specimens and legacy identity references can be regenerated with `tools/build-identity.py`. Its final export step reads the official square logo and restores the current app icons, favicons and social card; it needs Python and `@resvg/resvg-js` to rasterise:
 
 ```bash
 NODE_PATH=/path/to/node_modules python3 tools/build-identity.py

@@ -35,7 +35,7 @@
   letter-spacing: -0.025em;
 }
 
-.tp-brand img { width: 66px; height: auto; }
+.tp-brand img { width: 64px; height: 64px; object-fit: contain; flex: none; }
 .tp-brand small {
   display: block;
   margin-top: 0.45rem;
@@ -147,7 +147,7 @@ html[data-size] .tp-header { container: header / inline-size; }
   .tp-header-inner { min-height: 80px; }
   .tp-nav { gap: 1.3vw; }
   .tp-brand { font-size: 1.625rem; gap: 9px; }
-  .tp-brand img { width: 56px; }
+  .tp-brand img { width: 54px; height: 54px; }
   .tp-brand small { font-size: 0.625rem; }
   .tp-access { gap: 6px; }
   .tp-access .tp-language { padding-inline: 10px; }
@@ -170,7 +170,7 @@ html[data-size] .tp-header { container: header / inline-size; }
 @media (max-width: 620px) {
   .tp-header .tp-header-inner { width: calc(100% - 24px); column-gap: 4px; }
   .tp-header .tp-brand { font-size: min(1.35rem, 5.6vw); gap: 6px; }
-  .tp-header .tp-brand img { width: 42px; }
+  .tp-header .tp-brand img { width: 42px; height: 42px; }
   .tp-header .tp-brand small { display: none; }
   .tp-access button { min-width: 44px; min-height: 44px; }
   .tp-access .tp-language { font-size: 1rem; padding: 6px 9px; }
@@ -187,7 +187,6 @@ html[data-size] .tp-header { container: header / inline-size; }
 }
 
 @media (max-width: 370px) {
-  .tp-header .tp-brand img { display: none; }
   .tp-header .tp-brand { font-size: min(1.3rem, 6vw); }
   .tp-access .tp-language { font-size: min(1rem, 4.7vw); }
 }

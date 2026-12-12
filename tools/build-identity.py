@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate the Tusi Paʻia identity assets from the revival mark and typefaces.
 
-Everything this script writes comes from two sources:
-
-  1. assets/identity/mark-base.svg — the vector-traced revival mark.
-  2. assets/fonts/tp-*.woff2       — the Tusi Paia Revival / Label cuts.
-
-It emits the marks in every brand colour, the stacked and horizontal lockups,
-the wordmark and tagline plates, the type specimen, the app icons and favicons,
-and the 1200x630 social card.
+This utility rebuilds typography specimens and legacy vector identity references.
+The final website icon, favicon and social-preview exports are always generated
+from assets/brand/tusi-paia-official-logo.png, the official full-colour logo.
 
 Requirements
     python3 -m pip install pillow fonttools brotli
@@ -409,9 +404,40 @@ def main() -> int:
     Image.open(os.path.join(raster.tmp, "apple.png")).convert("RGB").save(out("apple-touch-180.png"))
     print("icons + favicons")
 
-    # 6. social card
-    raster.render(social_card(), out("social-card.png"), 1200)
-    print("social card")
+    # 6. Preserve the supplied full-colour logo across all public-facing icons.
+    # These canonical exports deliberately replace the legacy palette-based mark.
+    logo_path = out("brand/tusi-paia-official-logo.png")
+    logo = Image.open(logo_path).convert("RGB")
+    navy = (12, 25, 42)
+
+    def logo_icon(size: int, scale: float = 1.0):
+        side = round(size * scale)
+        mark = logo.resize((side, side), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGB", (size, size), navy)
+        canvas.paste(mark, ((size - side) // 2, (size - side) // 2))
+        return canvas
+
+    for size in (192, 512, 1024):
+        logo_icon(size).save(out(f"icon-{size}.png"), optimize=True)
+    for size in (512, 1024):
+        logo_icon(size, 0.8).save(out(f"icon-maskable-{size}.png"), optimize=True)
+    logo_icon(512).save(out("app-icon-light-512.png"), optimize=True)
+    logo_icon(512).save(out("app-icon-olive-512.png"), optimize=True)
+    logo_icon(32).save(out("favicon-32.png"), optimize=True)
+    logo_icon(64).save(out("favicon-64.png"), optimize=True)
+    logo_icon(64).save(out("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    logo_icon(180).save(out("apple-touch-180.png"), optimize=True)
+    social = Image.new("RGB", (1200, 630), navy)
+    social.paste(logo_icon(560), ((1200 - 560) // 2, (630 - 560) // 2))
+    social.save(out("social-card.png"), optimize=True)
+
+    # SVG aliases remain available to older integrations without duplicating art.
+    image_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image href="icon-512.png" width="512" height="512"/></svg>'
+    open(out("app-icon.svg"), "w", encoding="utf-8").write(image_svg)
+    open(out("app-icon-light.svg"), "w", encoding="utf-8").write(image_svg)
+    favicon_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><image href="favicon-64.png" width="64" height="64"/></svg>'
+    open(out("favicon.svg"), "w", encoding="utf-8").write(favicon_svg)
+    print("official logo app icons, favicons + social card")
 
     shutil.rmtree(raster.tmp, ignore_errors=True)
     print("ALL DONE")

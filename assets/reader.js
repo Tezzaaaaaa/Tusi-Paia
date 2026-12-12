@@ -541,8 +541,7 @@
   function applyTheme(night) {
     document.body.classList.toggle('night-reader', night);
     $('themeBtn').setAttribute('aria-pressed', String(night));
-    document.querySelector('.tp-header .tp-brand img').src = 'assets/identity/mark-' + (night ? 'linen' : 'terra') + '.svg';
-    document.querySelector('meta[name="theme-color"]').content = night ? '#241D17' : '#fffdf8';
+    document.querySelector('meta[name="theme-color"]').content = night ? '#241D17' : '#0c192a';
   }
 
   function wire() {
