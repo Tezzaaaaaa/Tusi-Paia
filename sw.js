@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v34";
+const CACHE = "tusi-paia-v35";
 const CORE = [
   "./",
   "./bible.html",

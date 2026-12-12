@@ -73,7 +73,7 @@
 
 ## Official Identity
 
-The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, gold cross, crimson wheat and gold leaves on a deep navy square. It is shown prominently in the home masthead and consistently in the site header, footer, Bible loading state, browser icons, installed app and social preview. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
+The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, gold cross, crimson wheat and gold leaves on a transparent background. It is shown prominently in the home masthead and consistently in the site header, footer, Bible loading state, browser icons, installed app and social preview. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
 
 ### Official Logo
 
@@ -90,7 +90,7 @@ The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, g
 | `assets/social-card.png` | Social and Open Graph preview |
 | `assets/motifs/` | Decorative Samoan-inspired motif library |
 
-Keep the original square artwork intact: do not crop, stretch, recolour or add effects. The website's interface retains its warm paper palette, with centered page content; scripture columns in the Bible reader use traditional justified alignment.
+Keep the original artwork and proportions intact: do not crop, stretch, recolour or add effects. The website's interface retains its warm paper palette, with centered page content; scripture columns in the Bible reader use traditional justified alignment.
 
 ### Typography
 
