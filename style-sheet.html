@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/shadcnspace-ui.css">
 <link rel="stylesheet" href="assets/site-header.css">
 <link rel="stylesheet" href="assets/page-polish.css">
+<link rel="stylesheet" href="assets/reader.css">
 <link rel="stylesheet" href="assets/identity.css">
 <style>
   /* Live component demos — the same tokens the site uses, no local overrides
@@ -59,7 +60,8 @@
       <h1>A style sheet you can<br><em>read the site from.</em></h1>
       <p class="lede">
         This page loads the production stylesheets — <code>fonts.css</code>,
-        <code>shadcnspace-ui.css</code>, <code>site-header.css</code> and <code>page-polish.css</code>
+        <code>shadcnspace-ui.css</code>, <code>site-header.css</code>,
+        <code>page-polish.css</code> and <code>reader.css</code>
         — and demonstrates the live token layer. Every specimen below is set in the real
         font files, at the real sizes, on the real grounds. If it works here it works on the site.
       </p>
@@ -99,11 +101,11 @@
           <div class="sample"><span class="sample--display-italic">“Thy word is a lamp unto my feet, and a light unto my path.”</span></div>
         </div>
         <div class="type-row">
-          <div class="label"><b>Scripture 400</b><span>EB Garamond · 21px desktop / 19px mobile · 1.75</span></div>
-          <div class="sample"><p class="sample--scripture" style="text-align:justify">O lau afioga o le sulu lea i oʻu vae, ma le malamalama i loʻu ala. Ua faamatagofie lou upu, ua ou alofa i ai. “Thy word is a lamp unto my feet, and a light unto my path.”</p></div>
+          <div class="label"><b>Scripture 400</b><span>EB Garamond · 1.5rem · 1.55</span></div>
+          <div class="sample"><p class="sample--scripture" style="font-size:1.5rem;line-height:1.55">O lau afioga o le sulu lea i oʻu vae, ma le malamalama i loʻu ala. Ua faamatagofie lou upu, ua ou alofa i ai. “Thy word is a lamp unto my feet, and a light unto my path.”</p></div>
         </div>
         <div class="type-row">
-          <div class="label"><b>Scripture 500</b><span>EB Garamond · verse numbers · 0.72em</span></div>
+          <div class="label"><b>Scripture 500</b><span>EB Garamond · daily verse sample</span></div>
           <div class="sample"><p class="sample--scripture" style="font-weight:500;font-size:1rem">1&nbsp;&nbsp;In the beginning God created the heaven and the earth. 2&nbsp;&nbsp;And the earth was without form, and void.</p></div>
         </div>
         <div class="type-row">
@@ -145,7 +147,7 @@
       <div class="swatch-grid">
         <div class="swatch"><div class="chip" style="background:#241D17"></div><div class="body"><b>Ink</b><code>--tp-ink · #241D17</code><p>foreground · border · dark ground</p></div></div>
         <div class="swatch"><div class="chip" style="background:#A84F33"></div><div class="body"><b>Terracotta</b><code>--tp-terracotta · #A84F33</code><p>primary · ring · labels</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#5B6C3C"></div><div class="body"><b>Olive</b><code>--tp-olive · #5B6C3C</code><p>editorial ground · Samoan text</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#5B6C3C"></div><div class="body"><b>Olive</b><code>--tp-olive · #5B6C3C</code><p>editorial ground · selected controls</p></div></div>
         <div class="swatch"><div class="chip" style="background:#F4B36A"></div><div class="body"><b>Apricot</b><code>--tp-apricot · #F4B36A</code><p>large accents only</p></div></div>
         <div class="swatch"><div class="chip" style="background:#EFE6D4"></div><div class="body"><b>Linen</b><code>--tp-linen · #EFE6D4</code><p>background · primary-foreground</p></div></div>
         <div class="swatch"><div class="chip" style="background:#D8CDB6"></div><div class="body"><b>Sand</b><code>--tp-sand · #D8CDB6</code><p>secondary · accent · hover</p></div></div>
@@ -219,29 +221,30 @@
         <div>
           <div class="plate-no">04</div>
           <h2>Reader text</h2>
-          <p class="note">The reading surface: justified scripture, Samoan column in olive, verse numbers in the label face, note and pager rows in the text cut.</p>
+          <p class="note">The two translations use the same type, colour and line spacing. A single verse number connects them.</p>
         </div>
       </header>
 
       <div class="plate plate--linen">
-        <div class="verses" style="font-size:1.125rem">
-          <p class="verse" style="margin:0 0 14px">
-            <span class="n" style="font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.08em;color:#8F4229">1</span>
-            <span class="en">In the beginning God created the heaven and the earth.</span>
-          </p>
-          <p class="verse" style="margin:0">
-            <span class="n" style="font-family:var(--sans);font-size:0.6875rem;letter-spacing:0.08em;color:#8F4229">1</span>
-            <span class="sm" style="color:var(--tp-olive)">Na faia e le Atua le lagi ma le lalolagi i le amataga.</span>
-          </p>
+        <div class="reader" data-reading="both" style="min-height:0;padding:0;--reading:1.5rem;--rule:var(--tp-sand);--link:#974326">
+          <div class="reading-column">
+            <div class="verses">
+              <div class="verse">
+                <span class="number">1</span>
+                <span class="sm" lang="sm">Na faia e le Atua le lagi ma le lalolagi i le amataga.</span>
+                <span class="en" lang="en">In the beginning God created the heaven and the earth.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="plate-caption"><span>Genesis 1:1 / Kenese 1:1</span><span>bible.html · night-reader</span></div>
+      <div class="plate-caption"><span>Kenese 1:1 / Genesis 1:1</span><span>bible.html · reader.css</span></div>
 
       <ul class="rule-list" style="margin-top:26px">
-        <li><b>Measure</b><p>Reader content column 1040&nbsp;px max, padding inline clamp(20px, 4vw, 56px). Scripture justifies with <code>text-align: justify</code> and auto hyphenation; verse actions stay left-aligned.</p></li>
-        <li><b>Language order</b><p>English first, Samoan second, in both bilingual and single-language modes. The Samoan line gets a 1rem inset on the left so the pair reads as a unit.</p></li>
-        <li><b>Text sizes</b><p>Four steps — 18, 20, 22 and 24&nbsp;px — stored on <code>--reading</code>; everything in the reading column inherits from it.</p></li>
-        <li><b>Marked verses</b><p>Sand ground, no border. Bookmark and note icons sit in the label face at 0.625rem, terracotta on linen and apricot on ink.</p></li>
+        <li><b>Measure</b><p>Left-aligned text with natural word spacing. The two columns share up to 1160&nbsp;px. A single translation uses up to 50rem.</p></li>
+        <li><b>Language order</b><p>Samoan first, English second. On phones the translations stack within each verse. The menu language and the reading language are independent.</p></li>
+        <li><b>Text sizes</b><p>A− and A+ adjust the page to 93.75%, 100%, 115% or 132% of the browser’s base size. Scripture scales with the page.</p></li>
+        <li><b>Marked verses</b><p>A tinted background and a line at the left mark the passage. Save, Highlight and Add note each have an icon, a label and a minimum height of 44&nbsp;px.</p></li>
       </ul>
     </section>
 
@@ -256,7 +259,7 @@
       <ul class="rule-list">
         <li><b>Register</b><p>Quiet, literate, unhurried. Second person, active. Never exclamation marks; never "content" or "users". Say <i>reader</i>, <i>chapter</i>, <i>verse</i>, <i>note</i>.</p></li>
         <li><b>Bilingual</b><p>Samoan carries the same weight as English, with macrons and the ʻokina (U+02BB) always set. Long copy uses the Gagana Sāmoa before the English gloss.</p></li>
-        <li><b>Labels</b><p>Spaced caps for interface, sentence case for headings, roman for scripture references. <code>Psalm 119:105</code>, <code>Kenese 1:1</code>, <code>Sal 23</code>.</p></li>
+        <li><b>Labels</b><p>Spaced caps for section labels, sentence case for navigation and controls, roman for scripture references. <code>Psalm 119:105</code>, <code>Kenese 1:1</code>, <code>Sal 23</code>.</p></li>
         <li><b>Numbers</b><p>Lining figures from the revival cut. Thousands take a comma; verse and chapter references never take a leading zero.</p></li>
       </ul>
     </section>

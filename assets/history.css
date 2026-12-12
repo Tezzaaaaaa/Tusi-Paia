@@ -1,0 +1,293 @@
+/* The guide is long. Keep its contents visible on entry and give each
+   numbered section the same heading, reading measure and return link. */
+.history-page main {
+  --border: var(--rule);
+  --terra: var(--link);
+  --section-gap: clamp(2.75rem, 5vw, 4.5rem);
+  font: 400 1.1875rem/1.65 var(--sans);
+}
+.history-page main p { margin: 0 0 0.875em; }
+.history-page main p:last-child { margin-bottom: 0; }
+.history-page h2 { font-size: clamp(2.25rem, 3.65vw, 3.125rem); margin: 0.6rem 0 0; }
+.history-page h3 { font-size: 1.625rem; margin: 0 0 0.6rem; }
+
+.guide-cover {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #4d6038;
+}
+.guide-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("motifs/compass-rosette-linen.png") -12rem 145% / 33rem auto no-repeat;
+  opacity: 0.055;
+}
+.guide-intro {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 112px);
+  padding-block: clamp(2rem, 3.75vw, 4rem);
+}
+.guide-title h1 {
+  margin: 0 0 1.375rem;
+  font-size: clamp(3.5rem, 5.8vw, 5.25rem);
+  line-height: 1.07;
+  color: inherit;
+}
+.guide-title h1 em { display: block; font-style: normal; font-weight: 400; color: var(--tp-linen); }
+.guide-title p { font-size: 1.375rem; max-width: 38ch; line-height: 1.5; }
+.guide-title .tp-button { margin-top: 0.5rem; border: none; min-height: 56px; padding-inline: 1.375em; }
+.guide-title .guide-kicker, .history-page .kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.history-page main .guide-kicker { margin: 0 0 1.25rem; }
+.history-page #contents {
+  padding: 1.5rem 2rem 0.875rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--tp-ink);
+}
+#contents h2 { font-size: 2rem; margin: 0 0 1rem; }
+#contents a {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  min-height: 52px;
+  padding: 0.5rem 0;
+}
+#contents a span:first-child { flex: none; color: var(--link); }
+#contents a::after {
+  content: "";
+  flex: none;
+  margin-inline: auto 4px;
+  width: 0.5em;
+  height: 0.5em;
+  border: solid var(--link);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+#contents a:hover { color: var(--link); text-decoration: underline; }
+
+.intro, .section-rule, .section, .map-band, .visual-inner, .compare-inner, .sources-inner {
+  width: min(1240px, 87.5%);
+  margin: 0 auto;
+}
+.intro, .section, .visual, .compare, .sources { padding-block: var(--section-gap); }
+.intro, .section-head, .map-atlas-head {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+.section-rule { padding: 0; gap: 0; }
+.section-head, .map-atlas-head { margin-bottom: 2rem; }
+.section-head p, .map-atlas-head p { align-self: end; }
+.back-contents {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 48px;
+  margin-top: 1.25rem;
+  color: var(--link);
+  font-weight: 600;
+}
+.back-contents:hover { color: var(--tp-ink); }
+
+/* Milestones and chapter disclosures */
+.history-grid, .history-gallery, .map-grid, .timeline-lanes, .visual-grid, .passage-grid, .translation, .source-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.history-grid, .timeline-lanes, .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.history-grid, .timeline-lanes { align-items: start; }
+.history-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.history-gallery figure { margin: 0; }
+.history-page :is(.history-card .date, .event time, .timeline-image-card time, .passage .langlabel) {
+  background: var(--wash);
+  border-color: var(--rule);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  text-transform: none;
+  letter-spacing: 0.015em;
+  font-weight: 600;
+}
+.history-page main summary { overflow-wrap: anywhere; }
+.history-page main summary:focus-visible { outline-offset: -4px; }
+.history-page main summary::after { width: 2rem; height: 2rem; font-size: 1.25rem; }
+.history-page main .history-fold summary h3 { font-size: 1.5rem; }
+.history-page main .history-fold-card summary h4 { font-size: 1.375rem; }
+.history-page main summary .fold-hint,
+.history-page .timeline-lane .history-fold-content a,
+.history-page .history-gallery a,
+.history-page .map-links a,
+.history-page .map-disclosure > summary,
+.history-page .history-gallery-disclosure > summary {
+  font: 600 1.0625rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.history-page .timeline-lane .history-fold-content a,
+.history-page .history-gallery a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--link);
+  min-width: 44px;
+  min-height: 44px;
+}
+.timeline {
+  border-left: 2px solid var(--rule);
+  margin: 1.75rem 0 0 0.5rem;
+  padding-left: 1.625rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.event { position: relative; }
+.event::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.625rem - 8px);
+  top: 1.4375rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tp-terracotta);
+}
+.timeline .event.history-fold > summary { min-height: 68px; }
+.timeline .event.history-fold > summary time { min-width: 9rem; }
+.timeline .event.history-fold > summary::after { margin-left: 0; }
+.history-page .timeline .event.history-fold > p { padding-right: max(1.25rem, 100% - 72ch); }
+.history-page details[open] > summary { background-color: var(--wash); }
+.history-page details > summary:hover { background: var(--tp-linen); }
+.history-page .history-gallery-disclosure { margin-bottom: 0; }
+.history-grid .history-photo[hidden] + p { margin-top: 1rem; }
+
+/* Archive and atlas */
+.history-gallery img, .map-card img, .artifact-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.artifact-photo { height: 260px; }
+.artifact-photo.illustration { object-fit: contain; mix-blend-mode: multiply; }
+.history-gallery figcaption, .map-info { padding: 1rem; font-size: 1.0625rem; }
+.history-gallery strong, .map-info strong { display: block; font-size: 1.1875rem; }
+.map-atlas { padding: clamp(1.25rem, 3vw, 2.75rem); background: var(--wash); border-radius: var(--radius-lg); }
+.map-card { text-decoration: none; }
+.map-info strong { color: var(--link); text-decoration: underline; }
+.history-page .map-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.history-page .map-links a { min-height: 48px; border: 1px solid var(--edge); background: var(--surface); border-radius: var(--radius-md); }
+.history-page .map-links a:hover { background: var(--tp-ink); }
+.visual { padding-top: var(--section-gap); }
+
+/* Bilingual comparison and translation essays */
+.compare .back-contents { color: var(--tp-linen); }
+.passage-switch button, .passage .version, section.compare .commentary strong {
+  font: 600 1.0625rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+.passage-switch button { min-height: 50px; }
+.passage-switch button[aria-pressed="true"] { color: white; border-color: var(--tp-apricot); }
+.history-page .passage h3 { margin: 0.875rem 0; }
+.passage blockquote { margin: 0; font: 400 1.625rem/1.5 var(--scripture); }
+.history-page .compare .passage .version { font-size: 1rem; letter-spacing: 0; font-weight: 400; margin-top: 1rem; color: #4b3e30; }
+.compare-cta, .translation { margin-top: 1.25rem; }
+.history-page .caution, .timeline-note, section.compare .commentary {
+  font: 400 1.125rem/1.65 var(--sans);
+}
+.history-page .caution, .timeline-note { background: var(--wash); }
+.history-page .caution strong, .timeline-note strong {
+  font: 600 1.125rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Wider history and sources */
+#parallel-history { border-top: 1px solid var(--rule); }
+.timeline-lane { padding: 1.25rem; }
+.timeline-intro { display: flex; gap: 0.75rem; align-items: start; margin-bottom: 1.25rem; }
+.timeline-mark { font-weight: 600; color: var(--link); }
+.timeline-intro p, .timeline-lane .history-fold-content p { font-size: 1.125rem; }
+.timeline-image-grid, .samoa-map-strip { display: grid; gap: 0.75rem; }
+.samoa-map-strip { margin-bottom: 0.75rem; }
+.timeline-image-card { border: 1px solid var(--rule); border-radius: var(--radius-md); }
+.sources { background: var(--wash); }
+.source-list a { display: block; padding: 1rem 1.25rem; font-weight: 600; color: var(--link); }
+.source-list b { font-weight: inherit; }
+.source-list a span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--foreground);
+}
+.sources .caution { background: var(--surface); }
+
+@media (max-width: 1180px) {
+  .intro, .section-rule, .section, .map-band, .visual-inner, .compare-inner, .sources-inner { width: calc(100% - 64px); }
+  .timeline-lanes { grid-template-columns: 1fr; }
+  .samoa-map-strip, .timeline-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .history-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .guide-intro { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .history-page #contents { padding-inline: 1.125rem; }
+  .history-grid { grid-template-columns: 1fr; }
+  .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .intro, .section-rule, .section, .map-band, .visual-inner, .compare-inner, .sources-inner { width: calc(100% - 40px); }
+  .guide-intro, .intro, .section-head, .map-atlas-head, .visual-grid, .translation, .passage-grid, .source-list { grid-template-columns: 1fr; }
+  .guide-title h1 { font-size: 3rem; margin-bottom: 1rem; }
+  .guide-title h1 em { display: inline; }
+  .guide-title p { font-size: 1.1875rem; max-width: none; }
+  .guide-title .tp-button { display: none; }
+  .history-page main .guide-title p:not(.guide-kicker) { margin-bottom: 0; }
+  .history-page main .guide-kicker { margin-bottom: 0.75rem; }
+  #contents a { gap: 0.875rem; }
+  .map-atlas { padding: 0; background: transparent; }
+  .history-page .timeline .event.history-fold > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: start;
+  }
+  .timeline .event.history-fold > summary time { min-width: 0; justify-self: start; }
+  .timeline .event.history-fold > summary h3 { grid-column: 1 / -1; }
+  .timeline .event.history-fold > summary::after { grid-column: 2; grid-row: 1; }
+  .timeline .event.history-fold .fold-hint { display: none; }
+}
+@media (max-width: 620px) {
+  .history-page main { font-size: 1.125rem; }
+  .guide-title h1 { font-size: 2.625rem; }
+  .guide-title h1 em { display: block; }
+  .history-page #contents { padding: 1.25rem 1rem 0.5rem; }
+  #contents h2 { font-size: 1.625rem; }
+  .intro, .section-head { gap: 1rem; }
+  .timeline { padding-left: 1rem; }
+  .event::before { left: calc(-1rem - 8px); }
+  .history-gallery, .map-grid, .samoa-map-strip, .timeline-image-grid { grid-template-columns: 1fr; }
+  .timeline-lane { padding: 0.875rem; }
+  .history-page .history-grid .history-fold > summary { padding: 1rem; }
+  .passage-switch button { width: 100%; }
+}

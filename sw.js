@@ -1,6 +1,7 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v32";
+const CACHE = "tusi-paia-v33";
 const CORE = [
+  "./",
   "./bible.html",
   "./index.html",
   "./landing.html",
@@ -13,7 +14,14 @@ const CORE = [
   "./assets/page-polish.css",
   "./assets/identity.css",
   "./assets/site-header.js",
-  "./assets/hero-samoa.jpg",
+  "./assets/home.js",
+  "./assets/reader.js",
+  "./assets/reader.css",
+  "./assets/history.css",
+  "./assets/home/lagoon.webp",
+  "./assets/home/scroll.webp",
+  "./assets/home/bible.webp",
+  "./assets/home/fale.webp",
   "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
@@ -78,6 +86,7 @@ const CORE = [
   "./assets/favicon-64.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
   "./assets/apple-touch-180.png",
   "./assets/app-icon-light-512.png",
   "./assets/social-card.png",
@@ -102,14 +111,14 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("tusi-paia-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {

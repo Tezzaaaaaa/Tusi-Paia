@@ -32,16 +32,23 @@
 
 ## Features
 
+### Home and navigation
+- **English and Gagana Sāmoa:** use the language button at the top to change menus and guidance without changing the Scripture translations. The site remembers the choice on this device.
+- **A− and A+:** four text sizes across all three pages, with the same visible controls on phones and desktops.
+- **Direct routes:** continue reading, find a verse, choose a Testament, explore the history guide, or open the bilingual verse of the day.
+
 ### Bible Reader
 - **Complete Bible:** all 66 books, 1,189 chapters and 31,102 verses of the King James Version, alongside the 1887 Samoan Bible.
 - **Bilingual reading:** English and Samoan side by side, or either language on its own.
 - **Search:** full-text search in both languages and direct scripture references (for example, `John 3:16`, `1 Cor 13`, or `Sal 23`).
-- **Reading navigation:** testament and book browsing, chapter navigation, keyboard shortcuts, four text sizes, and recently opened chapters.
+- **Reading navigation:** choose a book and chapter or use the Book, Chapter and Verse lists. Press `/` for search and ← or → to change chapters. A passage link such as `bible.html#/JHN/3/16` goes straight to the verse.
+- **Personal study:** saved chapters, verse bookmarks, highlights, notes and recently opened chapters stay in this browser's local storage, not in an account.
 - **Offline access:** bundled scripture text and service-worker caching.
 - **Installable:** add the reader to your device's home screen.
 - **Responsive and accessible:** mobile navigation, semantic controls, visible focus, and reduced-motion support.
 
 ### Historical Guide
+- A numbered contents list with links back from each of seven sections. Archive images, interactive maps and external sources require a connection; the guide text is cached locally.
 - An illustrated timeline of scripture, manuscripts, translation, printing, and major milestones.
 - Visual explanations of scrolls and codices.
 - English–Samoan passage comparisons with translation notes.
@@ -214,7 +221,7 @@ All icons are [Lucide](https://lucide.dev) — `lucide-static` v1.86.0, ISC lice
 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-menu"/></svg>
 ```
 
-Icons inherit `currentColor` and are sized in `em`, so they follow the type and the theme rather than needing separate day and night variants. The sprite is preloaded and cached by the service worker.
+Icons inherit `currentColor` and are sized in `em`, so they follow the type and the theme rather than needing separate day and night variants. The sprite is cached by the service worker.
 
 ### Contrast
 
@@ -224,9 +231,9 @@ Measured principal body-text pairs include ink on linen 13.4:1, linen on olive 4
 
 `assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
 
-The skin is not shadcn's default. The semantic tokens map onto the brand board, so the interface reads in ink on linen, terracotta or olive — with linen type on the coloured grounds — in Tusi Paia Revival Display for headings, Tusi Paia Revival for body and Tusi Paia Label for spaced caps, with the official mark and motifs kept as borders, dividers and watermarks. Nothing here is a framework: one static stylesheet, no runtime, no build step.
+`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The designs use the official mark and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text on controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
 
-The reader uses night mode, while the guide and landing pages use light surfaces. `bible.html` redefines the brand primitives on `body.night-reader`; the layer restates its semantic tokens on that same element, so every token resolves to the dark values without a second stylesheet.
+The reader uses the device’s light or dark preference initially. Its night mode button saves an override for the reader only. The guide and home page use light surfaces.
 
 ## Run Locally
 
