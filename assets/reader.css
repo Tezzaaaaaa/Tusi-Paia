@@ -180,6 +180,8 @@
 }
 [data-reading="both"] .verse { grid-template-columns: var(--number-width) minmax(0, 1fr) 3rem minmax(0, 1fr); }
 [data-reading="both"] .verse .en { grid-column: 4; }
+/* Traditional Bible typography: justify the scripture columns, not verse numbers or study controls. */
+.reader .verse .sm, .reader .verse .en { text-align: justify; }
 .verse .number { font: 600 0.8em/1.4 var(--sans); color: var(--link); }
 .verse .merged { color: var(--muted-foreground); font-style: italic; }
 .verse.marked, .verse.user-highlight {
