@@ -20,7 +20,20 @@ const Tusi = (() => {
   const smaller = document.getElementById('textDown');
   const larger = document.getElementById('textUp');
   const status = document.getElementById('siteStatus');
+  const nightMarks = [...document.querySelectorAll('img[data-night-src]')];
   const t = (en, sm) => root.lang === 'sm' ? sm : en;
+
+  // The reader can switch to a dark paper independently of the device theme.
+  // Swap only its header mark so the new line-art logo keeps its contrast.
+  if (nightMarks.length) {
+    const dayMarks = nightMarks.map(mark => mark.getAttribute('src'));
+    const syncMarks = () => nightMarks.forEach((mark, index) => {
+      mark.src = document.body.classList.contains('night-reader')
+        ? mark.dataset.nightSrc : dayMarks[index];
+    });
+    syncMarks();
+    new MutationObserver(syncMarks).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
 
   // Only static page copy is translated here. Reader content is rendered from
   // the two editions, independently of the language used for navigation.

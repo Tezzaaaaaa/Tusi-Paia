@@ -2,15 +2,16 @@
    Tusi Paʻia — Brand Board & Style Sheet (`assets/identity.css`)
    --------------------------------------------------------------------------
    Shared shell for design-board.html and style-sheet.html. It borrows the
-   site's locked tokens (ink, terracotta, olive, apricot, linen, sand) and the
-   revival type stack, then adds the plate, swatch and specimen furniture the
+  site's Warm Sandstone, Natural Limestone, Weathered Taupe, Dark Espresso,
+  Charcoal Brown and Muted Terracotta palette, then adds the plate, swatch and
+  specimen furniture the
    two reference pages need. Nothing here is loaded by the site itself.
    ========================================================================== */
 
 .board-page,
 .sheet-page {
-  background: var(--tp-linen, #EFE6D4);
-  color: var(--tp-ink, #241D17);
+  background: var(--tp-background, #E7D8C5);
+  color: var(--tp-ink, #292723);
 }
 
 /* ---------- Page chrome ---------- */
@@ -21,7 +22,7 @@
   z-index: 70;
   padding: 10px 14px;
   background: var(--tp-ink);
-  color: var(--tp-linen);
+  color: var(--tp-surface);
   font-family: var(--sans);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -44,7 +45,7 @@
   gap: 20px;
   padding: 0 clamp(18px, 4vw, 56px);
   height: 68px;
-  background: color-mix(in srgb, var(--tp-linen) 95%, transparent);
+  background: color-mix(in srgb, var(--tp-surface) 95%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--tp-ink);
 }
@@ -73,7 +74,7 @@
   font-size: 0.5rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .board-bar nav {
@@ -98,12 +99,12 @@
 }
 
 .board-bar nav a:hover {
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
 }
 
 .board-bar nav a[aria-current="page"] {
   background: var(--tp-ink);
-  color: var(--tp-linen);
+  color: var(--tp-surface);
 }
 
 /* ---------- Layout ---------- */
@@ -138,7 +139,7 @@
   font-size: 0.6563rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8F4229;
+  color: #49382E;
 }
 
 .board-kicker::before {
@@ -161,7 +162,7 @@
 .board-masthead h1 em {
   font-style: normal;
   font-weight: 400;
-  color: #8F4229;
+  color: #49382E;
 }
 
 .board-masthead .lede {
@@ -169,7 +170,7 @@
   margin: 0;
   font-size: 1.0625rem;
   line-height: 1.8;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .board-meta {
@@ -181,7 +182,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .board-meta b {
@@ -221,7 +222,7 @@
   margin: 12px 0 0;
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .board-section .plate-no {
@@ -229,19 +230,19 @@
   font-size: 0.625rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #8F4229;
+  color: #49382E;
 }
 
 /* ---------- Plate furniture ---------- */
 .plate {
   border: 1px solid var(--tp-ink);
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
   padding: clamp(18px, 3vw, 36px);
 }
 
-.plate--linen { background: var(--tp-linen); }
+.plate--linen { background: var(--tp-surface); }
 .plate--terra { background: var(--tp-terracotta); }
-.plate--olive { background: var(--tp-olive); }
+.plate--olive { background: var(--tp-espresso); }
 .plate--ink { background: var(--tp-ink); }
 
 .plate-caption {
@@ -254,7 +255,7 @@
   font-size: 0.5938rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
 }
 
 /* ---------- Lockup showcase ---------- */
@@ -282,8 +283,8 @@
 
 .lockup-tile--terra { background: var(--tp-terracotta); border-color: var(--tp-terracotta); }
 .lockup-tile--ink { background: var(--tp-ink); border-color: var(--tp-ink); }
-.lockup-tile--linen { background: var(--tp-linen); }
-.lockup-tile--sand { background: var(--tp-sand); }
+.lockup-tile--linen { background: var(--tp-surface); }
+.lockup-tile--sand { background: var(--tp-taupe); }
 
 .lockup-tile .tile-label {
   font-family: var(--sans);
@@ -294,7 +295,7 @@
 
 .lockup-tile--terra .tile-label,
 .lockup-tile--ink .tile-label {
-  color: color-mix(in srgb, var(--tp-linen) 82%, transparent);
+  color: color-mix(in srgb, var(--tp-surface) 82%, transparent);
 }
 
 /* Mark grid */
@@ -349,7 +350,7 @@
 
 .swatch .body {
   padding: 14px 16px 16px;
-  background: var(--tp-linen);
+  background: var(--tp-surface);
 }
 
 .swatch .body b {
@@ -367,14 +368,14 @@
   font-family: var(--sans);
   font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .swatch .body p {
   margin: 10px 0 0;
   font-size: 0.8438rem;
   line-height: 1.6;
-  color: #5C5145;
+  color: #49382E;
 }
 
 /* ---------- Type specimens ---------- */
@@ -389,7 +390,7 @@
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 0;
   border-bottom: 1px solid var(--tp-ink);
-  background: var(--tp-linen);
+  background: var(--tp-surface);
 }
 
 .type-row:last-child { border-bottom: 0; }
@@ -397,7 +398,7 @@
 .type-row .label {
   padding: 20px;
   border-right: 1px solid var(--tp-ink);
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
 }
 
 .type-row .label b {
@@ -416,7 +417,7 @@
   font-size: 0.6563rem;
   line-height: 1.5;
   letter-spacing: 0.04em;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .type-row .sample {
@@ -456,7 +457,7 @@
   font-family: var(--scripture);
   font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
   line-height: 1.75;
-  color: #241D17;
+  color: #292723;
   margin: 0;
   max-width: 62ch;
 }
@@ -465,7 +466,7 @@
   font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.85;
-  color: #3A3129;
+  color: #49382E;
 }
 
 .sample--label {
@@ -478,7 +479,7 @@
 .specimen-figure {
   margin: 0;
   border: 1px solid var(--tp-ink);
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
   padding: 12px;
 }
 
@@ -494,7 +495,7 @@
   font-size: 0.5938rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
 }
 
 /* ---------- Usage / rules list ---------- */
@@ -528,14 +529,14 @@
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: #5C5145;
+  color: #49382E;
 }
 
 .rule-list code {
   font-family: var(--sans);
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
   padding: 2px 6px;
   border: 1px solid color-mix(in srgb, var(--tp-ink) 30%, transparent);
 }
@@ -589,7 +590,7 @@
   font-size: 0.5938rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
   padding-bottom: 10px;
 }
 
@@ -607,7 +608,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
   border-bottom-color: var(--tp-ink);
 }
 
@@ -624,7 +625,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5C5145;
+  color: #49382E;
   display: flex;
   flex-wrap: wrap;
   gap: 14px 28px;
@@ -637,7 +638,7 @@
 
 .board-motif {
   height: 24px;
-  background: var(--tp-olive);
+  background: var(--tp-espresso);
   border-top: 1px solid var(--tp-ink);
   position: relative;
   overflow: hidden;

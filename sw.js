@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v37";
+const CACHE = "tusi-paia-v40";
 const CORE = [
   "./",
   "./bible.html",
@@ -18,6 +18,13 @@ const CORE = [
   "./assets/reader.js",
   "./assets/reader.css",
   "./assets/brand/tusi-paia-official-logo.png",
+  "./assets/brand/tusi-paia-logo-linen.png",
+  "./assets/motifs/a01-rosette.svg",
+  "./assets/motifs/a03-frond-column.svg",
+  "./assets/motifs/a14-fale-arch.svg",
+  "./assets/motifs/b19-triangle-band.svg",
+  "./assets/motifs/b20-woven-lattice.svg",
+  "./assets/motifs/starburst-linen.png",
   "./assets/history.css",
   "./assets/home/lagoon.webp",
   "./assets/home/scroll.webp",

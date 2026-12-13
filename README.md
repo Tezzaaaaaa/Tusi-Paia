@@ -1,7 +1,7 @@
 # Tusi Paʻia
 
 <p align="center">
-  <img src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia official logo: open Bible, teal cross and red wheat" width="300" />
+  <img src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia emblem: open Bible, patterned cross and red frond" width="300" />
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@
 
 ## Official Identity
 
-The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, deep teal cross and circular frame, and crimson wheat on a transparent background. It is shown prominently in the home masthead and consistently in the site header, footer, Bible loading state, browser icons, installed app and social preview. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
+The public site uses the supplied Tusi Paʻia emblem: an open Bible, a tapa-patterned cross and a vivid red frond. The transparent ink-and-cream master appears throughout the site chrome, home masthead, browser icons, installed app and share preview; a cream-line companion is used on dark footer grounds. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
 
 ### Official Logo
 
@@ -81,20 +81,30 @@ The public site uses the supplied full-colour Tusi Paʻia logo: an open Bible, d
 
 | Asset | Use |
 | --- | --- |
-| `assets/brand/tusi-paia-official-logo.png` | Official full-colour logo used throughout the site |
+| `assets/brand/tusi-paia-official-logo.png` | Transparent ink-and-cream emblem master for light surfaces |
+| `assets/brand/tusi-paia-logo-linen.png` | Cream-line companion for dark footer grounds |
 | `assets/favicon-32.png`, `assets/favicon-64.png`, `assets/favicon.ico` | Browser favicons |
 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png` | Installed app icons |
 | `assets/apple-touch-180.png` | iOS home-screen icon |
 | `assets/social-card.png` | Social and Open Graph preview |
 | `assets/motifs/` | Decorative Samoan-inspired motif library |
 
-Keep the original artwork and proportions intact: do not crop, stretch, recolour or add effects. The website's interface retains its warm paper palette, with centered page content; scripture columns in the Bible reader use traditional justified alignment.
+Keep the supplied artwork and proportions intact: do not crop, stretch, recolour or add effects. The default site palette is Warm Sandstone `#E7D8C5`, Natural Limestone `#F5EFE5`, Weathered Taupe `#BBA58C`, Dark Espresso `#49382E`, Charcoal Brown `#292723`, and Muted Terracotta `#A66F55`. Scripture columns in the Bible reader use traditional justified alignment.
+
+| Colour | Role |
+| --- | --- |
+| Warm Sandstone `#E7D8C5` | Primary website background |
+| Natural Limestone `#F5EFE5` | Reading surfaces and cards |
+| Weathered Taupe `#BBA58C` | Secondary elements and borders |
+| Dark Espresso `#49382E` | Navigation and primary buttons |
+| Charcoal Brown `#292723` | Main typography |
+| Muted Terracotta `#A66F55` | Subtle brand accent |
 
 ### Typography
 
 Fonts are self-hosted in `assets/fonts/` (SIL Open Font License 1.1), including Latin Extended subsets for Samoan macrons. Three cuts, one system — the board is locked.
 
-- **Tusi Paia Revival Display 400/600/700** — the display cut, condensed to the proportion of the 1887 book type. Wordmark, chapter titles and headings, set **upright**; the emphasis line inside a heading takes terracotta or apricot rather than a slant.
+- **Tusi Paia Revival Display 400/600/700** — the display cut, condensed to the proportion of the 1887 book type. Wordmark, chapter titles and headings, set **upright**; large emphasis lines may use Muted Terracotta where contrast permits.
 - **Tusi Paia Revival 400/600/700** — the text cut. Scripture, body copy, notes and interface text.
 - **Tusi Paia Label 400/600** — spaced capitals at +0.2em for eyebrows, navigation and controls; the face ships a patched ʻokina (U+02BB).
 
@@ -102,7 +112,7 @@ The revival is adapted from Noto Serif Display; the label cut from Jost. Both ar
 
 ### Official Motifs
 
-The board defines fifty fala, tapa and Samoan symbol marks in one ink colour, to be used sparingly. The site uses a curated subset, extracted from the board artwork at source resolution:
+The motif library brings together fala, tapa and Samoan-inspired marks. A curated subset now repeats across public-page cover banners, section breaks, footer friezes, and subtle background stamps. The Bible reader itself remains free of decorative motifs:
 
 <p align="center">
   <img src="assets/motifs/band-triangles.png" alt="Triangle band motif" width="90" />
@@ -115,14 +125,14 @@ The board defines fifty fala, tapa and Samoan symbol marks in one ink colour, to
 
 | Motif | Application |
 | --- | --- |
-| Triangle band | Page header band and chapter frieze |
-| Compass rosette | Section dividers, watermarks, chapter band corner |
-| Fern | Flanking the chapter header band |
-| Starburst | Low-opacity texture on ink panels |
-| Weave | Footer hairline |
+| Triangle band | Public-page cover banners and section breaks |
+| Compass rosette | Home and history-page watermarks |
+| Fern | Reserved for future editorial use; not in the Bible reader |
+| Starburst | Low-opacity watermark on the history comparison cover |
+| Weave | Public-page footer hairline |
 | Chevron / waves / canoe / turtle | Reserved for future editorial use |
 
-**Keep motifs restrained:** one band, one divider, and at most one watermark per page; low-opacity textures must never compete with scripture or body text.
+**Keep motifs intentional:** use continuous edge bands and section breaks to give the public pages a shared rhythm; keep background marks low-contrast and away from essential text. Do not add motifs to the Bible reader or let decoration compete with scripture.
 
 ---
 
@@ -156,13 +166,13 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 ### Contrast
 
-Measured principal body-text pairs include ink on linen 13.4:1, linen on olive 4.6:1, linen on ink 13.4:1, ink on sand 10.6:1 — and UI borders at 3:1, measured against the actual token pairs rather than by eye. Two deliberate exceptions follow the locked board: its terracotta↔linen pair measures 4.4:1, used for accent labels, links and hero copy exactly as the board's own cream-on-terracotta panels use it, and apricot on terracotta measures 3:1, which is reserved there for large display accents where 3:1 is the threshold. Decorative motif opacity is ornamental and carries no information.
+The palette maintains strong text contrast on its primary pairings: Charcoal Brown on Natural Limestone is 13.0:1, Charcoal Brown on Warm Sandstone is 10.7:1, and Natural Limestone on Dark Espresso is 9.7:1. Muted Terracotta is reserved for restrained, large display accents and decorative details; small links and labels use Dark Espresso. Weathered Taupe is intentionally quiet on borders and secondary elements. Decorative motif opacity carries no information.
 
 
 
 `assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
 
-`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The site uses the supplied full-colour logo and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text on controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
+`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The site uses the supplied emblem and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text on controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
 
 The reader uses the device’s light or dark preference initially. Its night mode button saves an override for the reader only. The guide and home page use light surfaces.
 

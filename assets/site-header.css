@@ -66,7 +66,9 @@
 .nav-short { display: none; }
 .tp-nav .icon { width: 1.1em; height: 1.1em; }
 .tp-nav a:not(:last-child) .icon { display: none; }
-.tp-nav a[aria-current], .tp-nav a:hover { color: var(--link); }
+.tp-nav a { color: var(--tp-espresso); }
+.tp-nav a[aria-current], .tp-nav a:hover { color: var(--tp-espresso); }
+.tp-access .tp-language { color: var(--tp-espresso); }
 .tp-nav a[aria-current]::after,
 .tp-nav a:hover::after {
   content: "";
@@ -130,7 +132,7 @@
   left: 12px;
   transform: translateY(calc(-100% - 24px));
   background: var(--tp-ink);
-  color: white;
+  color: #F5EFE5;
   padding: 12px 18px;
   border-radius: 6px;
   font: 600 1.1rem/1.5 var(--sans);
