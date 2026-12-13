@@ -1,14 +1,13 @@
 /* ==========================================================================
    Tusi Paʻia — Official Brand Board & shadcn/ui Interface Stylesheet
    --------------------------------------------------------------------------
-   LOCKED BRAND PARAMETERS:
-     Palette (6 colours):
-       --tp-ink         #241D17  Text, line art, dark surfaces, hairline borders
-       --tp-terracotta  #A84F33  Primary accent: hero, chapter band, buttons, links
-       --tp-olive       #5B6C3C  Secondary ground: timeline strip, active reading states
-       --tp-apricot     #F4B36A  Large accents only (display italics, timeline dots)
-       --tp-linen       #EFE6D4  Main background and type on dark grounds
-       --tp-sand        #D8CDB6  Recessed grounds, hover states, marked verses
+   SITE PALETTE:
+     Warm Sandstone     #E7D8C5  Default page background
+     Natural Limestone  #F5EFE5  Reading surfaces and cards
+     Weathered Taupe    #BBA58C  Secondary elements and borders
+     Dark Espresso      #49382E  Navigation and primary buttons
+     Charcoal Brown     #292723  Main typography
+     Muted Terracotta   #A66F55  Subtle brand accent
 
      Typography (3 revival cuts + the scripture reading face):
        --display        'Tusi Paia Revival Display' 600/700 — wordmark, chapter
@@ -24,34 +23,42 @@
    ========================================================================== */
 
 :root {
-  /* ---- Official locked brand board primitives ------------------------- */
-  --tp-ink: #241D17;
-  --tp-terracotta: #A84F33;
-  --tp-olive: #5B6C3C;
-  --tp-apricot: #F4B36A;
-  --tp-linen: #EFE6D4;
-  --tp-sand: #D8CDB6;
+  /* ---- Tusi Paʻia site palette ---------------------------------------- */
+  --tp-background: #E7D8C5;   /* Warm Sandstone */
+  --tp-surface: #F5EFE5;      /* Natural Limestone */
+  --tp-taupe: #BBA58C;        /* Weathered Taupe */
+  --tp-espresso: #49382E;     /* Navigation and primary actions */
+  --tp-ink: #292723;          /* Charcoal Brown typography */
+  --tp-terracotta: #A66F55;   /* Muted Terracotta accent */
+
+  /* Compatibility names used by the reader and legacy components. */
+  --tp-olive: var(--tp-espresso);
+  --tp-apricot: var(--tp-surface);
+  --tp-linen: var(--tp-surface);
+  --tp-sand: var(--tp-taupe);
 
   /* ---- Canonical aliases used across pages ---------------------------- */
   --ink: var(--tp-ink);
+  --background: var(--tp-background);
+  --surface: var(--tp-surface);
   --terra: var(--tp-terracotta);
   --terracotta: var(--tp-terracotta);
   --tapa: var(--tp-terracotta);
   --rust: var(--tp-terracotta);
   --gold: var(--tp-terracotta);
-  --gold2: var(--tp-apricot);
-  --olive: var(--tp-olive);
+  --gold2: var(--tp-surface);
+  --olive: var(--tp-espresso);
   --forest: var(--tp-ink);
-  --forest2: var(--tp-olive);
-  --apricot: var(--tp-apricot);
-  --linen: var(--tp-linen);
-  --paper: var(--tp-linen);
-  --white: var(--tp-linen);
-  --paper-hi: var(--tp-sand);
-  --sand: var(--tp-sand);
-  --stone: var(--tp-sand);
-  --muted: #5C5145;
-  --line: var(--tp-ink);
+  --forest2: var(--tp-espresso);
+  --apricot: var(--tp-surface);
+  --linen: var(--tp-surface);
+  --paper: var(--tp-background);
+  --white: var(--tp-surface);
+  --paper-hi: var(--tp-taupe);
+  --sand: var(--tp-taupe);
+  --stone: var(--tp-taupe);
+  --muted: var(--tp-espresso);
+  --line: var(--tp-taupe);
 
   /* ---- Locked three-typeface system ----------------------------------- */
   --display: "Tusi Paia Revival Display", "Tusi Paia Revival", Georgia, "Times New Roman", serif;
@@ -64,23 +71,23 @@
   --sans: "Tusi Paia Label", ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* ---- shadcn/ui semantic tokens mapped onto the brand board ---------- */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--white);
-  --card-foreground: var(--ink);
-  --popover: var(--ink);
-  --popover-foreground: var(--linen);
-  --primary: var(--terra);
-  --primary-foreground: var(--linen);
-  --secondary: var(--sand);
-  --secondary-foreground: var(--ink);
-  --accent: var(--sand);
-  --accent-foreground: var(--ink);
-  --destructive: #8F4229;
-  --muted-foreground: var(--muted);
-  --border: var(--ink);
-  --input: var(--ink);
-  --ring: var(--terra);
+  --background: var(--tp-background);
+  --foreground: var(--tp-ink);
+  --card: var(--tp-surface);
+  --card-foreground: var(--tp-ink);
+  --popover: var(--tp-espresso);
+  --popover-foreground: var(--tp-surface);
+  --primary: var(--tp-espresso);
+  --primary-foreground: var(--tp-surface);
+  --secondary: var(--tp-taupe);
+  --secondary-foreground: var(--tp-ink);
+  --accent: var(--tp-taupe);
+  --accent-foreground: var(--tp-ink);
+  --destructive: var(--tp-terracotta);
+  --muted-foreground: var(--tp-espresso);
+  --border: var(--tp-taupe);
+  --input: var(--tp-taupe);
+  --ring: var(--tp-terracotta);
 
   /* ---- Stepped radius scale: quiet, editorial ------------------------- */
   --radius: 0.375rem;
@@ -90,9 +97,9 @@
   --radius-pill: 999px;
 
   /* ---- Elevation & single accessible focus ring ----------------------- */
-  --shadow-sm: 0 1px 2px 0 rgb(36 29 23 / 0.08);
-  --shadow-md: 0 6px 16px -4px rgb(36 29 23 / 0.14), 0 2px 5px -2px rgb(36 29 23 / 0.08);
-  --shadow-lg: 0 14px 34px -8px rgb(36 29 23 / 0.28);
+  --shadow-sm: 0 1px 2px 0 rgb(41 39 35 / 0.08);
+  --shadow-md: 0 6px 16px -4px rgb(41 39 35 / 0.14), 0 2px 5px -2px rgb(41 39 35 / 0.08);
+  --shadow-lg: 0 14px 34px -8px rgb(41 39 35 / 0.28);
   --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
 
   /* ---- Spacing rhythm ------------------------------------------------- */
@@ -185,7 +192,7 @@ p, li, dd, dt, blockquote {
   letter-spacing: 0.2em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: var(--terra);
+  color: var(--tp-espresso);
 }
 
 /* Muted supporting copy */
@@ -332,10 +339,10 @@ header.top > .in {
   gap: 0.45rem;
   min-height: 2.375rem;
   padding: 0.5rem 0.875rem;
-  border: 1px solid var(--terra);
+  border: 1px solid var(--tp-espresso);
   border-radius: var(--radius-md);
-  background: var(--terra);
-  color: var(--linen);
+  background: var(--tp-espresso);
+  color: var(--tp-surface);
   font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 400;
@@ -347,9 +354,9 @@ header.top > .in {
 }
 
 .reader-nav-cta:hover {
-  background: #8F4229;
-  border-color: #8F4229;
-  color: var(--linen);
+  background: var(--tp-ink);
+  border-color: var(--tp-ink);
+  color: var(--tp-surface);
 }
 
 /* Settings disclosure & popover menu */
@@ -400,8 +407,8 @@ header.top > .in {
   padding: 1rem;
   border: 1px solid color-mix(in srgb, var(--linen) 42%, transparent);
   border-radius: var(--radius-lg);
-  background: #241D17;
-  color: #EFE6D4;
+  background: #292723;
+  color: #F5EFE5;
   box-shadow: var(--shadow-lg);
   color-scheme: dark;
 }
@@ -418,7 +425,7 @@ header.top > .in {
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 .settings-menu p span,
@@ -427,12 +434,12 @@ header.top > .in {
   font-family: var(--serif);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #D8CDB6;
+  color: #BBA58C;
 }
 
 .settings-menu .settings-note {
   padding-top: 0.5rem;
-  border-top: 1px solid color-mix(in srgb, #EFE6D4 22%, transparent);
+  border-top: 1px solid color-mix(in srgb, #F5EFE5 22%, transparent);
 }
 
 .settings-menu > a {
@@ -442,10 +449,10 @@ header.top > .in {
   gap: 0.45rem;
   min-height: 2.375rem;
   padding: 0.5rem 0.875rem;
-  border: 1px solid var(--tp-terracotta);
+  border: 1px solid var(--tp-espresso);
   border-radius: var(--radius-md);
-  background: var(--tp-terracotta);
-  color: #EFE6D4;
+  background: var(--tp-espresso);
+  color: var(--tp-surface);
   font-family: var(--sans);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
@@ -454,24 +461,24 @@ header.top > .in {
 }
 
 .settings-menu > a:hover {
-  background: #8F4229;
-  border-color: #8F4229;
+  background: var(--tp-ink);
+  border-color: var(--tp-ink);
 }
 
 .settings-menu .iconbtn,
 .settings-menu .lang {
   width: 100%;
   justify-content: space-between;
-  background: #332B24;
-  border-color: color-mix(in srgb, #EFE6D4 38%, transparent);
-  color: #EFE6D4;
+  background: #49382E;
+  border-color: color-mix(in srgb, #F5EFE5 38%, transparent);
+  color: #F5EFE5;
 }
 
 .settings-menu .iconbtn:hover,
 .settings-menu .lang:hover {
-  background: #3E342B;
-  border-color: #F4B36A;
-  color: #EFE6D4;
+  background: #49382E;
+  border-color: #F5EFE5;
+  color: #F5EFE5;
 }
 
 /* Settings finder inside popover */
@@ -480,21 +487,21 @@ header.top > .in {
   min-height: 2.375rem;
   margin: 0;
   padding: 0.5rem 0.75rem;
-  border: 1px solid color-mix(in srgb, #EFE6D4 38%, transparent);
+  border: 1px solid color-mix(in srgb, #F5EFE5 38%, transparent);
   border-radius: var(--radius-md);
-  background: #332B24;
-  color: #EFE6D4;
+  background: #49382E;
+  color: #F5EFE5;
   font-family: var(--sans);
   font-size: 0.75rem;
 }
 
 .settings-menu .settings-search::placeholder {
-  color: #D8CDB6AA;
+  color: #BBA58CAA;
 }
 
 .settings-menu .settings-search:focus {
-  border-color: #F4B36A;
-  box-shadow: 0 0 0 2px rgb(244 179 106 / 0.28);
+  border-color: #F5EFE5;
+  box-shadow: 0 0 0 2px rgb(245 239 229 / 0.28);
 }
 
 .settings-suggestions {
@@ -502,9 +509,9 @@ header.top > .in {
   gap: 0.25rem;
   margin: 0;
   padding: 0.25rem;
-  border: 1px solid color-mix(in srgb, #EFE6D4 34%, transparent);
+  border: 1px solid color-mix(in srgb, #F5EFE5 34%, transparent);
   border-radius: var(--radius-md);
-  background: #332B24;
+  background: #49382E;
 }
 
 .settings-suggestion {
@@ -515,7 +522,7 @@ header.top > .in {
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: #EFE6D4;
+  color: #F5EFE5;
   text-align: left;
   cursor: pointer;
   font-family: var(--sans);
@@ -524,14 +531,14 @@ header.top > .in {
 
 .settings-suggestion:hover,
 .settings-suggestion:focus-visible {
-  background: #241D17;
+  background: #292723;
   outline: none;
 }
 
 .settings-suggestion span,
 .settings-no-results {
   margin: 0;
-  color: #D8CDB6;
+  color: #BBA58C;
   font-family: var(--serif);
   font-size: 0.75rem;
   line-height: 1.45;
@@ -542,7 +549,7 @@ header.top > .in {
 }
 
 .setting-found {
-  outline: 2px solid #F4B36A !important;
+  outline: 2px solid #F5EFE5 !important;
   outline-offset: 2px !important;
 }
 
@@ -580,9 +587,9 @@ header.top > .in {
 footer,
 footer.site {
   position: relative;
-  background: #241D17;
-  color: #EFE6D4;
-  border-top: 1px solid color-mix(in srgb, #EFE6D4 28%, transparent);
+  background: var(--tp-espresso);
+  color: #F5EFE5;
+  border-top: 1px solid color-mix(in srgb, #F5EFE5 28%, transparent);
   font-family: var(--sans);
   font-size: 0.75rem;
   line-height: 1.7;
@@ -606,16 +613,16 @@ footer.site::before {
 
 footer a,
 footer.site a {
-  color: #EFE6D4;
+  color: #F5EFE5;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, #F4B36A 65%, transparent);
+  text-decoration-color: color-mix(in srgb, #F5EFE5 65%, transparent);
   text-underline-offset: 0.25em;
 }
 
 footer a:hover,
 footer.site a:hover {
-  color: #F4B36A;
-  text-decoration-color: #F4B36A;
+  color: #F5EFE5;
+  text-decoration-color: #F5EFE5;
 }
 
 footer b {
@@ -671,23 +678,23 @@ footer b {
   pointer-events: none;
 }
 
-/* Primary button — Terracotta ground, Linen type */
+/* Primary button — Dark Espresso ground, Natural Limestone type */
 .btn.primary,
 .btn-default,
 .quick-go {
   min-height: 2.75rem;
   padding: 0.75rem 1.25rem;
-  background: var(--tp-terracotta);
-  border-color: var(--tp-terracotta);
-  color: var(--tp-linen);
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: var(--tp-surface);
 }
 
 .btn.primary:hover,
 .btn-default:hover,
 .quick-go:hover {
-  background: #8F4229;
-  border-color: #8F4229;
-  color: var(--tp-linen);
+  background: var(--tp-ink);
+  border-color: var(--tp-ink);
+  color: var(--tp-surface);
 }
 
 /* Outline button — Linen card, Ink border */
@@ -712,28 +719,28 @@ footer b {
   padding: 0.6875rem 1.125rem;
   background: var(--tp-ink);
   border-color: var(--tp-ink);
-  color: var(--tp-linen);
+  color: var(--tp-surface);
 }
 
 .btn.dark:hover {
-  background: #382E25;
-  border-color: #382E25;
-  color: var(--tp-linen);
+  background: #292723;
+  border-color: #292723;
+  color: var(--tp-surface);
 }
 
-/* Ghost button — for coloured / dark grounds (Terracotta, Olive, Ink) */
+/* Ghost button — for coloured / dark grounds (Espresso, Charcoal) */
 .btn.ghost {
   min-height: 2.75rem;
   padding: 0.75rem 1.25rem;
   background: transparent;
-  border-color: color-mix(in srgb, #EFE6D4 55%, transparent);
-  color: #EFE6D4;
+  border-color: color-mix(in srgb, #F5EFE5 55%, transparent);
+  color: #F5EFE5;
 }
 
 .btn.ghost:hover {
-  background: color-mix(in srgb, #EFE6D4 14%, transparent);
-  border-color: #EFE6D4;
-  color: #EFE6D4;
+  background: color-mix(in srgb, #F5EFE5 14%, transparent);
+  border-color: #F5EFE5;
+  color: #F5EFE5;
 }
 
 /* Secondary button */
@@ -759,16 +766,16 @@ footer b {
 .iconbtn:hover,
 .lang:hover {
   background: var(--sand);
-  border-color: var(--terra);
+  border-color: var(--tp-espresso);
 }
 
 [aria-expanded="true"].iconbtn,
 [aria-expanded="true"].lang,
 .iconbtn[aria-pressed="true"],
 .lang[aria-pressed="true"] {
-  background: var(--tp-olive);
-  border-color: var(--tp-olive);
-  color: var(--tp-linen);
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: var(--tp-surface);
 }
 
 /* Map resource pills */
@@ -887,7 +894,7 @@ footer b {
 .results .hit:hover,
 .map-card:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--terra);
+  border-color: var(--tp-espresso);
 }
 
 .source-list a:hover,
@@ -951,15 +958,15 @@ footer b {
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--terra);
+  color: var(--tp-espresso);
 }
 
-/* Coloured brand-board fields (Terracotta Hero/CTA, Olive Strip, Ink Compare) */
+/* Coloured brand-board fields (Espresso Hero/CTA, Sandstone strip, Charcoal compare) */
 .hero,
 .strip,
 .cta,
 section.compare {
-  color: var(--tp-linen);
+  color: var(--tp-surface);
   color-scheme: dark;
 }
 
@@ -967,7 +974,7 @@ section.compare {
 .strip h1, .strip h2, .strip h3,
 .cta h1, .cta h2, .cta h3,
 section.compare .section-title {
-  color: var(--tp-linen);
+  color: var(--tp-surface);
 }
 
 .hero h1 em,
@@ -975,7 +982,7 @@ section.compare .section-title {
 .strip h2 em {
   font-style: normal;
   font-weight: 400;
-  color: var(--tp-apricot);
+  color: var(--tp-surface);
 }
 
 .hero p,
@@ -985,7 +992,7 @@ section.compare .section-title {
 .strip .rail p,
 .cta p,
 section.compare .section-head p {
-  color: var(--tp-linen);
+  color: var(--tp-surface);
 }
 
 .hero .eyebrow,
@@ -995,45 +1002,45 @@ section.compare .section-head p {
 .cta .eyebrow,
 .cta .kicker,
 section.compare .kicker {
-  color: var(--tp-apricot);
+  color: var(--tp-surface);
 }
 
-/* Primary buttons sitting directly on Terracotta or Olive grounds invert to Linen */
+/* Primary buttons on dark grounds use Natural Limestone text */
 .hero .btn.primary,
 .cta .btn.primary,
 .strip .btn.primary {
-  background: var(--tp-linen);
-  border-color: var(--tp-linen);
+  background: var(--tp-surface);
+  border-color: var(--tp-surface);
   color: var(--tp-ink);
 }
 
 .hero .btn.primary:hover,
 .cta .btn.primary:hover,
 .strip .btn.primary:hover {
-  background: var(--tp-sand);
-  border-color: var(--tp-sand);
+  background: var(--tp-taupe);
+  border-color: var(--tp-taupe);
   color: var(--tp-ink);
 }
 
 /* Hero sample verse card on colored ground */
 .hero .verse {
-  background: color-mix(in srgb, #241D17 24%, transparent);
-  border: 1px solid color-mix(in srgb, #EFE6D4 38%, transparent);
+  background: color-mix(in srgb, #292723 24%, transparent);
+  border: 1px solid color-mix(in srgb, #F5EFE5 38%, transparent);
   border-radius: var(--radius-lg);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 .hero .verse .tag {
-  background: color-mix(in srgb, #241D17 38%, transparent);
-  border-color: color-mix(in srgb, #EFE6D4 38%, transparent);
-  color: #EFE6D4;
+  background: color-mix(in srgb, #292723 38%, transparent);
+  border-color: color-mix(in srgb, #F5EFE5 38%, transparent);
+  color: #F5EFE5;
 }
 
 /* Passage switcher & cards inside the Ink comparison band */
 section.compare {
   background: var(--tp-ink);
-  border-top: 1px solid color-mix(in srgb, #EFE6D4 22%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, #EFE6D4 22%, transparent);
+  border-top: 1px solid color-mix(in srgb, #F5EFE5 22%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #F5EFE5 22%, transparent);
 }
 
 .passage-switch {
@@ -1046,33 +1053,33 @@ section.compare {
 .passage-switch button {
   min-height: 2.375rem;
   padding: 0.5rem 0.9375rem;
-  background: #332B24;
-  border-color: color-mix(in srgb, #EFE6D4 38%, transparent);
-  color: #EFE6D4;
+  background: #49382E;
+  border-color: color-mix(in srgb, #F5EFE5 38%, transparent);
+  color: #F5EFE5;
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
 }
 
 .passage-switch button:hover {
-  background: #3E342B;
-  border-color: #F4B36A;
+  background: #49382E;
+  border-color: #F5EFE5;
 }
 
 .passage-switch button[aria-pressed="true"] {
-  background: var(--tp-terracotta);
-  border-color: var(--tp-terracotta);
-  color: #EFE6D4;
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: #F5EFE5;
 }
 
 section.compare .passage {
-  background: var(--tp-linen);
-  border-color: color-mix(in srgb, #EFE6D4 50%, transparent);
+  background: var(--tp-surface);
+  border-color: color-mix(in srgb, #F5EFE5 50%, transparent);
   color: var(--tp-ink);
   color-scheme: light;
 }
 
 section.compare .passage.sm {
-  background: var(--tp-sand);
+  background: var(--tp-taupe);
 }
 
 section.compare .passage h3 {
@@ -1080,7 +1087,7 @@ section.compare .passage h3 {
 }
 
 section.compare .passage .version {
-  color: #5C5145;
+  color: #49382E;
   font-family: var(--sans);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
@@ -1089,11 +1096,11 @@ section.compare .passage .version {
 section.compare .commentary {
   margin-top: 1rem;
   padding: 1.25rem 1.5rem;
-  border: 1px solid color-mix(in srgb, #EFE6D4 34%, transparent);
-  border-left: 3px solid var(--tp-apricot);
+  border: 1px solid color-mix(in srgb, #F5EFE5 34%, transparent);
+  border-left: 3px solid var(--tp-surface);
   border-radius: var(--radius-md);
-  background: #332B24;
-  color: #EFE6D4;
+  background: #49382E;
+  color: #F5EFE5;
   font-family: var(--serif);
   font-size: 0.9375rem;
   line-height: 1.75;
@@ -1107,7 +1114,7 @@ section.compare .commentary strong {
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--tp-apricot);
+  color: var(--tp-surface);
 }
 
 /* ==========================================================================
@@ -1176,7 +1183,7 @@ section.compare .commentary strong {
 .map-disclosure[open] > summary::after {
   content: "−";
   background: var(--terra);
-  border-color: var(--terra);
+  border-color: var(--tp-espresso);
   color: var(--linen);
 }
 
@@ -1186,7 +1193,7 @@ section.compare .commentary strong {
   font-size: 0.625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terra);
+  color: var(--tp-espresso);
   white-space: nowrap;
 }
 
@@ -1332,7 +1339,7 @@ section.compare .commentary strong {
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--terra);
+  color: var(--tp-espresso);
 }
 
 /* Gallery and Map Atlas disclosures */
@@ -1463,9 +1470,9 @@ section.compare .commentary strong {
 
 .tabs button[aria-pressed="true"],
 .tabs button[aria-selected="true"] {
-  background: var(--tp-olive);
-  border-color: var(--tp-olive);
-  color: var(--tp-linen);
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: var(--tp-surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1484,13 +1491,13 @@ section.compare .commentary strong {
 
 .chapters button:hover {
   background: var(--sand);
-  border-color: var(--terra);
+  border-color: var(--tp-espresso);
 }
 
 .chapters button[aria-current="true"] {
-  background: var(--tp-olive);
-  border-color: var(--tp-olive);
-  color: var(--tp-linen);
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: var(--tp-surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1516,7 +1523,7 @@ section.compare .commentary strong {
 
 .pager button:hover {
   background: var(--sand);
-  border-color: var(--terra);
+  border-color: var(--tp-espresso);
 }
 
 /* Sidebar book rows */
@@ -1532,14 +1539,14 @@ section.compare .commentary strong {
 }
 
 .book[aria-current="true"] {
-  background: var(--tp-olive);
-  border-color: var(--tp-olive);
-  color: var(--tp-linen);
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: var(--tp-surface);
   box-shadow: var(--shadow-sm);
 }
 
 .book[aria-current="true"] em {
-  color: var(--tp-linen);
+  color: var(--tp-surface);
 }
 
 /* ==========================================================================
@@ -1547,127 +1554,127 @@ section.compare .commentary strong {
    ========================================================================== */
 body.night-reader {
   color-scheme: dark;
-  --ink: #EFE6D4;
-  --paper: #241D17;
-  --white: #332B24;
-  --paper-hi: #3D332B;
-  --stone: #D8CDB6;
-  --muted: #C8BCAA;
-  --line: color-mix(in srgb, #EFE6D4 38%, transparent);
-  --tapa: #F4B36A;
-  --rust: #F4B36A;
-  --gold: #F4B36A;
+  --ink: #F5EFE5;
+  --paper: #292723;
+  --white: #49382E;
+  --paper-hi: #49382E;
+  --stone: #BBA58C;
+  --muted: #BBA58C;
+  --line: color-mix(in srgb, #F5EFE5 38%, transparent);
+  --tapa: #F5EFE5;
+  --rust: #F5EFE5;
+  --gold: #F5EFE5;
 
-  --background: #241D17;
-  --foreground: #EFE6D4;
-  --card: #332B24;
-  --card-foreground: #EFE6D4;
-  --popover: #241D17;
-  --popover-foreground: #EFE6D4;
-  --primary: var(--tp-terracotta);
-  --primary-foreground: #EFE6D4;
-  --secondary: #332B24;
-  --secondary-foreground: #EFE6D4;
-  --accent: #3D332B;
-  --accent-foreground: #EFE6D4;
-  --muted-foreground: #C8BCAA;
-  --border: color-mix(in srgb, #EFE6D4 38%, transparent);
-  --input: color-mix(in srgb, #EFE6D4 42%, transparent);
-  --ring: #F4B36A;
+  --background: #292723;
+  --foreground: #F5EFE5;
+  --card: #49382E;
+  --card-foreground: #F5EFE5;
+  --popover: #292723;
+  --popover-foreground: #F5EFE5;
+  --primary: var(--tp-espresso);
+  --primary-foreground: #F5EFE5;
+  --secondary: #49382E;
+  --secondary-foreground: #F5EFE5;
+  --accent: #49382E;
+  --accent-foreground: #F5EFE5;
+  --muted-foreground: #BBA58C;
+  --border: color-mix(in srgb, #F5EFE5 38%, transparent);
+  --input: color-mix(in srgb, #F5EFE5 42%, transparent);
+  --ring: #F5EFE5;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.28);
   --shadow-md: 0 8px 20px -4px rgb(0 0 0 / 0.42);
-  --focus-ring: 0 0 0 2px #241D17, 0 0 0 4px #F4B36A;
+  --focus-ring: 0 0 0 2px #292723, 0 0 0 4px #F5EFE5;
 
   background: var(--background);
   color: var(--foreground);
 }
 
 body.night-reader .flag {
-  background-color: #241D17;
+  background-color: #292723;
   background-image: url("motifs/band-triangles-linen.png");
   border-bottom-color: var(--border);
   opacity: 0.85;
 }
 
 body.night-reader header.top {
-  background: color-mix(in srgb, #241D17 94%, transparent);
+  background: color-mix(in srgb, #292723 94%, transparent);
   border-bottom: 1px solid var(--border);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader header.top .brand,
 body.night-reader header.top .brand small {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader header.top .brand small {
-  color: #D8CDB6;
+  color: #BBA58C;
 }
 
 body.night-reader .header-settings > summary {
-  background: #332B24;
+  background: #49382E;
   border-color: var(--border);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .header-settings > summary:hover,
 body.night-reader .header-settings[open] > summary {
-  background: #3D332B;
-  border-color: #F4B36A;
+  background: #49382E;
+  border-color: #F5EFE5;
 }
 
 body.night-reader aside {
-  background: #2B231C;
+  background: #49382E;
   border-right: 1px solid var(--border);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader aside h2 {
-  color: #D8CDB6;
+  color: #BBA58C;
 }
 
 body.night-reader .tabs {
-  background: #241D17;
+  background: #292723;
   border-color: var(--border);
 }
 
 body.night-reader .tabs button {
-  color: #C8BCAA;
+  color: #BBA58C;
   background: transparent;
 }
 
 body.night-reader .tabs button:hover {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .tabs button[aria-pressed="true"],
 body.night-reader .chapters button[aria-current="true"],
 body.night-reader .book[aria-current="true"] {
-  background: var(--tp-terracotta);
-  border-color: var(--tp-terracotta);
-  color: #EFE6D4;
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: #F5EFE5;
 }
 
 body.night-reader .book {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .book em {
-  color: #C8BCAA;
+  color: #BBA58C;
 }
 
 body.night-reader .book[aria-current="true"] em {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .book:hover,
 body.night-reader .recent button:hover {
-  background: #382E26;
-  color: #EFE6D4;
+  background: #292723;
+  color: #F5EFE5;
 }
 
 body.night-reader .recent button {
-  color: #D8CDB6;
+  color: #BBA58C;
   font-family: var(--serif);
 }
 
@@ -1675,20 +1682,20 @@ body.night-reader .recent button {
 body.night-reader .search input,
 body.night-reader .quick-reference input,
 body.night-reader .quick-reference select {
-  background: #241D17;
+  background: #292723;
   border-color: var(--input);
-  color: #EFE6D4;
+  color: #F5EFE5;
   color-scheme: dark;
 }
 
 body.night-reader .search input::placeholder {
-  color: #C8BCAA;
+  color: #BBA58C;
 }
 
 body.night-reader .search kbd {
-  background: #332B24;
+  background: #49382E;
   border-color: var(--border);
-  color: #D8CDB6;
+  color: #BBA58C;
 }
 
 body.night-reader .quick-reference,
@@ -1697,9 +1704,9 @@ body.night-reader .results .hit,
 body.night-reader .saved-panel,
 body.night-reader .study-progress,
 body.night-reader .plan-panel {
-  background: #332B24;
+  background: #49382E;
   border-color: var(--border);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .notice {
@@ -1710,7 +1717,7 @@ body.night-reader .notice b,
 body.night-reader .crumb,
 body.night-reader .pager button span,
 body.night-reader .results .hit b {
-  color: #F4B36A;
+  color: #F5EFE5;
 }
 
 body.night-reader .iconbtn,
@@ -1718,9 +1725,9 @@ body.night-reader .chapters button,
 body.night-reader .pager button,
 body.night-reader .study-action,
 body.night-reader .verse-action {
-  background: #332B24;
+  background: #49382E;
   border-color: var(--border);
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .iconbtn:hover,
@@ -1728,16 +1735,16 @@ body.night-reader .chapters button:hover,
 body.night-reader .pager button:hover,
 body.night-reader .study-action:hover,
 body.night-reader .verse-action:hover {
-  background: #3D332B;
-  border-color: #F4B36A;
+  background: #49382E;
+  border-color: #F5EFE5;
 }
 
 body.night-reader .iconbtn[aria-pressed="true"],
 body.night-reader .study-action[aria-pressed="true"],
 body.night-reader .verse-action[aria-pressed="true"] {
-  background: var(--tp-terracotta);
-  border-color: var(--tp-terracotta);
-  color: #EFE6D4;
+  background: var(--tp-espresso);
+  border-color: var(--tp-espresso);
+  color: #F5EFE5;
 }
 
 /* Verses & bilingual scripture typography */
@@ -1780,40 +1787,40 @@ body.night-reader .verse-action[aria-pressed="true"] {
 }
 
 body.night-reader .verse .n {
-  color: #C8BCAA;
+  color: #BBA58C;
 }
 
 body.night-reader .verse .en {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .verse .sm {
-  color: #EFE6D4;
-  border-left-color: color-mix(in srgb, #F4B36A 46%, transparent);
+  color: #F5EFE5;
+  border-left-color: color-mix(in srgb, #F5EFE5 46%, transparent);
 }
 
 body.night-reader .verses.only-sm .verse .sm {
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 body.night-reader .verse:hover {
-  background: color-mix(in srgb, #332B24 72%, transparent);
+  background: color-mix(in srgb, #49382E 72%, transparent);
 }
 
 body.night-reader .verse:target,
 body.night-reader .verse.marked {
-  background: #382E26;
-  box-shadow: inset 3px 0 0 var(--tp-apricot);
+  background: #292723;
+  box-shadow: inset 3px 0 0 var(--tp-surface);
 }
 
 body.night-reader .verse.user-highlight {
-  background: color-mix(in srgb, var(--tp-terracotta) 28%, #241D17);
-  box-shadow: inset 3px 0 0 var(--tp-apricot);
+  background: color-mix(in srgb, var(--tp-terracotta) 28%, #292723);
+  box-shadow: inset 3px 0 0 var(--tp-surface);
 }
 
 body.night-reader .results .hit mark {
-  background: var(--tp-apricot);
-  color: #241D17;
+  background: var(--tp-surface);
+  color: #292723;
   border-radius: 2px;
   padding: 0 2px;
 }
@@ -1846,8 +1853,8 @@ body.night-reader .results .hit mark {
   height: 1.35rem;
   padding: 0 0.35rem;
   border-radius: var(--radius-pill);
-  background: var(--tp-terracotta);
-  color: #EFE6D4;
+  background: var(--tp-espresso);
+  color: var(--tp-surface);
   font-size: 0.625rem;
   letter-spacing: 0;
 }
@@ -1882,7 +1889,7 @@ body.night-reader .results .hit mark {
   padding: 0.6875rem 0.875rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: #241D17;
+  background: #292723;
 }
 
 .saved-open {
@@ -1893,7 +1900,7 @@ body.night-reader .results .hit mark {
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-align: left;
-  color: #F4B36A;
+  color: #F5EFE5;
 }
 
 .saved-open:hover {
@@ -1905,7 +1912,7 @@ body.night-reader .results .hit mark {
   font-family: var(--serif);
   font-size: 0.875rem;
   line-height: 1.65;
-  color: #EFE6D4;
+  color: #F5EFE5;
 }
 
 .verse-actions {
@@ -1932,13 +1939,13 @@ body.night-reader .results .hit mark {
 .verse-note-preview {
   margin: 0.4375rem 0 0.25rem;
   padding: 0.5rem 0.75rem;
-  border-left: 2px solid var(--tp-apricot);
+  border-left: 2px solid var(--tp-surface);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: color-mix(in srgb, #332B24 85%, transparent);
+  background: color-mix(in srgb, #49382E 85%, transparent);
   font-family: var(--serif);
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #D8CDB6;
+  color: #BBA58C;
 }
 
 .verse-note-preview strong {
@@ -1947,7 +1954,7 @@ body.night-reader .results .hit mark {
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #F4B36A;
+  color: #F5EFE5;
   margin-right: 0.5rem;
 }
 

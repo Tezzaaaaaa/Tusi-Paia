@@ -14,15 +14,16 @@
 .guide-cover {
   position: relative;
   isolation: isolate;
-  color: white;
-  background: #4d6038;
+  color: #F5EFE5;
+  background: #49382E;
 }
 .guide-cover::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("motifs/compass-rosette-linen.png") -12rem 145% / 33rem auto no-repeat;
+  background: url("motifs/compass-rosette-linen.png") -12rem 145% / 33rem auto no-repeat,
+              url("motifs/b20-woven-lattice.svg") right 4vw center / min(33vw, 420px) auto no-repeat;
   opacity: 0.055;
 }
 .guide-intro {
@@ -38,7 +39,7 @@
   line-height: 1.07;
   color: inherit;
 }
-.guide-title h1 em { display: block; font-style: normal; font-weight: 400; color: var(--tp-linen); }
+.guide-title h1 em { display: block; font-style: normal; font-weight: 400; color: var(--tp-surface); }
 .guide-title p { font-size: 1.375rem; max-width: 38ch; line-height: 1.5; }
 .guide-title .tp-button { margin-top: 0.5rem; border: none; min-height: 56px; padding-inline: 1.375em; }
 .guide-title .guide-kicker, .history-page .kicker {
@@ -168,14 +169,14 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--tp-terracotta);
+  background: var(--tp-espresso);
 }
 .timeline .event.history-fold > summary { min-height: 68px; }
 .timeline .event.history-fold > summary time { min-width: 9rem; }
 .timeline .event.history-fold > summary::after { margin-left: 0; }
 .history-page .timeline .event.history-fold > p { padding-right: max(1.25rem, 100% - 72ch); }
 .history-page details[open] > summary { background-color: var(--wash); }
-.history-page details > summary:hover { background: var(--tp-linen); }
+.history-page details > summary:hover { background: var(--tp-surface); }
 .history-page .history-gallery-disclosure { margin-bottom: 0; }
 .history-grid .history-photo[hidden] + p { margin-top: 1rem; }
 
@@ -199,7 +200,7 @@
 .visual { padding-top: var(--section-gap); }
 
 /* Bilingual comparison and translation essays */
-.compare .back-contents { color: var(--tp-linen); }
+.compare .back-contents { color: var(--tp-surface); }
 .passage-switch button, .passage .version, section.compare .commentary strong {
   font: 600 1.0625rem/1.4 var(--sans);
   letter-spacing: 0;
@@ -207,10 +208,10 @@
   white-space: normal;
 }
 .passage-switch button { min-height: 50px; }
-.passage-switch button[aria-pressed="true"] { color: white; border-color: var(--tp-apricot); }
+.passage-switch button[aria-pressed="true"] { color: #F5EFE5; border-color: var(--tp-surface); }
 .history-page .passage h3 { margin: 0.875rem 0; }
 .passage blockquote { margin: 0; font: 400 1.625rem/1.5 var(--scripture); }
-.history-page .compare .passage .version { font-size: 1rem; letter-spacing: 0; font-weight: 400; margin-top: 1rem; color: #4b3e30; }
+.history-page .compare .passage .version { font-size: 1rem; letter-spacing: 0; font-weight: 400; margin-top: 1rem; color: #292723; }
 .compare-cta, .translation { margin-top: 1.25rem; }
 .history-page .caution, .timeline-note, section.compare .commentary {
   font: 400 1.125rem/1.65 var(--sans);
@@ -242,6 +243,7 @@
   color: var(--foreground);
 }
 .sources .caution { background: var(--surface); }
+.caution--spaced, .timeline-note--spaced { margin-top: 22px; }
 
 @media (max-width: 1180px) {
   .intro, .section-rule, .section, .map-band, .visual-inner, .compare-inner, .sources-inner { width: calc(100% - 64px); }
@@ -290,4 +292,77 @@
   .timeline-lane { padding: 0.875rem; }
   .history-page .history-grid .history-fold > summary { padding: 1rem; }
   .passage-switch button { width: 100%; }
+}
+
+/* The guide uses tapa patterns as its editorial furniture: a carved cover,
+   continuous section rules, and low-opacity stamps away from the reading line. */
+.guide-cover {
+  background-image: linear-gradient(#49382E, #49382E);
+}
+.guide-cover::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 13px;
+  background: url("motifs/band-triangles-linen.png") left center / auto 13px repeat-x;
+  opacity: 0.44;
+  pointer-events: none;
+}
+.guide-intro { position: relative; z-index: 1; }
+.history-page .section-rule {
+  min-height: 30px;
+  margin-block: 1.4rem;
+  padding: 0;
+  gap: 10px;
+}
+.history-page .section-rule::before,
+.history-page .section-rule::after {
+  height: 14px;
+  opacity: 0.38;
+  background: url("motifs/b19-triangle-band.svg") center / auto 14px repeat-x;
+}
+.history-page .section-rule::before { transform: scaleX(-1); }
+.history-page main > section:not(.guide-cover) { position: relative; }
+.history-page main > section:not(.guide-cover)::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  right: max(3vw, 18px);
+  width: clamp(92px, 13vw, 176px);
+  aspect-ratio: 1;
+  background: url("motifs/a01-rosette.svg") center / contain no-repeat;
+  opacity: 0.055;
+  pointer-events: none;
+}
+.history-page main > .section:nth-of-type(even)::after {
+  background-image: url("motifs/a03-frond-column.svg");
+  width: clamp(66px, 8vw, 112px);
+  opacity: 0.045;
+}
+.history-page section.compare::after {
+  background-image: url("motifs/starburst-linen.png");
+  opacity: 0.13;
+}
+.history-page .section-head {
+  position: relative;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--tp-ink) 22%, transparent);
+}
+.history-page .section-head::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: min(32%, 250px);
+  height: 5px;
+  background: url("motifs/b19-triangle-band.svg") left center / auto 5px repeat-x;
+  opacity: 0.6;
+}
+@media (max-width: 800px) {
+  .guide-cover::before {
+    background-position: -12rem 145%, right -42px bottom 8px;
+    background-size: 33rem auto, 190px auto;
+  }
+  .history-page main > section:not(.guide-cover)::after { top: auto; bottom: 1rem; right: 0.5rem; }
 }

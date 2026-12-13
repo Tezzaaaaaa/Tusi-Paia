@@ -14,15 +14,15 @@ html[data-size="2"] { font-size: 115%; }
 html[data-size="3"] { font-size: 132%; }
 
 .home-page, .reader-page, .history-page {
-  --background: #fcf9f2;
-  --surface: #fffdf8;
-  --card: var(--surface);
-  --wash: #f4ecdd;
-  --rule: #dcd0ba;
-  --edge: #877864;
-  --link: #974326;
-  --primary-foreground: #fff;
-  --muted-foreground: #584a3b;
+  --background: var(--tp-background);
+  --surface: var(--tp-surface);
+  --card: var(--tp-surface);
+  --wash: var(--tp-background);
+  --rule: var(--tp-taupe);
+  --edge: var(--tp-taupe);
+  --link: var(--tp-espresso);
+  --primary-foreground: var(--tp-surface);
+  --muted-foreground: var(--tp-espresso);
   --radius-lg: 0.875rem;
   --radius-md: 0.5625rem;
   background: var(--background);
@@ -79,23 +79,23 @@ html[data-size="3"] { font-size: 132%; }
 .tp-button .icon { width: 1.2em; height: 1.2em; }
 .tp-button:hover { background: var(--wash); border-color: currentColor; }
 .tp-button.primary {
-  background: var(--tp-terracotta);
-  color: #fff;
-  border-color: var(--tp-terracotta);
+  background: var(--tp-espresso);
+  color: var(--tp-surface);
+  border-color: var(--tp-espresso);
 }
-.tp-button.primary:hover { background: #873d26; border-color: #873d26; }
+.tp-button.primary:hover { background: var(--tp-ink); border-color: var(--tp-ink); }
 
 /* Keep focus visible on light paper, coloured bands and dark surfaces alike. */
 :is(.home-page, .reader-page, .history-page) :focus-visible {
-  outline: 3px solid #174d73;
+  outline: 3px solid #49382E;
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px white;
+  box-shadow: 0 0 0 3px #F5EFE5;
 }
 
 /* Official siapō rule, always at the original aspect ratio. */
 .tp-band {
   height: 16px;
-  background: var(--tp-linen);
+  background: var(--tp-surface);
 }
 .tp-band::after {
   content: "";
@@ -106,7 +106,7 @@ html[data-size="3"] { font-size: 132%; }
 }
 
 .tp-footer { padding: 44px 0 20px; font: 400 1.0625rem/1.55 var(--sans); }
-.tp-footer .tp-brand { color: var(--tp-linen); text-decoration: none; font-size: 1.625rem; }
+.tp-footer .tp-brand { color: var(--tp-surface); text-decoration: none; font-size: 1.625rem; }
 .tp-footer .tp-brand img { width: 52px; height: 52px; object-fit: contain; }
 .tp-footer nav, .tp-footer-row {
   display: flex;
@@ -118,8 +118,8 @@ html[data-size="3"] { font-size: 132%; }
 .tp-footer-row + .tp-footer-row {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid #695b4e;
-  color: var(--tp-sand);
+  border-top: 1px solid #BBA58C;
+  color: var(--tp-taupe);
   font-size: 1rem;
 }
 .tp-footer a {
@@ -147,3 +147,24 @@ html[data-size="3"] { font-size: 132%; }
 @media (max-width: 480px) {
   .tp-wrap { width: calc(100% - 32px); }
 }
+
+/* Heritage patterning belongs to the public landing and history pages, never
+   to the focused Scripture-reading surface. */
+.home-page .tp-header::after,
+.history-page .tp-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 7px;
+  background: url("motifs/band-triangles.png") center / auto 7px repeat-x;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.home-page .tp-footer::before,
+.history-page .tp-footer::before {
+  opacity: 0.32;
+}
+
+/* Keep the Bible reader clear of the shared decorative footer frieze. */
+.reader-page .tp-footer::before { display: none; }

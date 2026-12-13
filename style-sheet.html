@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EFE6D4">
+<meta name="theme-color" content="#F5EFE5">
 <title>Tusi Paʻia — Style Sheet</title>
 <meta name="description" content="The Tusi Paʻia style sheet: typographic scale, colour tokens, component anatomy and voice, rendered live from the site's own stylesheets.">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -19,7 +19,7 @@
      beyond a wrapper so the swatch plates sit tidy on the sheet. */
   .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
   .sheet-page .type-row .sample + .sample { border-top: 0; }
-  .scale-table td { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.06em; color: #5C5145; }
+  .scale-table td { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.06em; color: #49382E; }
   .scale-table td.spec { font-family: var(--serif); color: var(--tp-ink); font-size: 1rem; letter-spacing: 0; }
   .demo-row .tag,
   .demo-row .n {
@@ -30,10 +30,10 @@
     font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
   }
   .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 0; }
-  .token { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--tp-ink) 28%, transparent); background: var(--tp-linen); }
+  .token { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--tp-ink) 28%, transparent); background: var(--tp-surface); }
   .token i { width: 16px; height: 16px; flex: none; border: 1px solid var(--tp-ink); }
   .token code { font-family: var(--sans); font-size: 0.75rem; }
-  .token span { font-family: var(--sans); font-size: 0.5938rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5C5145; margin-left: auto; }
+  .token span { font-family: var(--sans); font-size: 0.5938rem; letter-spacing: 0.12em; text-transform: uppercase; color: #49382E; margin-left: auto; }
 </style>
 </head>
 <body class="sheet-page">
@@ -139,28 +139,28 @@
         <div>
           <div class="plate-no">02</div>
           <h2>Colour &amp; tokens</h2>
-          <p class="note">The six primitives feed the shadcn semantic layer. Dark pages restate the primitives on <code>body.night-reader</code>, so the same tokens resolve without a second stylesheet.</p>
+          <p class="note">The six supplied palette colours feed the shadcn semantic layer. Dark pages restate the primitives on <code>body.night-reader</code>, so the same tokens resolve without a second stylesheet.</p>
         </div>
       </header>
 
       <div class="swatch-grid">
-        <div class="swatch"><div class="chip" style="background:#241D17"></div><div class="body"><b>Ink</b><code>--tp-ink · #241D17</code><p>foreground · border · dark ground</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#A84F33"></div><div class="body"><b>Terracotta</b><code>--tp-terracotta · #A84F33</code><p>primary · ring · labels</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#5B6C3C"></div><div class="body"><b>Olive</b><code>--tp-olive · #5B6C3C</code><p>editorial ground · selected controls</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#F4B36A"></div><div class="body"><b>Apricot</b><code>--tp-apricot · #F4B36A</code><p>large accents only</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#EFE6D4"></div><div class="body"><b>Linen</b><code>--tp-linen · #EFE6D4</code><p>background · primary-foreground</p></div></div>
-        <div class="swatch"><div class="chip" style="background:#D8CDB6"></div><div class="body"><b>Sand</b><code>--tp-sand · #D8CDB6</code><p>secondary · accent · hover</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#E7D8C5"></div><div class="body"><b>Warm Sandstone</b><code>--tp-background · #E7D8C5</code><p>default website background</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#F5EFE5"></div><div class="body"><b>Natural Limestone</b><code>--tp-surface · #F5EFE5</code><p>reading surfaces · cards</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#BBA58C"></div><div class="body"><b>Weathered Taupe</b><code>--tp-taupe · #BBA58C</code><p>secondary details · borders</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#49382E"></div><div class="body"><b>Dark Espresso</b><code>--tp-espresso · #49382E</code><p>navigation · primary buttons</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#292723"></div><div class="body"><b>Charcoal Brown</b><code>--tp-ink · #292723</code><p>main typography</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#A66F55"></div><div class="body"><b>Muted Terracotta</b><code>--tp-terracotta · #A66F55</code><p>subtle brand accent</p></div></div>
       </div>
 
       <div class="tokens" style="margin-top:22px">
-        <div class="token"><i style="background:#EFE6D4"></i><code>--background</code><span>linen</span></div>
-        <div class="token"><i style="background:#241D17"></i><code>--foreground</code><span>ink</span></div>
-        <div class="token"><i style="background:#A84F33"></i><code>--primary</code><span>terracotta</span></div>
-        <div class="token"><i style="background:#D8CDB6"></i><code>--secondary</code><span>sand</span></div>
-        <div class="token"><i style="background:#EFE6D4"></i><code>--card</code><span>linen</span></div>
-        <div class="token"><i style="background:#241D17"></i><code>--border</code><span>ink</span></div>
-        <div class="token"><i style="background:#A84F33"></i><code>--ring</code><span>terracotta</span></div>
-        <div class="token"><i style="background:#5C5145"></i><code>--muted-foreground</code><span>#5C5145</span></div>
+        <div class="token"><i style="background:#E7D8C5"></i><code>--background</code><span>sandstone</span></div>
+        <div class="token"><i style="background:#292723"></i><code>--foreground</code><span>charcoal</span></div>
+        <div class="token"><i style="background:#49382E"></i><code>--primary</code><span>espresso</span></div>
+        <div class="token"><i style="background:#BBA58C"></i><code>--secondary</code><span>taupe</span></div>
+        <div class="token"><i style="background:#F5EFE5"></i><code>--card</code><span>limestone</span></div>
+        <div class="token"><i style="background:#BBA58C"></i><code>--border</code><span>taupe</span></div>
+        <div class="token"><i style="background:#A66F55"></i><code>--ring</code><span>terracotta</span></div>
+        <div class="token"><i style="background:#49382E"></i><code>--muted-foreground</code><span>espresso</span></div>
       </div>
     </section>
 
@@ -180,7 +180,7 @@
           <button class="btn" type="button" style="min-height:2.75rem;padding:0.75rem 1.25rem">Outline</button>
           <button class="btn btn-secondary" type="button">Secondary</button>
           <button class="btn dark" type="button">Dark</button>
-          <button class="btn ghost" type="button" style="background:#5B6C3C">Ghost on olive</button>
+          <button class="btn ghost" type="button" style="background:#49382E">Ghost on espresso</button>
         </div>
         <div class="demo-row">
           <span class="tag">1887</span>
@@ -202,14 +202,14 @@
 
       <div class="lockup-grid" style="margin-top:22px">
         <div class="card" style="padding:22px">
-          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:#8F4229">01 / The reader</div>
+          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:#49382E">01 / The reader</div>
           <h3 style="margin:10px 0 8px;font-size:1.375rem">Read the Word</h3>
-          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#5C5145">Read every chapter in parallel English and Gagana Sāmoa, or focus on a single language with verse search and notes.</p>
+          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#49382E">Read every chapter in parallel English and Gagana Sāmoa, or focus on a single language with verse search and notes.</p>
         </div>
-        <div class="card" style="padding:22px;background:var(--tp-ink);color:var(--tp-linen);border-color:var(--tp-ink)">
-          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--tp-apricot)">02 / Night reader</div>
-          <h3 style="margin:10px 0 8px;font-size:1.375rem;color:var(--tp-linen)">Ink ground</h3>
-          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#D8CDB6">The reader's night mode restates the primitives on <code style="font-family:var(--sans);font-size:0.8125rem">body.night-reader</code>. Scripture stays linen on ink.</p>
+        <div class="card" style="padding:22px;background:var(--tp-ink);color:var(--tp-surface);border-color:var(--tp-ink)">
+          <div class="card-label" style="font-family:var(--sans);font-size:0.625rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--tp-surface)">02 / Night reader</div>
+          <h3 style="margin:10px 0 8px;font-size:1.375rem;color:var(--tp-surface)">Ink ground</h3>
+          <p style="margin:0;font-size:0.9375rem;line-height:1.7;color:#BBA58C">The reader's night mode restates the primitives on <code style="font-family:var(--sans);font-size:0.8125rem">body.night-reader</code>. Scripture uses Natural Limestone on Charcoal Brown.</p>
         </div>
       </div>
     </section>
@@ -225,7 +225,7 @@
       </header>
 
       <div class="plate plate--linen">
-        <div class="reader" data-reading="both" style="min-height:0;padding:0;--reading:1.5rem;--rule:var(--tp-sand);--link:#974326">
+        <div class="reader" data-reading="both" style="min-height:0;padding:0;--reading:1.5rem;--rule:var(--tp-taupe);--link:#49382E">
           <div class="reading-column">
             <div class="verses">
               <div class="verse">
