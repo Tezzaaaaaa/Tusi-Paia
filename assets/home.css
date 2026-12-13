@@ -29,21 +29,31 @@
 }
 
 .greeting {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 0.85em;
+  width: fit-content;
   color: var(--link);
   font: 600 0.9375rem/1.5 var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin: 0 0 1.1rem;
 }
-.greeting::after {
+.greeting::before {
   content: "";
-  height: 1px;
-  width: 54px;
-  background: currentColor;
-  opacity: 0.65;
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: calc(100% + clamp(0.75rem, 2vw, 1.5rem));
+  width: clamp(4.5rem, 6vw, 5.5rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: url("motifs/compass-rosette.png") center / contain no-repeat;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 .welcome h1 {
   margin: 0;
@@ -218,7 +228,7 @@ html[lang="sm"] .pathway [lang="sm"] {
   .lagoon { object-position: 69% 70%; }
   .welcome::before { background: linear-gradient(rgb(var(--paper-rgb)), rgba(var(--paper-rgb), 0.91) 8%, transparent 45%); }
   .greeting { font-size: 0.875rem; margin-bottom: 0.85rem; }
-  .greeting img { width: 23px; height: 23px; }
+  .greeting::before { width: 4.5rem; }
   .welcome h1 { font-size: clamp(3rem, 11.5vw, 4rem); }
   .welcome-lead { font-size: 1.1875rem; margin-top: 1rem; max-width: 25rem; text-wrap: pretty; }
   .welcome-actions { margin-top: 1.25rem; gap: 10px; }
@@ -238,8 +248,8 @@ html[lang="sm"] .pathway [lang="sm"] {
   .pathway-copy { font-size: 1.125rem; }
 }
 
-/* Motif language: a quiet tapa frieze on the welcome cover, small stamps on
-   exploration cards, and woven rules to carry the identity down the page. */
+/* Motif language: a quiet tapa frieze, a translucent greeting watermark,
+   distinct marks on the text side of each card, and woven section rules. */
 .welcome > .tp-wrap { position: relative; z-index: 1; }
 .welcome::after {
   content: "";
@@ -261,10 +271,16 @@ html[lang="sm"] .pathway [lang="sm"] {
   right: 9px;
   top: 50%;
   transform: translateY(-50%);
-  background: url("motifs/a01-rosette.svg") center / contain no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   opacity: 0.075;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
+.pathway:nth-child(1)::after { background-image: url("motifs/a10-lattice-column.svg"); }
+.pathway:nth-child(2)::after { background-image: url("motifs/a22-starburst-panel.svg"); }
+.pathway:nth-child(3)::after { background-image: url("motifs/a03-frond-column.svg"); }
 .pathway-copy, .pathway > .icon { position: relative; z-index: 1; }
 .pathway > img { opacity: 0.72; }
 .daily {
