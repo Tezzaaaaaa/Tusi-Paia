@@ -290,7 +290,7 @@ header.top > .in {
 .brand small {
   display: block;
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -673,7 +673,7 @@ footer b {
 }
 
 :where(button:disabled, button[disabled], .btn[aria-disabled="true"]) {
-  opacity: 0.42;
+  opacity: 0.6;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -927,7 +927,7 @@ footer b {
   background: var(--sand);
   padding: 0.1875rem 0.625rem;
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.4;
@@ -1190,7 +1190,7 @@ section.compare .commentary strong {
 .history-fold .fold-hint,
 .history-fold-card .fold-hint {
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tp-espresso);
@@ -1855,7 +1855,7 @@ body.night-reader .results .hit mark {
   border-radius: var(--radius-pill);
   background: var(--tp-espresso);
   color: var(--tp-surface);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0;
 }
 
@@ -1932,7 +1932,7 @@ body.night-reader .results .hit mark {
 .verse-action {
   min-height: 1.75rem;
   padding: 0.25rem 0.5625rem;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
 }
 
@@ -1950,7 +1950,7 @@ body.night-reader .results .hit mark {
 
 .verse-note-preview strong {
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1989,7 +1989,7 @@ body.night-reader .results .hit mark {
   .reader-nav-cta,
   .header-settings > summary {
     padding: 0.45rem 0.625rem;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.08em;
   }
   .study-actions > * {

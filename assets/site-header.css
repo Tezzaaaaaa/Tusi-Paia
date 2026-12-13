@@ -39,7 +39,7 @@
 .tp-brand small {
   display: block;
   margin-top: 0.45rem;
-  font: 600 0.6875rem/1 var(--sans);
+  font: 600 0.75rem/1 var(--sans);
   text-transform: uppercase;
   letter-spacing: 0.19em;
 }
@@ -66,9 +66,11 @@
 .nav-short { display: none; }
 .tp-nav .icon { width: 1.1em; height: 1.1em; }
 .tp-nav a:not(:last-child) .icon { display: none; }
-.tp-nav a { color: var(--tp-espresso); }
-.tp-nav a[aria-current], .tp-nav a:hover { color: var(--tp-espresso); }
-.tp-access .tp-language { color: var(--tp-espresso); }
+/* The header ground follows --surface, which the reader restates to Espresso
+   in night mode. Follow --link so the nav and language stay legible on both. */
+.tp-nav a { color: var(--link, var(--tp-espresso)); }
+.tp-nav a[aria-current], .tp-nav a:hover { color: var(--link, var(--tp-espresso)); }
+.tp-access .tp-language { color: var(--link, var(--tp-espresso)); }
 .tp-nav a[aria-current]::after,
 .tp-nav a:hover::after {
   content: "";
@@ -150,7 +152,7 @@ html[data-size] .tp-header { container: header / inline-size; }
   .tp-nav { gap: 1.3vw; }
   .tp-brand { font-size: 1.625rem; gap: 9px; }
   .tp-brand img { width: 54px; height: 54px; }
-  .tp-brand small { font-size: 0.625rem; }
+  .tp-brand small { font-size: 0.6875rem; }
   .tp-access { gap: 6px; }
   .tp-access .tp-language { padding-inline: 10px; }
 }
