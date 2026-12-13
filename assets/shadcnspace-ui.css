@@ -10,13 +10,14 @@
      Muted Terracotta   #A66F55  Subtle brand accent
 
      Typography (3 revival cuts + the scripture reading face):
-       --display        'Tusi Paia Revival Display' 600/700 — wordmark, chapter
-                        titles, headings (condensed book cut, upright)
-       --serif          'Tusi Paia Revival' 400 — interface prose, notes, UI copy
+       --display        'Tusi Paia Revival Display' 600/700 — chapter titles
+                        and headings (condensed book cut, upright)
+       --serif          'Tusi Paia Revival' 400 — the wordmark and the prose of
+                        the brand board / style sheet reference pages
        --scripture      'EB Garamond' 400/500/700 + italic — all Scripture,
                         verse text, footnotes and references, both languages
-       --sans           'Tusi Paia Label' 400/600 — spaced caps labels (+0.2em),
-                        nav & controls
+       --sans           'Tusi Paia Label' 400/600 — interface prose in sentence
+                        case, spaced caps labels (+0.2em), nav & controls
 
    Component anatomy, tokens, radii and states follow shadcn/ui.
    Static CSS only — no framework, no runtime.

@@ -617,6 +617,17 @@
   font-size: 0.8125rem;
 }
 
+/* The tracked headers and 14px cell padding are what give the table its
+   324px min-content width; ease both before 320px so no board scrolls
+   sideways. Body text stays at or above the 11px floor. */
+@media (max-width: 420px) {
+  .asset-table { font-size: 0.8125rem; }
+  .asset-table th,
+  .asset-table td { padding: 8px 6px; }
+  .asset-table th { letter-spacing: 0.08em; }
+  .asset-table code { overflow-wrap: anywhere; }
+}
+
 /* ---------- Footer ---------- */
 /* shadcnspace-ui.css paints every `footer` Espresso with Linen type; the
    board keeps its own light ground here so the ink rule and espresso copy

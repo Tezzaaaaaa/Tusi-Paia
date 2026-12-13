@@ -8,9 +8,10 @@
                                  are the identity, so headings are set upright
                                  rather than italic.
      Tusi Paia Revival          — the text cut: same design at normal width,
-                                 for scripture, body copy and interface text.
-     Tusi Paia Label            — the spaced capital label face (Jost), set
-                                 wide (+0.2em) for eyebrows, nav and controls.
+                                 for the wordmark and reference-page prose.
+     Tusi Paia Label            — the interface cut (Jost): sentence-case body
+                                 copy and controls, plus spaced capitals
+                                 (+0.2em) for eyebrows and labels.
 
    All three are SIL Open Font License 1.1 (see OFL.txt). Latin-ext subsets are
    included so Samoan macrons (ā ē ī ō ū) render correctly, and the label face
