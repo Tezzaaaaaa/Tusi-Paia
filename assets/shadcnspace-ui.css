@@ -10,13 +10,14 @@
      Muted Terracotta   #A66F55  Subtle brand accent
 
      Typography (3 revival cuts + the scripture reading face):
-       --display        'Tusi Paia Revival Display' 600/700 — wordmark, chapter
-                        titles, headings (condensed book cut, upright)
-       --serif          'Tusi Paia Revival' 400 — interface prose, notes, UI copy
+       --display        'Tusi Paia Revival Display' 600/700 — chapter titles
+                        and headings (condensed book cut, upright)
+       --serif          'Tusi Paia Revival' 400 — the wordmark and the prose of
+                        the brand board / style sheet reference pages
        --scripture      'EB Garamond' 400/500/700 + italic — all Scripture,
                         verse text, footnotes and references, both languages
-       --sans           'Tusi Paia Label' 400/600 — spaced caps labels (+0.2em),
-                        nav & controls
+       --sans           'Tusi Paia Label' 400/600 — interface prose in sentence
+                        case, spaced caps labels (+0.2em), nav & controls
 
    Component anatomy, tokens, radii and states follow shadcn/ui.
    Static CSS only — no framework, no runtime.
@@ -290,7 +291,7 @@ header.top > .in {
 .brand small {
   display: block;
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -673,7 +674,7 @@ footer b {
 }
 
 :where(button:disabled, button[disabled], .btn[aria-disabled="true"]) {
-  opacity: 0.42;
+  opacity: 0.6;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -927,7 +928,7 @@ footer b {
   background: var(--sand);
   padding: 0.1875rem 0.625rem;
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.4;
@@ -1190,7 +1191,7 @@ section.compare .commentary strong {
 .history-fold .fold-hint,
 .history-fold-card .fold-hint {
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tp-espresso);
@@ -1855,7 +1856,7 @@ body.night-reader .results .hit mark {
   border-radius: var(--radius-pill);
   background: var(--tp-espresso);
   color: var(--tp-surface);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0;
 }
 
@@ -1932,7 +1933,7 @@ body.night-reader .results .hit mark {
 .verse-action {
   min-height: 1.75rem;
   padding: 0.25rem 0.5625rem;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
 }
 
@@ -1950,7 +1951,7 @@ body.night-reader .results .hit mark {
 
 .verse-note-preview strong {
   font-family: var(--sans);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1989,7 +1990,7 @@ body.night-reader .results .hit mark {
   .reader-nav-cta,
   .header-settings > summary {
     padding: 0.45rem 0.625rem;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.08em;
   }
   .study-actions > * {

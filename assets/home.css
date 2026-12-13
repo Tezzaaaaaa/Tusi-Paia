@@ -23,9 +23,10 @@
   content: "";
   width: 100%;
   background: linear-gradient(90deg,
-    rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.97) 29%,
-    rgba(var(--paper-rgb), 0.83) 37%, rgba(var(--paper-rgb), 0.26) 51%,
-    rgba(var(--paper-rgb), 0) 63%);
+    rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.97) 31%,
+    rgba(var(--paper-rgb), 0.93) 44%, rgba(var(--paper-rgb), 0.78) 56%,
+    rgba(var(--paper-rgb), 0.5) 67%, rgba(var(--paper-rgb), 0.2) 76%,
+    rgba(var(--paper-rgb), 0) 86%);
 }
 
 .greeting {
@@ -62,7 +63,9 @@
 }
 .welcome h1 em {
   display: block;
-  color: var(--tp-terracotta);
+  /* Deepened from the Muted Terracotta swatch so this display line clears
+     3:1 on Warm Sandstone; #A66F55 itself stays the palette value. */
+  color: color-mix(in srgb, var(--tp-terracotta) 88%, var(--tp-ink));
   font-style: normal;
   font-weight: 400;
 }
@@ -211,13 +214,13 @@ html[lang="sm"] .pathway [lang="sm"] {
 .help summary:hover { color: var(--link); }
 
 @media (max-width: 1100px) {
-  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.93) 37%, transparent 70%); }
+  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 22%, rgba(var(--paper-rgb), 0.95) 40%, rgba(var(--paper-rgb), 0.8) 58%, rgba(var(--paper-rgb), 0.45) 72%, transparent 88%); }
   .pathway { padding: 18px; }
   .pathway img { bottom: 4%; right: 0; width: 44%; }
 }
 @media (max-width: 920px) {
   .welcome-lead { max-width: 49vw; }
-  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 19%, rgba(var(--paper-rgb), 0.9) 43%, transparent 72%); }
+  .welcome::before { background: linear-gradient(90deg, rgb(var(--paper-rgb)) 22%, rgba(var(--paper-rgb), 0.95) 42%, rgba(var(--paper-rgb), 0.82) 60%, rgba(var(--paper-rgb), 0.5) 74%, transparent 90%); }
   .welcome-actions .tp-button { padding-inline: 0.9em; }
   .pathway { justify-content: flex-start; min-height: 11rem; }
   .pathway img { width: 58%; bottom: 1%; right: 1%; }
@@ -250,7 +253,20 @@ html[lang="sm"] .pathway [lang="sm"] {
 
 /* Motif language: a quiet tapa frieze, a translucent greeting watermark,
    distinct marks on the text side of each card, and woven section rules. */
-.welcome > .tp-wrap { position: relative; z-index: 1; }
+.welcome > .tp-wrap {
+  position: relative;
+  z-index: 1;
+  /* A quiet paper glow under the centred hero copy: invisible where the
+     margin is already solid, opaque behind the title and lead so the
+     photograph never competes with the words. */
+  background: radial-gradient(ellipse 30% 45% at 50% 48%,
+    rgb(var(--paper-rgb)) 0%,
+    rgb(var(--paper-rgb)) 52%,
+    rgba(var(--paper-rgb), 0.9) 66%,
+    rgba(var(--paper-rgb), 0.55) 80%,
+    rgba(var(--paper-rgb), 0.2) 92%,
+    rgba(var(--paper-rgb), 0) 100%);
+}
 .welcome::after {
   content: "";
   position: absolute;
