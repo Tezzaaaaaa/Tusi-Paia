@@ -40,6 +40,7 @@
   color: inherit;
 }
 .guide-title h1 em { display: block; font-style: normal; font-weight: 400; color: var(--tp-surface); }
+.guide-cover .kicker { color: var(--tp-surface); }
 .guide-title p { font-size: 1.375rem; max-width: 38ch; line-height: 1.5; }
 .guide-title .tp-button { margin-top: 0.5rem; border: none; min-height: 56px; padding-inline: 1.375em; }
 .guide-title .guide-kicker, .history-page .kicker {
@@ -196,7 +197,7 @@
 .map-info strong { color: var(--link); text-decoration: underline; }
 .history-page .map-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .history-page .map-links a { min-height: 48px; border: 1px solid var(--edge); background: var(--surface); border-radius: var(--radius-md); }
-.history-page .map-links a:hover { background: var(--tp-ink); }
+.history-page .map-links a:hover { background: var(--tp-ink); color: var(--tp-surface); border-color: var(--tp-ink); }
 .visual { padding-top: var(--section-gap); }
 
 /* Bilingual comparison and translation essays */

@@ -15,8 +15,10 @@
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
+  color: var(--tp-ink);
   font: 400 1.1875rem/1.5 var(--sans);
 }
+body.night-reader .reader { color: var(--tp-surface); }
 .reader-page .reader:focus { outline: none; box-shadow: none; }
 .reader button { cursor: pointer; overflow-wrap: normal; }
 .reader h1 { margin: 0; font-size: clamp(2.25rem, 3.8vw, 3.25rem); line-height: 1.15; }
