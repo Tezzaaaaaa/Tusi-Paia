@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v43";
+const CACHE = "tusi-paia-v44";
 const CORE = [
   "./",
   "./bible.html",
@@ -8,15 +8,10 @@ const CORE = [
   "./history.html",
   "./design-board.html",
   "./style-sheet.html",
-  "./assets/shadcnspace-ui.css",
-  "./assets/home.css",
-  "./assets/site-header.css",
-  "./assets/page-polish.css",
-  "./assets/identity.css",
+  "./assets/tusi-paia.css",
   "./assets/site-header.js",
   "./assets/home.js",
   "./assets/reader.js",
-  "./assets/reader.css",
   "./assets/brand/tusi-paia-official-logo.png",
   "./assets/brand/tusi-paia-logo-linen.png",
   "./assets/motifs/a01-rosette.svg",
@@ -27,7 +22,6 @@ const CORE = [
   "./assets/motifs/b19-triangle-band.svg",
   "./assets/motifs/b20-woven-lattice.svg",
   "./assets/motifs/starburst-linen.png",
-  "./assets/history.css",
   "./assets/home/lagoon.webp",
   "./assets/home/scroll.webp",
   "./assets/home/bible.webp",
@@ -35,7 +29,6 @@ const CORE = [
   "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
-  "./assets/fonts/fonts.css",
   "./assets/fonts/tp-display-latin-400-normal.woff2",
   "./assets/fonts/tp-display-latin-ext-400-normal.woff2",
   "./assets/fonts/tp-display-latin-600-normal.woff2",

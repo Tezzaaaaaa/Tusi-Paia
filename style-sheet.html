@@ -8,12 +8,6 @@
 <meta name="description" content="The Tusi Paʻia style sheet: typographic scale, colour tokens, component anatomy and voice, rendered live from the site's own stylesheets.">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-180.png">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/shadcnspace-ui.css">
-<link rel="stylesheet" href="assets/site-header.css">
-<link rel="stylesheet" href="assets/page-polish.css">
-<link rel="stylesheet" href="assets/reader.css">
-<link rel="stylesheet" href="assets/identity.css">
 <style>
   /* Live component demos — the same tokens the site uses, no local overrides
      beyond a wrapper so the swatch plates sit tidy on the sheet. */
@@ -35,6 +29,7 @@
   .token code { font-family: var(--sans); font-size: 0.75rem; }
   .token span { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: #49382E; margin-left: auto; }
 </style>
+  <link rel="stylesheet" href="assets/tusi-paia.css">
 </head>
 <body class="sheet-page">
 <a class="board-skip" href="#main">Skip to content</a>
@@ -58,11 +53,10 @@
       <div class="board-kicker">Implementation · edition 2.0</div>
       <h1>A style sheet you can<br><em>read the site from.</em></h1>
       <p class="lede">
-        This page loads the production stylesheets — <code>fonts.css</code>,
-        <code>shadcnspace-ui.css</code>, <code>site-header.css</code>,
-        <code>page-polish.css</code> and <code>reader.css</code>
-        — and demonstrates the live token layer. Every specimen below is set in the real
-        font files, at the real sizes, on the real grounds. If it works here it works on the site.
+        This page and every live route use the single official design source,
+        <code>assets/tusi-paia.css</code>, which contains the complete shadcnspace
+        token and component system. Every specimen below uses the real fonts, sizes,
+        and surfaces from that shared source.
       </p>
       <div class="board-meta">
         <span>Layer <b>shadcn/ui anatomy · brand tokens</b></span>
@@ -202,7 +196,7 @@
           </div>
         </div>
       </div>
-      <div class="plate-caption"><span>Live components</span><span>shadcnspace-ui.css · page-polish.css</span></div>
+      <div class="plate-caption"><span>Live components</span><span>assets/tusi-paia.css</span></div>
 
       <div class="lockup-grid" style="margin-top:22px">
         <div class="card" style="padding:22px">
@@ -241,7 +235,7 @@
           </div>
         </div>
       </div>
-      <div class="plate-caption"><span>Kenese 1:1 / Genesis 1:1</span><span>bible.html · reader.css</span></div>
+      <div class="plate-caption"><span>Kenese 1:1 / Genesis 1:1</span><span>bible.html · assets/tusi-paia.css</span></div>
 
       <ul class="rule-list" style="margin-top:26px">
         <li><b>Measure</b><p>Left-aligned text with natural word spacing. The two columns share up to 1160&nbsp;px. A single translation uses up to 50rem.</p></li>
