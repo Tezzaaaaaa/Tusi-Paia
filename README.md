@@ -170,9 +170,9 @@ The palette maintains strong text contrast on its primary pairings: Charcoal Bro
 
 
 
-`assets/shadcnspace-ui.css` carries the interface system. It is shadcn/ui's anatomy and tokens — `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--accent`, `--input`, `--ring`, a stepped radius scale, elevation, and one focus ring — applied across button variants (default, outline, secondary, ghost, dark, icon), card, badge, input, tabs, list rows, alerts and separators.
+`assets/tusi-paia.css` is the sole official design source for Tusi Paʻia. It contains the shared shadcnspace semantic tokens and components, typography and font-face declarations, common navigation, and the page-specific home, Bible reader, history, and design-reference styles. All HTML pages load this single stylesheet. Do not introduce parallel stylesheets; make design changes in `assets/tusi-paia.css`.
 
-`assets/site-header.css`, `assets/site-header.js` and `assets/page-polish.css` share navigation, language and text sizing across the public pages. The site uses the supplied emblem and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text for interface copy, navigation and controls. The homepage illustrations in `assets/home/` are decorative, not archival images.
+The design system uses the supplied emblem and motifs, Revival Display for headings, EB Garamond for Scripture, and larger, sentence-case Label text for interface copy, navigation and controls. The homepage illustrations in `assets/home/` are decorative, not archival images. `assets/site-header.js` remains responsible for navigation behavior and text sizing; it is JavaScript, not a design source.
 
 The reader uses the device’s light or dark preference initially. Its night mode button saves an override for the reader only. The guide and home page use light surfaces.
 
