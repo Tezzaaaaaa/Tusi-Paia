@@ -4694,3 +4694,271 @@ html[lang="en"] .book-choice span[lang="en"], html[lang="sm"] .book-choice span[
   .mark-grid { grid-template-columns: 1fr; }
   .board-masthead h1 { font-size: clamp(2.25rem, 11vw, 3.25rem); }
 }
+
+/* ========================================================================
+   OFFICIAL DESIGN: Style Guide v2
+   Tokens and component treatment adapted from the supplied Tusi Paʻia guide.
+   Keep this block as the authoritative final layer; all pages share this file.
+   The app is static and self-hosted, so its approved revival fonts are used
+   instead of remote Google Fonts or font files that were not supplied.
+   ======================================================================== */
+:root {
+  color-scheme: light;
+  --background: #F8F3E6;
+  --foreground: #2E2A26;
+  --card: #FCF9F1;
+  --card-foreground: #2E2A26;
+  --popover: #FCF9F1;
+  --popover-foreground: #2E2A26;
+  --muted: #EFE8D6;
+  --muted-foreground: #6B635A;
+  --border: #E2D9C4;
+  --input: #E2D9C4;
+  --primary: #8B1E2D;
+  --primary-foreground: #FCF9F1;
+  --secondary: #2E2A26;
+  --secondary-foreground: #F8F3E6;
+  --accent: #EFE8D6;
+  --accent-foreground: #2E2A26;
+  --destructive: #B3261E;
+  --success: #4F7F5F;
+  --info: #1F6B7A;
+  --warning: #D4AF37;
+  --highlight: #D4AF37;
+  --highlight-soft: rgb(212 175 55 / 22%);
+  --ring: #8B1E2D;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgb(46 42 38 / 6%);
+  --shadow-md: 0 4px 12px rgb(46 42 38 / 8%);
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  --font-scripture: "EB Garamond", "Tusi Paia Revival", "Noto Serif", Georgia, serif;
+  --font-heading: "Tusi Paia Revival Display", "Tusi Paia Label", "Open Sans", sans-serif;
+  --font-ui: "Tusi Paia Label", "Open Sans", "Noto Sans", system-ui, sans-serif;
+  --font-intl: "Noto Sans", "Noto Serif", sans-serif;
+  --reader-size: 1.125rem;
+  --reader-leading: 1.8;
+  --reader-measure: 62ch;
+  /* Legacy component aliases resolve to the official v2 semantic palette. */
+  --tp-background: var(--background);
+  --tp-surface: var(--card);
+  --tp-taupe: var(--border);
+  --tp-espresso: var(--secondary);
+  --tp-ink: var(--foreground);
+  --tp-terracotta: var(--primary);
+  --surface: var(--card);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --edge: var(--border);
+  --link: var(--foreground);
+}
+:is(body.home-page, body.reader-page, body.history-page) {
+  --tp-background: var(--background);
+  --tp-surface: var(--card);
+  --tp-taupe: var(--border);
+  --tp-espresso: var(--secondary);
+  --tp-ink: var(--foreground);
+  --tp-terracotta: var(--primary);
+  --surface: var(--card);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --edge: var(--border);
+  --link: var(--foreground);
+}
+:where(body.night-reader, .dark) {
+  color-scheme: dark;
+  --background: #1C1917;
+  --foreground: #F1EBDD;
+  --card: #24201D;
+  --card-foreground: #F1EBDD;
+  --popover: #24201D;
+  --popover-foreground: #F1EBDD;
+  --muted: #2D2823;
+  --muted-foreground: #A89F92;
+  --border: #3A342E;
+  --input: #3A342E;
+  --primary: #C0485A;
+  --primary-foreground: #1C1917;
+  --secondary: #F1EBDD;
+  --secondary-foreground: #1C1917;
+  --accent: #2D2823;
+  --accent-foreground: #F1EBDD;
+  --ring: #C0485A;
+  --highlight-soft: rgb(212 175 55 / 18%);
+  --tp-background: var(--background);
+  --tp-surface: var(--card);
+  --tp-taupe: var(--border);
+  --tp-espresso: var(--secondary);
+  --tp-ink: var(--foreground);
+  --tp-terracotta: var(--primary);
+  --surface: var(--card);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --edge: var(--border);
+  --link: var(--foreground);
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+body.reader-page.night-reader {
+  --tp-background: var(--background);
+  --tp-surface: var(--card);
+  --tp-taupe: var(--border);
+  --tp-espresso: var(--secondary);
+  --tp-ink: var(--foreground);
+  --tp-terracotta: var(--primary);
+  --surface: var(--card);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --edge: var(--border);
+  --link: var(--foreground);
+}
+.sepia {
+  color-scheme: light;
+  --background: #EADDC0;
+  --foreground: #3A2F22;
+  --card: #F0E5CC;
+  --card-foreground: #3A2F22;
+  --popover: #F0E5CC;
+  --popover-foreground: #3A2F22;
+  --muted: #E0D1AE;
+  --muted-foreground: #6E5F48;
+  --border: #D3C29C;
+  --input: #D3C29C;
+  --primary: #8B1E2D;
+  --primary-foreground: #F0E5CC;
+  --secondary: #3A2F22;
+  --secondary-foreground: #F0E5CC;
+  --accent: #E0D1AE;
+  --accent-foreground: #3A2F22;
+  --ring: #8B1E2D;
+  --tp-background: var(--background);
+  --tp-surface: var(--card);
+  --tp-ink: var(--foreground);
+  --tp-espresso: var(--secondary);
+  --surface: var(--card);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --edge: var(--border);
+  --link: var(--foreground);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+}
+:is(h1,h2,h3,h4,.section-title,.card-title) {
+  color: var(--foreground);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* Quiet, flat surfaces: siapo remains a single slender divider, never a text backdrop. */
+.guide-cover { background: var(--background); color: var(--foreground); }
+.history-page .section-rule { min-height: 1px; height: 1px; margin-block: 2rem; background: var(--border); }
+.history-page .section-rule::before,.history-page .section-rule::after,
+.history-page main > section:not(.guide-cover)::after,.history-page .section-head::after { display: none !important; }
+:is(.home-page,.reader-page,.history-page) { --radius-lg: 12px; --radius-md: 8px; }
+.tp-header {
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.tp-header::after,.tp-footer::before,.guide-cover::before,.guide-cover::after,
+.welcome::before,.greeting::before,.pathway::before,.pathway::after,
+.home-page .pathway img { display: none !important; }
+.welcome { background: var(--background); }
+.welcome .lagoon { display: none; }
+.welcome h1 em { color: var(--primary); }
+.welcome-lead { font-size: 1.125rem; }
+.tp-band { height: 8px; background: var(--border); }
+.tp-band::after { background: url("motifs/band-triangles.png") center / auto 100% repeat-x; opacity: .28; }
+.pathway,.history-card,.event,.reader-message,.saved-panel,.quick-reference,.results .hit,.study-progress,.plan-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.pathway { background-image: none; }
+.pathway:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+:is(.daily,#about) { color: var(--foreground); }
+#about { background: var(--muted); border-color: var(--border); }
+.tp-footer { background: var(--secondary); color: var(--secondary-foreground); }
+.tp-footer-row + .tp-footer-row { border-color: var(--border); color: color-mix(in srgb, var(--secondary-foreground) 72%, transparent); }
+
+/* Shared shadcn-style actions and fields. */
+.tp-button,.reader .tp-button {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: none;
+  font: 600 .875rem/1.25 var(--font-ui);
+}
+.tp-button:hover,.reader .tp-button:hover { background: var(--accent); border-color: var(--border); }
+.tp-button.primary,.reader .tp-button.primary,
+.welcome-actions .tp-button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.tp-button.primary:hover,.reader .tp-button.primary:hover { opacity: .9; background: var(--primary); border-color: var(--primary); }
+:is(button,input,select,textarea) { font-family: var(--font-ui); }
+:is(input,select,textarea) {
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+}
+:is(input,select,textarea)::placeholder { color: var(--muted-foreground); }
+
+/* Scripture gets the guide's 18px / 1.8 leading / 62ch reading measure. */
+.reader { max-width: 74ch; background: var(--background); border: 0; color: var(--foreground); }
+.reader .reading-column { max-width: var(--reader-measure); margin-inline: auto; }
+.reader .verses,.reader .verse,.reader .verse .en,.reader .verse .sm {
+  font-family: var(--font-scripture);
+  font-size: var(--reader-size);
+  line-height: var(--reader-leading);
+  color: var(--foreground);
+}
+.reader .verse .n { color: var(--primary); font-family: var(--font-ui); font-weight: 600; }
+.reader .verse .sm { border-left-color: var(--border); }
+.reader .chapter-band { background: var(--muted); color: var(--foreground); border-color: var(--border); }
+.reader .chapter-heading h1 { color: var(--foreground); }
+.reader .edition-labels,.reader .reading-options { color: var(--muted-foreground); }
+.reader .reading-tools .tp-button,.reader .chapter-pager .tp-button { min-height: 40px; }
+.reader :is(.book,.chapters button,.iconbtn,.pager button,.study-action,.verse-action) {
+  border-radius: var(--radius-md);
+  border-color: var(--border);
+}
+.reader .verse:target,.reader .verse.marked,.reader .verse.user-highlight,
+.reader .verse[aria-selected="true"] { background: var(--highlight-soft); }
+.reader-page.night-reader .reader,.reader-page.night-reader .reader :is(p,span,a,button,h1,h2,h3,label) { color: inherit; }
+body.night-reader .reader .chapter-band { background: var(--card); }
+body.night-reader .reader .tp-button { background: var(--card); color: var(--foreground); border-color: var(--border); }
+body.night-reader .reader .tp-button.primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+body.night-reader .tp-header,body.night-reader .tp-header :is(a,button,span) { color: var(--foreground); }
+body.night-reader .tp-footer { background: #141210; }
+body.night-reader :is(.pathway,.history-card,.event,.reader-message,.saved-panel,.quick-reference,.results .hit,.study-progress,.plan-panel) { background: var(--card); border-color: var(--border); color: var(--foreground); }
+body.night-reader #about { background: var(--muted); }
+
+/* Use functional colors only for their designated state. */
+.status-online,.status-synced { color: var(--success); }
+.status-saving { color: var(--warning); }
+.status-error,[aria-invalid="true"] { color: var(--destructive); }
+.cross-reference,.info-link { color: var(--info); }
+.verse-selected,.verse.user-highlight { background: var(--highlight-soft); }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
