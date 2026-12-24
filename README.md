@@ -12,9 +12,7 @@
 <p align="center">
   <a href="index.html">Project home</a> ·
   <a href="bible.html">Read the Bible</a> ·
-  <a href="history.html">Explore the history</a> ·
-  <a href="design-board.html">Brand board</a> ·
-  <a href="style-sheet.html">Style sheet</a>
+  <a href="history.html">Explore the history</a>
 </p>
 
 ---
@@ -58,68 +56,60 @@
 
 | File | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Project landing page |
+| [`index.html`](index.html) | Project home — motion-wallpaper hero, pathways, verse of the day, help |
 | [`landing.html`](landing.html) | Legacy landing page redirect |
 | [`bible.html`](bible.html) | Bilingual Bible reader |
 | [`history.html`](history.html) | Illustrated historical guide |
-| [`design-board.html`](design-board.html) | Brand board — mark, type revival, colour, lockups, icons |
-| [`style-sheet.html`](style-sheet.html) | Style sheet — live type scale, tokens and components |
 | [`bible-kjv.json`](bible-kjv.json) | King James Version text |
 | [`bible-samoan.json`](bible-samoan.json) | 1887 Samoan Bible text |
 
 ---
 
-## Official Identity
+## Design System
 
-The public site uses the supplied Tusi Paʻia emblem: an open Bible, a tapa-patterned cross and a vivid red frond. The transparent ink-and-cream master appears throughout the site chrome, home masthead, browser icons, installed app and share preview; a cream-line companion is used on dark footer grounds. The brand board at [`design-board.html`](design-board.html) documents the current logo; [`style-sheet.html`](style-sheet.html) documents the site's interface styles.
+`assets/tusi-paia.css` is the site's single design source. It implements the supplied **Independent Bible App — Visual Design System** board (Adventist identity design language, independently interpreted), archived at [`assets/design/adventist-visual-design-system.jpg`](assets/design/adventist-visual-design-system.jpg). The former sandstone/red palette, brand board, style sheet, and Tailwind token file have been removed; this stylesheet and the board are the whole system. Do not add parallel stylesheets — every HTML page loads `assets/tusi-paia.css`, and design changes belong there.
 
-### Official Logo
+### Colour
 
-<p align="center">
-  <img src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia official logo" width="240" />
-</p>
+Purposeful use of colour, per the board's usage guide: orange carries primary actions, charcoal carries text and icons, blue is the sparing accent, and the greys carry surfaces and borders.
 
-| Asset | Use |
-| --- | --- |
-| `assets/brand/tusi-paia-official-logo.png` | Transparent ink-and-cream emblem master for light surfaces |
-| `assets/brand/tusi-paia-logo-linen.png` | Cream-line companion for dark footer grounds |
-| `assets/favicon-32.png`, `assets/favicon-64.png`, `assets/favicon.ico` | Browser favicons |
-| `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png` | Installed app icons |
-| `assets/apple-touch-180.png` | iOS home-screen icon |
-| `assets/social-card.png` | Social and Open Graph preview |
-| `assets/motifs/` | Decorative Samoan-inspired motif library |
+| Token | Value | Role |
+| --- | --- | --- |
+| Advent Orange | `#F57C00` | Primary actions (40–60%) |
+| Charcoal | `#1E1E1E` | Text / icons (20–40%) |
+| Pure White | `#FFFFFF` | Base |
+| Cool Grey | `#E8EEEB` | Surfaces & borders (10–20%) |
+| Mid Grey | `#687280` | Borders |
+| Advent Blue | `#084FBA` | Accent elements (10–20%) |
 
-Keep the supplied artwork and proportions intact: do not crop, stretch, recolour or add effects. The official interface palette follows Style Guide v2: Sandstone `#F8F3E6`, card `#FCF9F1`, Charcoal `#2E2A26`, Advent Red `#8B1E2D`, muted surface `#EFE8D6`, border `#E2D9C4`, Island Green `#4F7F5F`, Samoan Teal `#1F6B7A`, and Soft Gold `#D4AF37`. Red is the only action accent; green, teal, and gold are reserved for status, information, and highlights. Scripture is left-aligned in a centred 62ch measure.
+Two shades are deepened from the board orange only where contrast requires it: `--orange-text` (`#B85C00`, 4.6:1 on white) for small orange text, and `--orange-deep` (`#D96C00`, 3.5:1) for large display accents and button hover. White on Advent Orange is 2.7:1 and fails WCAG AA, so the primary button pairs **Charcoal text on Orange** (6.2:1) — a one-token change (`--primary-foreground`) if the board's white-on-orange pairing is preferred for large labels.
 
-The reader supports the v2 light palette and a matching dark palette; Sepia tokens are also defined for reading surfaces. The interface uses flat surfaces, 1px borders, restrained shadows, and only a single slender siapo divider per screen.
+The footer is the board's charcoal bar with the orange/blue diagonal slash and the spaced **READ · STUDY · GROW** line.
 
 ### Typography
 
-The supplied guide names Davanti and Advent Sans, but those font files were not included. To keep the static app self-hosted and working offline, the implementation maps Scripture to the shipped EB Garamond, headings to Tusi Paia Revival Display, and interface copy to Tusi Paia Label. These embedded licensed faces support Samoan macrons and ʻokina. The canonical font/token mappings are in `assets/tusi-paia.css` and `tailwind.config.ts`.
+| Role | Face (board) | Implementation |
+| --- | --- | --- |
+| Site-wide default, headings, interface | Advent Sans | `"Advent Sans", "Inter", …` — Inter variable (100–900), latin + latin-ext |
+| Bible reader / Scripture | Davanti | `"Davanti", "Source Serif 4", …` — Source Serif 4 variable (200–900, + italics) |
 
-### Official Motifs
+The licensed Advent Sans and Davanti files were not supplied with the board, so both faces are registered from self-hosted SIL OFL 1.1 substitutes that cover Samoan macrons (ā ē ī ō ū) and ʻokina (U+02BB) offline. The brand names lead each stack in `assets/tusi-paia.css`, so licensed WOFF2 files dropped into `assets/fonts/` take over with no code change. Hierarchy follows the board: H1 page title, H2 section title, H3 card title, body text, small/meta text, and Scripture at 18px / 1.8 leading in a 62ch measure. Font licences are in `assets/fonts/OFL-Inter.txt` and `assets/fonts/OFL-SourceSerif4.txt`.
 
-The motif library brings together fala, tapa and Samoan-inspired marks. Under Style Guide v2, use a restrained siapo divider at most once per screen; motifs never sit behind text. The Bible reader stays focused and free of decorative backgrounds:
+### Layout, components, principles
 
-<p align="center">
-  <img src="assets/motifs/band-triangles.png" alt="Triangle band motif" width="90" />
-  <img src="assets/motifs/compass-rosette.png" alt="Compass rosette motif" width="80" />
-  <img src="assets/motifs/fern.png" alt="Fern motif" width="60" />
-  <img src="assets/motifs/turtle.png" alt="Turtle motif" width="80" />
-  <img src="assets/motifs/canoe.png" alt="Canoe motif" width="90" />
-  <img src="assets/motifs/weave.png" alt="Weave motif" width="80" />
-</p>
+- **Grid:** 7 equal columns, 24px gutters, 16px page margins (container `76rem`).
+- **Components (board anatomy):** orange primary, charcoal secondary, and outline buttons; pill tabs (cool-grey track, white active pill); pill search field; cards & lists with coloured icon tiles and chevrons; orange-ruled verse-highlight cards; settings-style rows for help and disclosures; labelled badges and notices.
+- **Principles:** clean and modern · highly readable · purposeful use of colour · consistent spacing · accessible for all. Focus is a 3px Advent Blue outline; motion honours `prefers-reduced-motion` (below).
 
-| Motif | Application |
-| --- | --- |
-| Triangle band | Public-page cover banners and section breaks |
-| Compass rosette | Home and history-page watermarks |
-| Fern | Reserved for future editorial use; not in the Bible reader |
-| Starburst | Low-opacity watermark on the history comparison cover |
-| Weave | Public-page footer hairline |
-| Chevron / waves / canoe / turtle | Reserved for future editorial use |
+### Backdrops: fale wallpaper + siapo sections
 
-**Keep motifs intentional:** use continuous edge bands and section breaks to give the public pages a shared rhythm; keep background marks low-contrast and away from essential text. Do not add motifs to the Bible reader or let decoration compete with scripture.
+- **Main-page backdrop (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper on a fixed full-page canvas behind the home and history pages. The sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night — on loop. The original control bar and wake-lock were removed for site use. `prefers-reduced-motion` renders a single still frame, the hero's **Pause motion** chip freezes the loop on demand, and WebGL failure falls back to a charcoal ground.
+- **Section backgrounds:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp`, bakes one draped frame, and publishes four crops as CSS variables (`--siapo-main/-left/-right/-centre`). Site sections layer the cloth under translucent white scrims (`--panel-alpha`), so typography always sits on a guaranteed-contrast surface while the pattern shows at the edges. The comparison band uses the dark variant.
+- **Bible reader:** loads neither backdrop. It stays on a clean white/cool-grey (or charcoal night) surface with no imagery behind Scripture.
+
+### Official Logo
+
+The site keeps the supplied Tusi Paʻia emblem — an open Bible, a tapa-patterned cross and a vivid red frond — unchanged in the header, home masthead, footer cream-line companion, favicons, app icons, and share preview (`assets/brand/tusi-paia-official-logo.png`, `assets/brand/tusi-paia-logo-linen.png`). Keep its proportions and colours intact; the committed icon PNGs are exports of this artwork. The `assets/motifs/` library remains available as a heritage asset set (the history cover uses the linen compass rosette).
 
 ---
 
@@ -153,27 +143,13 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 ### Contrast
 
-The v2 token pairings use Charcoal on Sandstone for body text, Advent Red for actions and focus, and functional green, teal, and gold only for their documented states. Verify contrast when introducing new color pairings; decorative motifs never carry meaning.
+Board pairings as implemented: Charcoal on White (16.7:1) and on Cool Grey (14.2:1) for body text; Mid Grey derivatives (`--grey-text`, 5.5:1+) for secondary text; Advent Blue on White (7.4:1) for links; Charcoal on Advent Orange (6.2:1) for primary buttons; deepened orange (`--orange-text`, 4.6:1) for small orange text on light grounds. Verify contrast when introducing new pairings; decorative backdrops never carry text directly — always under a scrimmed surface.
 
-
-
-`assets/tusi-paia.css` is the sole official design source for Tusi Paʻia. It implements the supplied Style Guide v2 with shadcn/ui semantic tokens, shared components, typography, navigation, and page-specific home, Bible reader, history, and reference-page styles. All HTML pages load this one stylesheet. Do not add parallel CSS sources; update `assets/tusi-paia.css` for design changes. `tailwind.config.ts` documents the same token contract for a future Tailwind implementation; the current static site has no Tailwind build dependency.
-
-The design uses the supplied emblem, EB Garamond for Scripture, Tusi Paia Revival Display for headings, and Tusi Paia Label for interface copy. The guide-named Davanti and Advent Sans files were not supplied, so the self-hosted approved revival fonts remain in use. Homepage illustrations are decorative, not archival images. `assets/site-header.js` handles behavior, not visual design.
-
-The reader uses the device’s light or dark preference initially. Its night mode button saves an override for the reader only. The guide and home page use light surfaces.
+`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The home and history pages sit over the motion wallpaper in both day and night frames.
 
 ## Run Locally
 
 This is a static site built with HTML, CSS, and JavaScript. There is no build step to serve it and no runtime dependency: everything in `assets/` is committed.
-
-The typography specimens and legacy identity references can be regenerated with `tools/build-identity.py`. Its final export step reads the official square logo and restores the current app icons, favicons and social card; it needs Python and `@resvg/resvg-js` to rasterise:
-
-```bash
-NODE_PATH=/path/to/node_modules python3 tools/build-identity.py
-```
-
-Skip it unless you are changing the mark or the type.
 
 The historical guide can be opened directly. The reader should be served over HTTP because browsers restrict fetching local JSON files from `file://`.
 
@@ -199,5 +175,6 @@ Verse numbering follows the KJV in both files, enabling the reader to align pass
 ---
 
 <p align="center">
-  <em>Scripture in two languages. A history carried forward.</em>
+  <em>Scripture in two languages. A history carried forward.</em><br />
+  <em>Read · Study · Grow</em>
 </p>

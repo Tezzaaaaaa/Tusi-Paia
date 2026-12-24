@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8F3E6">
+  <meta name="theme-color" content="#1E1E1E">
   <meta name="description" content="Read the Bible side by side in English (1769 King James Version) and Gagana Sāmoa (1887 O le Tusi Paʻia), and explore the illustrated history of the Samoan Bible.">
   <meta property="og:title" content="Tusi Paʻia — The Word, close to home">
   <meta property="og:description" content="A bilingual Samoan &amp; English Bible reader and illustrated historical companion.">
@@ -14,7 +14,8 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-180.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" as="image" href="assets/home/lagoon.webp" type="image/webp">
+  <link rel="preload" as="font" href="assets/fonts/advent-sans-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/davanti-latin.woff2" type="font/woff2" crossorigin>
   <script>
     if (/^#(history|manuscripts|maps|parallel-history|compare|samoa|sources)$/.test(location.hash)) {
       location.replace("history.html" + location.hash);
@@ -22,9 +23,13 @@
   </script>
   <script src="assets/site-header.js" defer></script>
   <script src="assets/home.js" defer></script>
+  <script src="assets/fale-wallpaper.js" defer></script>
+  <script src="assets/siapo.js" defer></script>
   <link rel="stylesheet" href="assets/tusi-paia.css">
 </head>
 <body class="home-page" id="top">
+<canvas id="fale-backdrop" aria-hidden="true"></canvas>
+<div class="backdrop-scrim" aria-hidden="true"></div>
 <a class="tp-skip" href="#main" data-sm="Alu i le mataupu autū">Skip to content</a>
 <header class="tp-header">
   <div class="tp-header-inner tp-wrap">
@@ -67,66 +72,85 @@
 
 <main id="main">
   <section class="welcome" aria-labelledby="welcomeTitle">
-    <img class="lagoon" src="assets/home/lagoon.webp" alt="" fetchpriority="high" width="1456" height="720">
     <div class="tp-wrap">
-      <img class="welcome-logo" src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia emblem: an open Bible, patterned cross and red frond" data-sm-alt="Faailoga o le Tusi Paʻia: o le Tusi Paʻia matala, o le satauro ua teuteuina ma le laulaau mūmū" width="120" height="120">
-      <p class="greeting" lang="sm">Talofa lava</p>
-      <h1 id="welcomeTitle"><span data-sm="O le Afioga">The Word,</span> <em data-sm="a le Atua.">close to home.</em></h1>
-      <p class="welcome-lead" data-sm="Faitau le Tusi Paʻia i le gagana Sāmoa, le gagana Peretania, po o gagana uma e lua.">Read the Bible in Gagana Sāmoa and English, side by side or one language at a time.</p>
-      <div class="welcome-actions">
-        <a class="tp-button primary" href="bible.html">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
-          <span id="startReading" data-sm="Faitau le Tusi Paʻia">Read the Bible</span>
-        </a>
-        <a class="tp-button" href="bible.html#search">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
-          <span data-sm="Suʻe se mau">Find a verse</span>
-        </a>
+      <div class="welcome-panel">
+        <img class="welcome-logo" src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia emblem: an open Bible, patterned cross and red frond" data-sm-alt="Faailoga o le Tusi Paʻia: o le Tusi Paʻia matala, o le satauro ua teuteuina ma le laulaau mūmū" width="120" height="120">
+        <p class="greeting" lang="sm">Talofa lava</p>
+        <h1 id="welcomeTitle"><span data-sm="O le Afioga">The Word,</span> <em data-sm="a le Atua.">close to home.</em></h1>
+        <p class="welcome-lead" data-sm="Faitau le Tusi Paʻia i le gagana Sāmoa, le gagana Peretania, po o gagana uma e lua.">Read the Bible in Gagana Sāmoa and English, side by side or one language at a time.</p>
+        <div class="welcome-actions">
+          <a class="tp-button primary" href="bible.html">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg>
+            <span id="startReading" data-sm="Faitau le Tusi Paʻia">Read the Bible</span>
+          </a>
+          <a class="tp-button" href="bible.html#search">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-search"/></svg>
+            <span data-sm="Suʻe se mau">Find a verse</span>
+          </a>
+        </div>
       </div>
     </div>
+    <button type="button" class="backdrop-toggle" id="backdropToggle" aria-pressed="false">
+      <span class="toggle-bars" aria-hidden="true"></span>
+      <span data-backdrop-label>Pause motion</span>
+    </button>
   </section>
   <div class="tp-band" aria-hidden="true"></div>
 
-  <nav class="pathways tp-wrap" aria-label="Explore the Bible" data-sm-label="Vaega o le Tusi Paʻia">
-    <a class="pathway" href="bible.html#old-testament">
-      <div class="pathway-copy">
-        <span lang="en">Old Testament</span>
-        <span lang="sm">Feagaiga Tuai</span>
+  <section class="siapo-section siapo-section--left" aria-labelledby="pathwaysTitle">
+    <div class="tp-wrap">
+      <div class="section-intro">
+        <p class="kicker" data-sm="Amata i le mea e te manaʻo ai">Start anywhere</p>
+        <h2 id="pathwaysTitle" data-sm="Explore le Tusi Paʻia">Explore the Bible</h2>
+        <p data-sm="Filifili se Feagaiga, pe mulimuli i le talaʻaga o le Tusi Paʻia i Sāmoa.">Pick a testament to begin reading, or follow the story of the Bible in Sāmoa.</p>
       </div>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
-      <img src="assets/home/scroll.webp" alt="" width="480" height="358">
-    </a>
-    <a class="pathway" href="bible.html#new-testament">
-      <div class="pathway-copy">
-        <span lang="en">New Testament</span>
-        <span lang="sm">Feagaiga Fou</span>
-      </div>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
-      <img src="assets/home/bible.webp" alt="" width="480" height="358">
-    </a>
-    <a class="pathway" href="history.html">
-      <div class="pathway-copy">
-        <span lang="en">Our History</span>
-        <span lang="sm">Talafaʻasolopito</span>
-      </div>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
-      <img src="assets/home/fale.webp" alt="" width="480" height="358">
-    </a>
-  </nav>
-
-  <section class="daily tp-wrap" aria-labelledby="verseTitle">
-    <h2 id="verseTitle"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-sunrise"/></svg><span data-sm="Mau o le aso">Verse of the day</span></h2>
-    <blockquote>
-      <p lang="sm" id="dailySm">“O lau afioga o le sulu lea i o‘u vae, ma le malamalama i lo‘u ala.”</p>
-      <p lang="en" id="dailyEn">“Thy word [is] a lamp unto my feet, and a light unto my path.”</p>
-    </blockquote>
-    <a id="dailyLink" href="bible.html#/PSA/119/105">
-      <span id="dailyRef">Salamo 119:105 · Psalm 119:105</span>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
-    </a>
+      <nav class="pathways" aria-label="Explore the Bible" data-sm-label="Vaega o le Tusi Paʻia">
+        <a class="pathway" href="bible.html#old-testament">
+          <span class="pathway-tile" aria-hidden="true"><svg class="icon"><use href="assets/icons/lucide-sprite.svg#icon-scroll-text"/></svg></span>
+          <div class="pathway-copy">
+            <span lang="en">Old Testament</span>
+            <span lang="sm">Feagaiga Tuai</span>
+          </div>
+          <p class="pathway-note" data-sm="“O le amataga na faia ai e le Atua le lagi ma le lalolagi.”">“In the beginning God created the heavens and the earth.”</p>
+          <span class="pathway-go"><span data-sm="Tatala">Open</span><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
+        <a class="pathway" href="bible.html#new-testament">
+          <span class="pathway-tile" aria-hidden="true"><svg class="icon"><use href="assets/icons/lucide-sprite.svg#icon-book-open"/></svg></span>
+          <div class="pathway-copy">
+            <span lang="en">New Testament</span>
+            <span lang="sm">Feagaiga Fou</span>
+          </div>
+          <p class="pathway-note" data-sm="“Auā ua faapea lava ona alofa mai o le Atua i le lalolagi…”">“For God so loved the world…”</p>
+          <span class="pathway-go"><span data-sm="Tatala">Open</span><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
+        <a class="pathway" href="history.html">
+          <span class="pathway-tile" aria-hidden="true"><svg class="icon"><use href="assets/icons/lucide-sprite.svg#icon-history"/></svg></span>
+          <div class="pathway-copy">
+            <span lang="en">Our History</span>
+            <span lang="sm">Talafaʻasolopito</span>
+          </div>
+          <p class="pathway-note" data-sm="Mai tusitusiga anamua seʻia oo i le faaliliuga i le gagana Sāmoa.">From ancient manuscripts to the Samoan translation.</p>
+          <span class="pathway-go"><span data-sm="Tatala">Open</span><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg></span>
+        </a>
+      </nav>
+    </div>
   </section>
 
-  <section id="about" aria-labelledby="aboutTitle">
+  <section class="siapo-section siapo-section--centre daily" aria-labelledby="verseTitle">
+    <div class="tp-wrap">
+      <h2 id="verseTitle"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-sunrise"/></svg><span data-sm="Mau o le aso">Verse of the day</span></h2>
+      <blockquote>
+        <p lang="sm" id="dailySm">“O lau afioga o le sulu lea i o‘u vae, ma le malamalama i lo‘u ala.”</p>
+        <p lang="en" id="dailyEn">“Thy word [is] a lamp unto my feet, and a light unto my path.”</p>
+      </blockquote>
+      <a id="dailyLink" href="bible.html#/PSA/119/105">
+        <span id="dailyRef">Salamo 119:105 · Psalm 119:105</span>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-arrow-right"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="siapo-section siapo-section--right" aria-labelledby="aboutTitle">
     <div class="tp-wrap about-inner">
       <div>
         <h2 id="aboutTitle" data-sm="E uiga i le Tusi Paʻia">About Tusi Paʻia</h2>
@@ -170,11 +194,10 @@
     <div class="tp-footer-row">
       <span>© Tusi Paʻia · <span lang="sm">O le Tusi Paʻia (1887)</span> · King James Version (1769)</span>
       <nav aria-label="Project links" lang="en">
-        <a href="design-board.html">Brand board</a>
-        <a href="style-sheet.html">Style sheet</a>
         <a href="https://github.com/Tezzaaaaaa/Tusi-Paia" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
+    <p class="tp-footer-tagline">Read<span class="dot">•</span>Study<span class="dot">•</span>Grow</p>
   </div>
 </footer>
 </body>
