@@ -14,7 +14,8 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-180.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preload" as="font" href="assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/advent-sans-latin-400.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/cormorant-sc-latin-700-normal.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/source-serif-4-latin.woff2" type="font/woff2" crossorigin>
   <script>
     if (/^#(history|manuscripts|maps|parallel-history|compare|samoa|sources)$/.test(location.hash)) {
@@ -28,6 +29,8 @@
   <link rel="stylesheet" href="assets/tusi-paia.css">
 </head>
 <body class="home-page" id="top">
+<canvas id="fale-backdrop" aria-hidden="true"></canvas>
+<div class="backdrop-scrim" aria-hidden="true"></div>
 <a class="tp-skip" href="#main" data-sm="Alu i le mataupu autū">Skip to content</a>
 <header class="tp-header">
   <div class="tp-header-inner tp-wrap">
@@ -88,14 +91,11 @@
         </div>
         <p class="hero-tagline"><span lang="sm">Faitau · Suesue · Tupu</span><span class="tag-sep" aria-hidden="true">—</span><span lang="en">Read · Study · Grow</span></p>
       </div>
-      <figure class="hero-media">
-      <canvas id="fale-backdrop" aria-hidden="true"></canvas>
-      <figcaption class="media-caption"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide-sprite.svg#icon-sunrise"/></svg><span data-sm="Le fale — le lagi o Gold Coast">The fale · Gold Coast sky</span></figcaption>
-      <button type="button" class="backdrop-toggle" id="backdropToggle" aria-pressed="false">
+    </div>
+    <button type="button" class="backdrop-toggle" id="backdropToggle" aria-pressed="false">
       <span class="toggle-bars" aria-hidden="true"></span>
       <span data-backdrop-label>Pause motion</span>
     </button>
-    </div>
   </section>
   <div class="tp-band" aria-hidden="true"></div>
 
