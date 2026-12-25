@@ -1,5 +1,5 @@
 /* Tusi Paia service worker — caches the shell and the Bible text for offline reading. */
-const CACHE = "tusi-paia-v47";
+const CACHE = "tusi-paia-v48";
 const CORE = [
   "./",
   "./bible.html",
@@ -29,8 +29,18 @@ const CORE = [
   "./manifest.json",
   "./bible-kjv.json",
   "./bible-samoan.json",
-  "./assets/fonts/inter-latin.woff2",
-  "./assets/fonts/inter-latin-ext.woff2",
+  "./assets/fonts/advent-sans-latin-400.woff2",
+  "./assets/fonts/advent-sans-latin-ext-400.woff2",
+  "./assets/fonts/advent-sans-latin-600.woff2",
+  "./assets/fonts/advent-sans-latin-ext-600.woff2",
+  "./assets/fonts/advent-sans-latin-700.woff2",
+  "./assets/fonts/advent-sans-latin-ext-700.woff2",
+  "./assets/fonts/cormorant-sc-latin-400-normal.woff2",
+  "./assets/fonts/cormorant-sc-latin-ext-400-normal.woff2",
+  "./assets/fonts/cormorant-sc-latin-600-normal.woff2",
+  "./assets/fonts/cormorant-sc-latin-ext-600-normal.woff2",
+  "./assets/fonts/cormorant-sc-latin-700-normal.woff2",
+  "./assets/fonts/cormorant-sc-latin-ext-700-normal.woff2",
   "./assets/fonts/source-serif-4-latin.woff2",
   "./assets/fonts/source-serif-4-latin-ext.woff2",
   "./assets/fonts/source-serif-4-latin-italic.woff2",

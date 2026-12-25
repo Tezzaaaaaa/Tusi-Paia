@@ -84,12 +84,13 @@ Usage per the sheet: red and green are never placed side by side as text, and ev
 
 ### Typography
 
-| Role | Face (sheet) | Implementation |
+| Role | Face | Implementation |
 | --- | --- | --- |
-| Site-wide UI, headings, buttons, tabs, navigation | Inter | Inter variable (100–900), latin + latin-ext (`assets/fonts/inter-*.woff2`) |
-| Scripture & verse display only | Source Serif / Davanti | Source Serif 4 variable (200–900, + italics), latin + latin-ext (`assets/fonts/source-serif-4-*.woff2`) |
+| Interface: navigation, buttons, menus, labels, controls, settings | Advent Sans | Static Regular/SemiBold/Bold built from the official source ([adventistchurch/adventsans](https://github.com/adventistchurch/adventsans)), subset to latin + latin-ext WOFF2 (`assets/fonts/advent-sans-*-*.woff2`); Inter remains registered as a fallback |
+| Titles: Bible book titles, major headings, section titles, prominent references | Cormorant SC (Google Fonts) | 400/600/700 normal, latin + latin-ext (`assets/fonts/cormorant-sc-*.woff2`) |
+| Scripture & verse display | Source Serif 4 (Google Fonts) | Variable 200–900 + genuine italics, latin + latin-ext (`assets/fonts/source-serif-4-*.woff2`) |
 
-Hierarchy follows the sheet: H1 32 bold · H2 24 semibold · H3 18 medium · body 14–16 · verse serif (web default 18px/1.75 in a 62ch measure, scalable with A−/A+). Both self-hosted faces are SIL OFL 1.1 (licences in `assets/fonts/OFL-*.txt`) and cover Samoan macrons and ʻokina (U+02BB) offline; buttons allow ~20% longer Samoan strings. Font files are drop-in replacements if licensed Inter/Source Serif builds are later supplied.
+Hierarchy follows the sheet: H1 32 bold · H2 24 semibold · H3 18 medium · body 14–16 · verse serif (web default 18px/1.75 in a 62ch measure, scalable with A−/A+). All three families are SIL OFL 1.1 (licences in `assets/fonts/OFL-*.txt`) and were verified to cover Samoan macrons (ā ē ī ō ū) and ʻokina (U+02BB) in both subsets — latin faces carry U+02BB and punctuation, latin-ext faces carry the macrons. `font-synthesis: none` prevents faux bold/italic; only the three essential latin faces are preloaded. Buttons allow ~20% longer Samoan strings.
 
 ### Layout, components, principles
 
@@ -99,8 +100,8 @@ Hierarchy follows the sheet: H1 32 bold · H2 24 semibold · H3 18 medium · bod
 
 ### Imagery: fale wallpaper + siapo texture
 
-- **Fale wallpaper (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper looping inside hero media panels on the home and history pages — the sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night. Each panel carries a caption chip and the **Pause motion** toggle; `prefers-reduced-motion` renders a single still frame, and WebGL failure falls back to the ink panel ground. The original control bar and wake-lock were removed for site use.
-- **Siapo texture:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp` and publishes crops as CSS variables (`--siapo-main/-left/-right/-centre`). The cloth now sits at very low presence under a cream scrim on the verse-of-the-day band and the history sections (the comparison band uses the dark variant); text always sits on a guaranteed-contrast surface.
+- **Fale wallpaper (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper on loop — the sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night. On the **homepage it fills the entire page background** (fixed canvas under a cream legibility scrim; welcome wording sits directly on it with transparent backgrounds and a soft halo, home sections are transparent, cards stay solid). On the history page it sits inside the cover media panel. The **Pause motion** toggle freezes the loop on demand; `prefers-reduced-motion` renders a single still frame, and WebGL failure falls back to the cream/ink grounds. The original control bar and wake-lock were removed for site use.
+- **Siapo texture:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp` and publishes crops as CSS variables (`--siapo-main/-left/-right/-centre`). It sits at very low presence under the history sections (the comparison band uses the dark variant); text always sits on a guaranteed-contrast surface.
 - **Bible reader:** loads neither backdrop. Scripture stays on a clean cream/white card (or Ink Black night surface) with no imagery behind the text.
 
 ### Official Logo — Teuila & Cross
@@ -148,7 +149,7 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 Sheet pairings as implemented: Ink on Cream (16.6:1) and on White (19.7:1) for body text; `--muted-ink` (5.2:1 on cream) for secondary text; Leaf Green on White (5.1:1) for links; white on Teuila Red (5.2:1) for primary buttons; deepened `--red-text` for small red text on light grounds. Verify contrast when introducing new pairings; decorative imagery never carries text directly — always inside its own panel or under a scrimmed surface.
 
-`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The fale wallpaper loops inside the home/history hero panels in both day and night frames.
+`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The fale wallpaper fills the homepage background (history keeps its cover panel) in both day and night frames, always under the cream legibility scrim.
 
 ## Run Locally
 
