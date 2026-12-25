@@ -1,46 +1,50 @@
 /* ==========================================================================
-   TUSI PAʻIA — VISUAL DESIGN SYSTEM  (single source of truth)
+   TUSI PAʻIA — DESIGN SYSTEM v2.0  (single source of truth)
    --------------------------------------------------------------------------
-   Replaces the former sandstone/red palette, brand board and style sheet.
-   The reference is the supplied "Independent Bible App — Visual Design
-   System" board (Adventist identity design language, independently
-   interpreted), archived at assets/design/adventist-visual-design-system.jpg.
-   Every token, component and page rule below derives from that board:
+   Implemented in Shadcn Space style: shadcn/ui token architecture and
+   component anatomy (Button, Card, Badge, Tabs, Input, Accordion,
+   Progress, Navbar, Footer blocks) with Lucide icons, ported to this
+   static site's single stylesheet — no framework build. The reference
+   is the official "Tusi Paʻia — Visual Design System v2.0" sheet,
+   archived at assets/design/tusi-paia-design-system-v2.pdf.
 
-     Colour        Advent Orange #F57C00 · Charcoal #1E1E1E · Pure White
-                   #FFFFFF · Cool Grey #E8EEEB (surface) · Mid Grey #687280
-                   (border) · Advent Blue #084FBA (accent)
-     Typography    Advent Sans — site-wide default (interface, headings)
-                   Davanti — Bible reader / Scripture text
-     Grid          7 equal columns · 24px gutters · 16px page margins
-     Components    Orange primary / charcoal secondary / outline buttons,
-                   pill tabs, search field, cards & lists, verse highlight,
-                   settings rows, charcoal footer bar
-     Principles    Clean and modern · highly readable · purposeful colour ·
-                   consistent spacing · accessible for all
+     Colour        Teuila Red #D4202F (primary/action) · Leaf Green
+                   #2E7D46 (accent/links) · Cream #F3EBDD (base/scripture)
+                   · Ink Black #0B0B0B (text/dark base) · Mid Grey
+                   #8A8A86 (borders/muted) · White #FFFFFF (surface)
+     Usage         Red 30-40% actions · Ink/Cream 40-50% ·
+                   Green 10-15% · Greys 10%. Red and green are never
+                   placed side by side as text.
+     Typography    Inter site-wide (UI/headings/buttons/tabs/nav);
+                   Source Serif 4 / Davanti for Scripture only.
+                   H1 32 bold · H2 24 semibold · H3 18 medium ·
+                   Body 14-16 · Verse serif 16-18.
+                   Samoan macrons and ʻokina (koma liliu) always render;
+                   allow ~20% longer Samoan strings in buttons.
+     Grid          12 columns desktop / 6 mobile · 24px gutters ·
+                   16px margins. Spacing 4·8·12·16·24·32.
+                   Radius 6·8·12·16. Elevation none·sm·md.
+     Logo          Teuila & Cross (assets/brand/teuila-cross-*):
+                   Primary cream-on-black tile for icons/splash,
+                   black-on-white on light surfaces, monochrome white
+                   on dark, full colour on cream/white. Clear space =
+                   cross arm width; minimum size 24px; never gold,
+                   never stretched, no open book.
+     Principles    Reverent, clean, modern · highly readable Scripture ·
+                   bilingual equality (EN | SM) · culturally rooted
+                   (teuila motif) · purposeful colour, consistent spacing.
 
-   Colour usage follows the board: orange carries primary actions, charcoal
-   carries text and icons, blue is the sparing accent, and cool/mid greys
-   carry surfaces and borders.
+   Accessibility: white on Teuila Red is 5.2:1 and Leaf Green on white
+   5.1:1 (AA). Small red text on cream uses the deepened --red-text;
+   secondary text uses --muted-ink (#62625D) because Mid Grey #8A8A86
+   alone is 3.5:1 on white. Focus is a 2px red ring with offset.
 
-   Fonts: the licensed Advent Sans and Davanti files were not supplied with
-   the board, so the faces are registered from self-hosted open substitutes
-   (Inter for Advent Sans; Source Serif 4 for Davanti — both SIL OFL 1.1,
-   latin + latin-ext so Samoan macrons and ʻokina render offline). The
-   brand names lead each stack, so licensed files can be dropped into
-   assets/fonts/ and will take over with no code change.
-
-   Accessibility notes (board principle: "Accessible for all"):
-   white text on Advent Orange measures 2.7:1 and fails WCAG AA, so the
-   primary button pairs Charcoal text on Orange (6.2:1). Small orange text
-   on light grounds uses the deepened --orange-text (4.6:1); large display
-   accents use --orange-deep (3.5:1). Focus is a 3px Advent Blue outline.
-
-   Backdrops: the fale motion wallpaper (assets/fale-wallpaper.js) is the
-   fixed main-page backdrop on home and history only. Siapo cloth textures
-   baked by assets/siapo.js (--siapo-main/left/right/centre) back the site
-   sections under translucent surfaces. The Bible reader loads neither:
-   it stays on a clean, quiet surface.
+   Imagery: the fale motion wallpaper (assets/fale-wallpaper.js) loops
+   inside hero media panels on home and history (pause toggle, reduced-
+   motion still frame). Siapo textures baked by assets/siapo.js sit at
+   very low presence under the verse band and history sections. The
+   Bible reader loads neither: Scripture stays on a clean cream/white
+   (or ink night) surface with no imagery behind the text.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -51,7 +55,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/advent-sans-latin.woff2") format("woff2-variations");
+  src: url("fonts/inter-latin.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -59,7 +63,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/advent-sans-latin-ext.woff2") format("woff2-variations");
+  src: url("fonts/inter-latin-ext.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -67,7 +71,7 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url("fonts/davanti-latin.woff2") format("woff2-variations");
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -75,7 +79,7 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url("fonts/davanti-latin-ext.woff2") format("woff2-variations");
+  src: url("fonts/source-serif-4-latin-ext.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -83,7 +87,7 @@
   font-style: italic;
   font-weight: 200 900;
   font-display: swap;
-  src: url("fonts/davanti-latin-italic.woff2") format("woff2-variations");
+  src: url("fonts/source-serif-4-latin-italic.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -91,116 +95,133 @@
   font-style: italic;
   font-weight: 200 900;
   font-display: swap;
-  src: url("fonts/davanti-latin-ext-italic.woff2") format("woff2-variations");
+  src: url("fonts/source-serif-4-latin-ext-italic.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* --------------------------------------------------------------------------
-   2. Tokens — colour, type, space, grid, elevation
+   2. Tokens — shadcn/ui semantic variables mapped to the v2.0 palette
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* Board palette */
-  --orange: #F57C00;
-  --charcoal: #1E1E1E;
-  --white: #FFFFFF;
-  --cool-grey: #E8EEEB;
-  --mid-grey: #687280;
-  --blue: #084FBA;
+  /* Official palette (v2.0) */
+  --teuila-red: #D4202F;      /* Primary / action */
+  --leaf-green: #2E7D46;      /* Accent / links */
+  --cream: #F3EBDD;           /* Base / scripture background */
+  --ink: #0B0B0B;             /* Text / dark-mode base */
+  --mid-grey: #8A8A86;        /* Borders / muted (decorative) */
+  --white: #FFFFFF;           /* Surface */
 
-  /* Derived shades, only where the board colour cannot carry text at AA */
-  --orange-deep: #D96C00;   /* hover fill; large display accents on light */
-  --orange-text: #B85C00;   /* small orange text on light grounds (4.6:1) */
-  --grey-text: #57606E;     /* secondary text (≥5.5:1 on white/cool grey) */
-  --line: #D8DEDD;          /* hairlines on light surfaces */
-  --line-strong: #B9C2C0;   /* control borders */
+  /* Derived shades, only where the sheet colour cannot carry text at AA */
+  --teuila-red-dark: #B51B28; /* Primary hover (white text 6.7:1) */
+  --red-text: #BE1A28;        /* Small red text on cream/white (≥5:1) */
+  --red-text-on-dark: #FF8A93;/* Small red text on ink (large/bold) */
+  --leaf-green-dark: #256B3B; /* Green hover (white text 6.5:1) */
+  --muted-ink: #62625D;       /* Secondary text (5.2:1 on cream) */
+  --line: #E4DAC3;            /* Hairlines on cream/white */
+  --line-strong: #C4B998;     /* Control borders */
+  --cream-deep: #EDE3CE;      /* Muted surface: tab tracks, chips, hovers */
 
-  /* Semantic mapping */
-  --background: var(--white);
-  --surface: var(--cool-grey);
+  /* shadcn/ui semantic mapping */
+  --background: var(--cream);
+  --foreground: var(--ink);
   --card: var(--white);
-  --foreground: var(--charcoal);
-  --muted-foreground: var(--grey-text);
-  --border: var(--line);
-  --primary: var(--orange);
-  --primary-hover: var(--orange-deep);
-  --primary-foreground: var(--charcoal);
-  --secondary: var(--charcoal);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--teuila-red);
+  --primary-foreground: var(--white);
+  --primary-hover: var(--teuila-red-dark);
+  --secondary: var(--ink);
   --secondary-foreground: var(--white);
-  --accent: var(--blue);
+  --muted: var(--cream-deep);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--leaf-green);
   --accent-foreground: var(--white);
-  --ring: var(--blue);
+  --surface: var(--cream-deep);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--teuila-red);
   --danger: #B3261E;
-  --highlight: rgb(245 124 0 / .16);
+  --highlight: rgb(212 32 47 / .12);
 
-  /* Type: Advent Sans site-wide; Davanti for Scripture (board hierarchy) */
-  --sans: "Advent Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --serif: "Davanti", "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Type: Inter site-wide; Source Serif 4 / Davanti for Scripture */
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --serif: "Source Serif 4", "Davanti", Georgia, "Times New Roman", serif;
   --font-ui: var(--sans);
   --font-scripture: var(--serif);
 
-  /* Type scale — H1 page title / H2 section / H3 card / body / small */
-  --text-display: clamp(2.75rem, 5.4vw, 4.25rem);
-  --text-h1: clamp(2.25rem, 4vw, 3.25rem);
-  --text-h2: clamp(1.75rem, 3vw, 2.375rem);
-  --text-h3: 1.25rem;
-  --text-body: 1.0625rem;
+  /* Type scale — sheet: H1 32 bold · H2 24 semibold · H3 18 medium ·
+     Body 14 · Verse serif 16. Hero display and the 18px verse size are
+     the web adaptations of the H1/verse steps (see components). */
+  --text-display: clamp(2.5rem, 5.5vw, 3.75rem);
+  --text-h1: 2rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
   --text-small: .875rem;
-  --leading-body: 1.65;
-  --reader-size: 1.15625rem;
-  --reader-leading: 1.8;
+  --leading-body: 1.6;
+  --reader-size: 1.125rem;
+  --reader-leading: 1.75;
   --reader-measure: 62ch;
 
-  /* Grid: 7 equal columns, 24px gutters, 16px margins (board) */
-  --grid-columns: 7;
+  /* Grid: 12 columns desktop / 6 mobile · 24px gutters · 16px margins */
+  --grid-columns: 12;
   --gutter: 24px;
   --margin-page: 16px;
-  --container: 76rem;
-  --section-y: clamp(3.5rem, 7vw, 5.5rem);
+  --container: 80rem;
+  --section-y: clamp(3rem, 6vw, 5rem);
 
-  /* Spacing rhythm */
+  /* Spacing rhythm: 4 · 8 · 12 · 16 · 24 · 32 */
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
   --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem;
 
-  /* Radius + elevation (flat surfaces, one soft shadow — board) */
-  --radius-sm: .5rem;
-  --radius-md: .625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  /* Radius: 6 · 8 · 12 · 16 (+ pill for badges/chips) */
+  --radius-sm: .375rem;
+  --radius-md: .5rem;
+  --radius-lg: .75rem;
+  --radius-xl: 1rem;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgb(30 30 30 / .06), 0 4px 14px rgb(30 30 30 / .05);
-  --shadow-md: 0 4px 8px rgb(30 30 30 / .07), 0 14px 34px -8px rgb(30 30 30 / .16);
-  --shadow-lg: 0 18px 48px -12px rgb(30 30 30 / .28);
 
-  /* Siapo section textures, baked by assets/siapo.js (none until ready) */
+  /* Elevation: none · sm · md (sheet) */
+  --shadow-sm: 0 1px 2px rgb(11 11 11 / .05), 0 4px 14px rgb(11 11 11 / .04);
+  --shadow-md: 0 2px 4px rgb(11 11 11 / .06), 0 12px 32px -12px rgb(11 11 11 / .16);
+  --shadow-lg: var(--shadow-md);
+
+  /* Siapo textures, baked by assets/siapo.js (none until ready). Kept at
+     very low presence: verse band and history sections only. */
   --siapo-main: none;
   --siapo-left: none;
   --siapo-right: none;
   --siapo-centre: none;
-  --panel-alpha: .94;   /* section scrim opacity over siapo: raise for denser text */
-  --card-alpha: .97;    /* card opacity over siapo */
+  --panel-alpha: .96;   /* cream scrim over siapo in history sections */
+  --card-alpha: 1;      /* cards are solid surfaces (shadcn Card) */
 }
 
-/* Reader night surface: same tokens, charcoal ground (reader only) */
+/* Reader night surface: Ink Black base (sheet dark-mode base) */
 body.night-reader {
   color-scheme: dark;
-  --background: #141414;
-  --surface: #1E1E1E;
-  --card: #232323;
-  --foreground: #F5F5F5;
-  --muted-foreground: #B4BCC4;
-  --border: #3A3A3A;
-  --line: #333333;
-  --line-strong: #4A4A4A;
-  --primary: var(--orange);
-  --primary-hover: #FF8A1E;
-  --primary-foreground: var(--charcoal);
-  --ring: var(--orange);
-  --highlight: rgb(245 124 0 / .28);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
-  --shadow-md: 0 14px 34px -8px rgb(0 0 0 / .55);
-  --shadow-lg: 0 18px 48px -12px rgb(0 0 0 / .65);
+  --background: #0B0B0B;
+  --surface: #1C1A16;
+  --muted: #1C1A16;
+  --card: #171512;
+  --card-foreground: #F3EBDD;
+  --popover: #171512;
+  --popover-foreground: #F3EBDD;
+  --foreground: #F3EBDD;
+  --muted-foreground: #B8B2A4;
+  --border: #2C2924;
+  --line: #28251F;
+  --line-strong: #453F34;
+  --primary: var(--teuila-red);
+  --primary-hover: var(--teuila-red-dark);
+  --primary-foreground: var(--white);
+  --ring: #FF6B74;
+  --highlight: rgb(212 32 47 / .32);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .5);
+  --shadow-md: 0 12px 32px -12px rgb(0 0 0 / .6);
+  --shadow-lg: var(--shadow-md);
 }
 
 /* Text-size steps (site-header.js): 0 small · 1 default · 2 large · 3 XL */
@@ -230,9 +251,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Home + history sit over the motion wallpaper; charcoal is the pre-load
-   and no-WebGL fallback ground (the wallpaper's night sky). */
-body.home-page, body.history-page { background: #10151d; }
+/* Cream is the site base everywhere (sheet: Cream = Base/scripture bg).
+   The fale wallpaper now lives in hero media panels, not behind pages. */
+body.home-page, body.history-page { background: var(--background); }
 
 h1, h2, h3, h4 {
   font-family: var(--sans);
@@ -249,12 +270,12 @@ p, li, dd, dt, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 img, svg { max-width: 100%; }
-a { color: var(--blue); text-underline-offset: .18em; }
+a { color: var(--leaf-green); text-underline-offset: .18em; }
 button, input, select, textarea { font: inherit; color: inherit; }
-::selection { background: var(--orange); color: var(--white); }
+::selection { background: var(--teuila-red); color: var(--white); }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -275,7 +296,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tp-skip {
   position: fixed; z-index: 100; top: 12px; left: 12px;
   transform: translateY(calc(-100% - 24px));
-  background: var(--charcoal); color: var(--white);
+  background: var(--ink); color: var(--white);
   padding: .75rem 1.125rem; border-radius: var(--radius-md);
   font-weight: 600; font-size: var(--text-small); text-decoration: none;
 }
@@ -288,7 +309,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @media (min-width: 900px) { .tp-wrap { width: min(var(--container), calc(100% - (var(--gutter) * 2))); } }
 
-/* Eyebrows / kickers — small spaced caps (board "Small / Meta Text") */
+/* Eyebrows / kickers — small spaced caps (sheet Small / Meta text) */
 .eyebrow, .kicker {
   font-family: var(--sans);
   font-size: var(--text-small);
@@ -296,70 +317,71 @@ button, input, select, textarea { font: inherit; color: inherit; }
   letter-spacing: .14em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--red-text);
 }
 .kicker { display: block; margin-bottom: .75rem; }
 
-/* Diagonal divider — the board's orange/blue slash, as a top rule */
+/* Hairline section separator */
 .tp-band {
-  height: 10px;
-  background: linear-gradient(100deg, var(--orange) 0 62%, var(--blue) 62% 100%);
+  height: 1px;
+  background: var(--line);
 }
 
-/* Section shell shared by siapo-backed sections: the cloth sits under a
-   translucent white scrim whose alpha guarantees text contrast
-   (--panel-alpha) while keeping the pattern visible at the edges. */
+/* Section bands. The shadcn blocks sit on flat cream/white; the siapo
+   cloth survives at very low presence on the verse-of-the-day band and
+   the dark comparison band only (see .daily and .compare). */
 .siapo-section {
   position: relative;
   padding-block: var(--section-y);
-  background-color: var(--white);
+  background: var(--card);
+}
+.siapo-section--left { background: var(--card); }
+.siapo-section--right { background: var(--background); }
+.siapo-section--centre {
+  background-color: var(--cream);
   background-image:
-    linear-gradient(rgb(255 255 255 / var(--panel-alpha)), rgb(255 255 255 / var(--panel-alpha))),
-    var(--siapo-main);
+    linear-gradient(rgb(243 235 221 / .94), rgb(243 235 221 / .94)),
+    var(--siapo-centre);
   background-size: cover;
   background-position: center;
 }
-.siapo-section--left { background-image: linear-gradient(rgb(255 255 255 / var(--panel-alpha)), rgb(255 255 255 / var(--panel-alpha))), var(--siapo-left); }
-.siapo-section--right { background-image: linear-gradient(rgb(255 255 255 / var(--panel-alpha)), rgb(255 255 255 / var(--panel-alpha))), var(--siapo-right); }
-.siapo-section--centre { background-image: linear-gradient(rgb(255 255 255 / var(--panel-alpha)), rgb(255 255 255 / var(--panel-alpha))), var(--siapo-centre); }
 .siapo-section--dark {
-  background-color: var(--charcoal);
+  background-color: var(--ink);
   background-image:
-    linear-gradient(rgb(30 30 30 / .93), rgb(30 30 30 / .93)),
+    linear-gradient(rgb(11 11 11 / .95), rgb(11 11 11 / .95)),
     var(--siapo-centre);
-  color: var(--white);
+  background-size: cover;
+  background-position: center;
+  color: var(--cream);
 }
-.siapo-section--dark h1, .siapo-section--dark h2, .siapo-section--dark h3 { color: var(--white); }
-.siapo-section--dark .kicker, .siapo-section--dark .eyebrow { color: var(--orange); }
+.siapo-section--dark h1, .siapo-section--dark h2, .siapo-section--dark h3 { color: var(--cream); }
+.siapo-section--dark .kicker, .siapo-section--dark .eyebrow { color: var(--red-text-on-dark); }
 
 /* Motion wallpaper layers (home + history only; never the reader) */
 #fale-backdrop {
-  position: fixed; inset: 0; z-index: 0;
+  position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover; pointer-events: none;
+  display: block; pointer-events: none;
 }
 body.backdrop-ready #fale-backdrop { animation: backdrop-in 1.2s ease-out both; }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 /* Soft top scrim so the sticky header and hero panel always read cleanly */
-.backdrop-scrim {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(to bottom, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 22%);
-}
-body.home-page main, body.history-page main { position: relative; z-index: 1; }
+/* (The fixed full-page scrim retired with the fixed backdrop; the
+   wallpaper now sits inside .hero-media panels.) */
 
 /* --------------------------------------------------------------------------
    4. Header (shared chrome: home, history, reader)
    -------------------------------------------------------------------------- */
 .tp-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgb(255 255 255 / .92);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / .85);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  border-bottom: 1px solid var(--border);
   color: var(--foreground);
 }
 body.reader-page .tp-header { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.night-reader .tp-header { background: rgb(30 30 30 / .96); border-bottom-color: var(--border); }
+body.night-reader .tp-header { background: rgb(11 11 11 / .92); border-bottom-color: var(--border); }
 
 .tp-header-inner {
   min-height: 5.25rem;
@@ -390,11 +412,11 @@ body.night-reader .tp-header { background: rgb(30 30 30 / .96); border-bottom-co
 }
 .tp-nav a .icon { width: 1.15em; height: 1.15em; }
 .tp-nav a:hover { background: var(--surface); }
-.tp-nav a[aria-current="page"] { color: var(--charcoal); }
+.tp-nav a[aria-current="page"] { color: var(--ink); }
 body.night-reader .tp-nav a[aria-current="page"] { color: var(--white); }
 .tp-nav a[aria-current="page"]::after {
   content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .3rem;
-  height: 3px; border-radius: 3px; background: var(--orange);
+  height: 3px; border-radius: 3px; background: var(--teuila-red);
 }
 .nav-short { display: none; }
 
@@ -414,17 +436,17 @@ body.night-reader .tp-nav a[aria-current="page"] { color: var(--white); }
 .tp-language {
   display: inline-flex; align-items: center; gap: .5rem;
   min-height: 2.75rem; padding: .5rem .9rem;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
-  background: var(--card); color: var(--foreground);
+  border: 1px solid var(--input); border-radius: var(--radius-md);
+  background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm);
   font-family: var(--sans); font-size: .9375rem; font-weight: 600; cursor: pointer;
   transition: border-color .15s ease, background-color .15s ease;
 }
-.tp-language:hover { border-color: var(--charcoal); }
-.tp-language .icon { width: 1.2em; height: 1.2em; color: var(--blue); }
+.tp-language:hover { border-color: var(--ink); }
+.tp-language .icon { width: 1.2em; height: 1.2em; color: var(--leaf-green); }
 
 /* Reader's floating reference bar (inside the sticky header) */
 #readingContext {
-  background: var(--charcoal); color: var(--white);
+  background: var(--ink); color: var(--white);
   font-size: var(--text-small); font-weight: 600;
 }
 #readingContext .tp-wrap {
@@ -434,27 +456,27 @@ body.night-reader .tp-nav a[aria-current="page"] { color: var(--white); }
 #readingContext a:hover { text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
-   5. Buttons, tabs, fields (board components)
+   5. Buttons, tabs, fields (shadcn components)
    -------------------------------------------------------------------------- */
 .tp-button {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-  min-height: 3rem; padding: .7rem 1.35rem;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  min-height: 2.75rem; padding: .55rem 1.25rem;
+  border: 1px solid var(--input); border-radius: var(--radius-md);
   background: var(--card); color: var(--foreground);
-  font-family: var(--sans); font-size: 1rem; font-weight: 650; line-height: 1.25;
+  font-family: var(--sans); font-size: .9375rem; font-weight: 600; line-height: 1.25;
+  box-shadow: var(--shadow-sm);
   text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 .tp-button .icon { width: 1.15em; height: 1.15em; }
-.tp-button:hover { border-color: var(--charcoal); background: var(--surface); }
+.tp-button:hover { border-color: var(--ink); background: var(--surface); }
 .tp-button:active { transform: translateY(1px); }
 .tp-button:disabled { opacity: .5; pointer-events: none; }
 
-/* Primary — Advent Orange (charcoal text: white on orange is 2.7:1) */
+/* Primary — Teuila Red, white label (5.2:1 AA; sheet button anatomy) */
 .tp-button.primary {
-  background: var(--primary); border-color: var(--orange-deep);
-  color: var(--primary-foreground); font-weight: 750;
-  box-shadow: 0 2px 8px rgb(245 124 0 / .25);
+  background: var(--primary); border-color: var(--teuila-red-dark);
+  color: var(--primary-foreground); font-weight: 600;
 }
 .tp-button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-foreground); }
 
@@ -462,38 +484,39 @@ body.night-reader .tp-nav a[aria-current="page"] { color: var(--white); }
 .tp-button.secondary {
   background: var(--secondary); border-color: var(--secondary); color: var(--secondary-foreground);
 }
-.tp-button.secondary:hover { background: #333333; border-color: #333333; color: var(--white); }
+.tp-button.secondary:hover { background: #262626; border-color: #262626; color: var(--white); }
 
-/* Quiet — outline treatment for reader tool buttons */
+/* Quiet/ghost — reader tool buttons */
 .tp-button.quiet { background: var(--card); }
 .tp-button.quiet:hover { background: var(--surface); }
 .tp-button[aria-pressed="true"] {
-  background: var(--charcoal); border-color: var(--charcoal); color: var(--white);
+  background: var(--ink); border-color: var(--ink); color: var(--white);
 }
-.reader .tp-button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange-deep); color: var(--primary-foreground); }
-body.night-reader .tp-button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--charcoal); }
+.reader .tp-button[aria-pressed="true"] { background: var(--teuila-red); border-color: var(--teuila-red-dark); color: var(--primary-foreground); }
+body.night-reader .tp-button[aria-pressed="true"] { background: var(--teuila-red); border-color: var(--teuila-red); color: var(--white); }
 
-/* Pill tabs (board): cool-grey track, white active pill, orange label */
+/* Tabs — shadcn TabsList anatomy: muted track, compact radius,
+   active segment inverted (sheet EN|SM toggle: ink segment, cream idle) */
 .view-switch, .passage-switch {
   display: inline-flex; flex-wrap: wrap; gap: .25rem;
-  padding: .3rem; border-radius: var(--radius-pill);
-  background: var(--surface); border: 1px solid var(--line);
+  padding: .25rem; border-radius: var(--radius-lg);
+  background: var(--muted); border: 1px solid var(--border);
 }
 .view-switch button, .passage-switch button {
   min-height: 2.5rem; padding: .45rem 1.05rem;
-  border: 1px solid transparent; border-radius: var(--radius-pill);
+  border: 1px solid transparent; border-radius: var(--radius-md);
   background: transparent; color: var(--muted-foreground);
-  font-family: var(--sans); font-size: .9375rem; font-weight: 650; cursor: pointer;
+  font-family: var(--sans); font-size: .9375rem; font-weight: 600; cursor: pointer;
   transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
 .view-switch button:hover, .passage-switch button:hover { color: var(--foreground); }
 .view-switch button[aria-pressed="true"], .passage-switch button[aria-pressed="true"] {
-  background: var(--white); color: var(--orange-text);
-  border-color: var(--line); box-shadow: var(--shadow-sm);
+  background: var(--foreground); color: var(--background);
+  border-color: var(--foreground); box-shadow: var(--shadow-sm);
 }
-body.night-reader .view-switch button[aria-pressed="true"] { background: var(--charcoal); color: var(--orange); border-color: var(--line-strong); }
+body.night-reader .view-switch button[aria-pressed="true"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 
-/* Fields + search (board): white, 1px border, pill search */
+/* Fields + search: white Card surface, 1px input border, red ring */
 input[type="search"], input[type="text"], select, textarea {
   min-height: 3rem; padding: .65rem 1rem;
   border: 1px solid var(--line-strong); border-radius: var(--radius-md);
@@ -501,11 +524,11 @@ input[type="search"], input[type="text"], select, textarea {
   font-family: var(--sans); font-size: 1rem;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-input[type="search"] { border-radius: var(--radius-pill); padding-left: 1.25rem; }
+input[type="search"] { border-radius: var(--radius-md); }
 input::placeholder { color: var(--muted-foreground); }
 input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgb(8 79 186 / .22);
+  outline: none; border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgb(212 32 47 / .18);
 }
 select { cursor: pointer; }
 label { font-weight: 650; }
@@ -522,11 +545,11 @@ label { font-weight: 650; }
   font-size: var(--text-small); font-weight: 700; letter-spacing: .02em;
   color: var(--foreground);
 }
-.langlabel { background: rgb(8 79 186 / .09); border-color: rgb(8 79 186 / .25); color: var(--blue); }
+.langlabel { background: rgb(46 125 70 / .1); border-color: rgb(46 125 70 / .3); color: var(--leaf-green-dark); }
 
-/* Notices (board callout anatomy: surface + orange rule) */
+/* Notices/alerts: muted surface + Teuila left rule (sheet callout) */
 .reader-message, .caution, .timeline-note {
-  border: 1px solid var(--line); border-left: 4px solid var(--orange);
+  border: 1px solid var(--line); border-left: 4px solid var(--teuila-red);
   border-radius: var(--radius-md); background: var(--surface);
   padding: 1rem 1.25rem; font-size: var(--text-small); line-height: 1.65;
   color: var(--foreground);
@@ -535,28 +558,29 @@ label { font-weight: 650; }
 .caution strong, .timeline-note strong {
   display: block; margin-bottom: .3rem;
   font-size: var(--text-small); font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--red-text);
 }
-body.night-reader .caution strong { color: var(--orange); }
+body.night-reader .caution strong { color: var(--teuila-red); }
 
-/* Verse highlight (board): white card, orange rule, Davanti text */
+/* Verse highlight (sheet): cream panel, Teuila left rule, serif text */
 .verse-highlight, .daily blockquote {
-  background: rgb(255 255 255 / var(--card-alpha));
-  border: 1px solid var(--line); border-left: 5px solid var(--orange);
+  background: var(--cream);
+  border: 1px solid var(--line); border-left: 4px solid var(--teuila-red);
   border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
 }
+body.night-reader .verse-highlight { background: var(--card); color: var(--foreground); }
 
 /* --------------------------------------------------------------------------
-   6. Footer — charcoal bar, diagonal slash, READ · STUDY · GROW
+   6. Footer — ink bar, bilingual tagline Faitau · Suesue · Tupu
    -------------------------------------------------------------------------- */
 .tp-footer {
   position: relative; z-index: 1;
-  background: var(--charcoal); color: #C9CED4;
+  background: var(--ink); color: #D8D2C4;
   font-size: var(--text-small); line-height: 1.7;
 }
 .tp-footer::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 10px;
-  background: linear-gradient(100deg, var(--orange) 0 62%, var(--blue) 62% 100%);
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+  background: linear-gradient(90deg, var(--teuila-red) 0 62%, var(--leaf-green) 62% 100%);
 }
 .tp-footer .tp-wrap { padding-block: 2.5rem 1.75rem; }
 .tp-footer-row {
@@ -573,112 +597,96 @@ body.night-reader .caution strong { color: var(--orange); }
 .tp-footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
 .tp-footer a {
   display: inline-flex; align-items: center; gap: .4rem;
-  min-height: 2.75rem; color: #E8EBEE; text-decoration: none; font-weight: 600;
+  min-height: 2.75rem; color: #EFE9DA; text-decoration: none; font-weight: 600;
 }
-.tp-footer a:hover { color: var(--orange); text-decoration: underline; }
+.tp-footer a:hover { color: var(--red-text-on-dark); text-decoration: underline; }
 .tp-footer-tagline {
   padding-bottom: 1.75rem; text-align: center;
-  font-size: .8125rem; font-weight: 700; letter-spacing: .42em; text-transform: uppercase;
-  color: #9AA3AD;
+  font-size: .9375rem; font-weight: 650; letter-spacing: .06em;
+  color: #EFE9DA;
 }
-.tp-footer-tagline .dot { color: var(--orange); letter-spacing: 0; padding-inline: .4em; }
-body.night-reader .tp-footer { background: #0D0D0D; }
+.tp-footer-tagline .dot { color: var(--teuila-red); letter-spacing: 0; padding-inline: .4em; }
+body.night-reader .tp-footer { background: #000000; border-top: 1px solid var(--border); }
 
 /* --------------------------------------------------------------------------
-   7. Home — hero over the fale wallpaper, siapo pathways/daily/about
+   7. Home — centred shadcn hero, fale wallpaper media panel, feature
+      cards, verse highlight, FAQ accordion (Shadcn Space blocks:
+      hero / features / testimonial-style verse / FAQ)
    -------------------------------------------------------------------------- */
 .welcome {
   position: relative;
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
 }
-/* Frosted hero panel: guarantees contrast over any wallpaper frame
-   (day garden or candlelit night) while the scene shows at its edges. */
+/* Hero copy block (shadcn hero: badge, title, lead, actions, tagline) */
 .welcome-panel {
-  position: relative; overflow: hidden;
-  max-width: 44rem;
-  padding: clamp(1.75rem, 4.5vw, 3.25rem);
-  border-radius: var(--radius-xl);
-  /* Solid fallback where backdrop-filter is unavailable; the glass
-     treatment itself is layered in the @supports block below. */
-  background: rgb(255 255 255 / .94);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  backdrop-filter: blur(16px) saturate(1.15);
-  border: 1px solid rgb(255 255 255 / .65);
-  box-shadow: var(--shadow-lg);
-  color: var(--charcoal);
-}
-/* See-through glass: where backdrop-filter is available the hero panel
-   becomes frosted glass — the fale scene shows through the blur while a
-   brightened, saturated backdrop keeps charcoal type at AA over both the
-   day garden and the night scene. A soft white halo behind the copy
-   guards the few mid-tone frames. */
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .welcome-panel {
-    background: linear-gradient(145deg, rgb(255 255 255 / .56), rgb(255 255 255 / .36) 55%, rgb(255 255 255 / .48));
-    -webkit-backdrop-filter: blur(22px) saturate(1.7) brightness(1.18);
-    backdrop-filter: blur(22px) saturate(1.7) brightness(1.18);
-    border-color: rgb(255 255 255 / .7);
-    box-shadow: 0 18px 48px -12px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .75), inset 0 -1px 0 rgb(255 255 255 / .25);
-  }
-  .welcome-panel h1, .welcome-panel .welcome-lead, .welcome-panel .greeting {
-    text-shadow: 0 1px 18px rgb(255 255 255 / .55), 0 0 2px rgb(255 255 255 / .4);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .welcome-panel, .pathway, .daily blockquote, .help details,
-  .history-page main :is(.history-card, .artifact, .event, .timeline-lane, .timeline-image-card, .map-card, .source-list a, .history-gallery figure, .translation article, .history-gallery-disclosure, .map-disclosure),
-  #contents, .map-atlas {
-    background: rgb(255 255 255 / .96);
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-  }
-}
-
-/* Board diagonal slash in the panel corner */
-.welcome-panel::after {
-  content: ""; position: absolute; top: 0; right: 0;
-  width: 11rem; height: 3.5rem; pointer-events: none;
-  background: linear-gradient(115deg, var(--orange) 0 58%, var(--blue) 58% 100%);
-  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
 }
 .welcome-logo {
-  display: block; width: 4.5rem; height: 4.5rem; margin-bottom: 1.25rem;
-  padding: .4rem; border-radius: var(--radius-lg);
-  background: rgb(255 255 255 / .55);
-  border: 1px solid rgb(255 255 255 / .7);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8);
+  display: block; width: 5.5rem; height: 5.5rem;
+  margin: 0 auto 1.5rem; padding: .55rem;
+  object-fit: contain;
+  background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
 }
 .greeting {
-  margin: 0 0 .9rem;
-  font-size: var(--text-small); font-weight: 750; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--orange-text);
+  display: inline-flex; align-items: center;
+  margin: 0 0 1.25rem; padding: .35rem .9rem;
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--card); box-shadow: var(--shadow-sm);
+  font-size: var(--text-small); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--red-text);
 }
-.welcome h1 { font-size: var(--text-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
-.welcome h1 em { font-style: normal; color: var(--orange-deep); }
+.welcome h1 { font-size: var(--text-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+.welcome h1 em { font-style: normal; color: var(--teuila-red); }
 .welcome-lead {
-  margin: 1.25rem 0 0; max-width: 34rem;
-  font-size: 1.1875rem; line-height: 1.55; color: #333333; text-wrap: balance;
+  margin: 1.25rem auto 0; max-width: 36rem;
+  font-size: 1.125rem; line-height: 1.6; color: var(--muted-foreground); text-wrap: balance;
 }
-.welcome-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
-.welcome-actions .tp-button { min-height: 3.5rem; padding-inline: 1.6rem; font-size: 1.0625rem; }
-.welcome-actions .tp-button:not(.primary) {
-  background: rgb(255 255 255 / .55);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  backdrop-filter: blur(10px) saturate(1.4);
+.welcome-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+.welcome-actions .tp-button { min-height: 3rem; padding-inline: 1.75rem; font-size: 1rem; }
+.hero-tagline {
+  margin: 1.5rem 0 0;
+  font-size: var(--text-small); font-weight: 650; letter-spacing: .04em;
+  color: var(--muted-foreground);
 }
+.hero-tagline .tag-sep { color: var(--teuila-red); padding-inline: .35em; }
 
-/* Motion toggle: glass chip over the wallpaper, bottom-right of the hero */
+/* Fale wallpaper media panel (looping, contained; caption + pause chips) */
+.hero-media {
+  position: relative;
+  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+  aspect-ratio: 16 / 8;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.media-caption {
+  position: absolute; left: 1rem; bottom: 1rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .45rem .85rem; border-radius: var(--radius-pill);
+  background: rgb(11 11 11 / .55); color: var(--white);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: var(--text-small); font-weight: 650;
+}
+.media-caption .icon { color: var(--red-text-on-dark); }
+
+/* Motion toggle chip over the wallpaper panel */
 .backdrop-toggle {
-  position: absolute; right: max(var(--margin-page), 3vw); bottom: 1rem; z-index: 2;
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 2;
   display: inline-flex; align-items: center; gap: .5rem;
   min-height: 2.75rem; padding: .55rem 1rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgb(255 255 255 / .45);
-  background: rgb(30 30 30 / .55); color: var(--white);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: rgb(11 11 11 / .55); color: var(--white);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   font-size: var(--text-small); font-weight: 650; cursor: pointer;
   transition: background-color .15s ease;
 }
-.backdrop-toggle:hover { background: rgb(30 30 30 / .78); }
+.backdrop-toggle:hover { background: rgb(11 11 11 / .78); }
 .backdrop-toggle .toggle-bars {
   width: .8em; height: 1em; flex: none;
   border-left: .22em solid currentColor; border-right: .22em solid currentColor;
@@ -690,89 +698,81 @@ body.night-reader .tp-footer { background: #0D0D0D; }
   margin-left: .15em;
 }
 
-/* Pathways — board cards & lists: icon tile, title, verse excerpt, chevron */
+/* Pathways — shadcn feature cards: icon tile, title, excerpt, action */
 .pathways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
 .section-intro { max-width: 42rem; margin-bottom: 2rem; }
 .section-intro h2 { font-size: var(--text-h2); }
-.section-intro p { margin-top: .75rem; color: var(--grey-text); font-size: 1.0625rem; }
+.section-intro p { margin-top: .75rem; color: var(--muted-foreground); font-size: 1.0625rem; }
 .pathway {
   display: flex; flex-direction: column; gap: 1.1rem;
   min-height: 13.5rem; padding: 1.5rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgb(255 255 255 / .78), rgb(255 255 255 / .52));
-  -webkit-backdrop-filter: blur(16px) saturate(1.45);
-  backdrop-filter: blur(16px) saturate(1.45);
-  border: 1px solid rgb(255 255 255 / .75); box-shadow: var(--shadow-sm);
-  color: var(--charcoal); text-decoration: none;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  color: var(--ink); text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .pathway:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); text-decoration: none; }
 .pathway-tile {
   display: inline-grid; place-items: center;
-  width: 3rem; height: 3rem; border-radius: var(--radius-md);
-  background: var(--orange); color: var(--white);
+  width: 3rem; height: 3rem; border-radius: var(--radius-lg);
+  background: var(--teuila-red); color: var(--white);
 }
-.pathway:nth-child(2) .pathway-tile { background: var(--blue); }
-.pathway:nth-child(3) .pathway-tile { background: var(--charcoal); }
+.pathway:nth-child(2) .pathway-tile { background: var(--leaf-green); }
+.pathway:nth-child(3) .pathway-tile { background: var(--ink); }
 .pathway-tile .icon { width: 1.5rem; height: 1.5rem; }
 .pathway-copy { display: flex; flex-direction: column; gap: .3rem; margin-top: auto; }
-.pathway-copy [lang] { color: var(--grey-text); font-size: var(--text-small); font-weight: 600; }
+.pathway-copy [lang] { color: var(--muted-foreground); font-size: var(--text-small); font-weight: 600; }
 html[lang="en"] .pathway-copy [lang="en"],
 html[lang="sm"] .pathway-copy [lang="sm"] {
-  order: -1; color: var(--charcoal);
+  order: -1; color: var(--ink);
   font-size: 1.375rem; font-weight: 750; letter-spacing: -.01em; line-height: 1.2;
 }
 .pathway-note {
-  font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.55; color: #3D454F;
+  font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.55; color: var(--muted-foreground);
 }
 .pathway-go {
   display: inline-flex; align-items: center; gap: .35rem;
   font-size: var(--text-small); font-weight: 750; letter-spacing: .04em;
-  color: var(--orange-text);
+  color: var(--red-text);
 }
 .pathway-go .icon { transition: transform .18s ease; }
 .pathway:hover .pathway-go .icon { transform: translateX(3px); }
 
-/* Verse of the day — board verse-highlight card, centred */
+/* Verse of the day — sheet verse-highlight block on the siapo band */
 .daily { text-align: center; }
 .daily h2 {
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: var(--text-small); font-weight: 750; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--red-text);
 }
-.daily h2 .icon { width: 1.5rem; height: 1.5rem; color: var(--orange); }
+.daily h2 .icon { width: 1.5rem; height: 1.5rem; color: var(--teuila-red); }
 .daily blockquote {
   margin: 1.5rem auto 0; max-width: 46rem;
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: linear-gradient(160deg, rgb(255 255 255 / .76), rgb(255 255 255 / .5));
-  -webkit-backdrop-filter: blur(16px) saturate(1.45);
-  backdrop-filter: blur(16px) saturate(1.45);
-  border-top-color: rgb(255 255 255 / .75); border-right-color: rgb(255 255 255 / .75); border-bottom-color: rgb(255 255 255 / .75);
   font-family: var(--serif); font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.45;
 }
 .daily blockquote p { margin: 0; }
-.daily blockquote p[lang="en"] { margin-top: .9rem; font-size: .85em; color: var(--grey-text); }
+.daily blockquote p[lang="en"] { margin-top: .9rem; font-size: .85em; color: var(--muted-foreground); }
 .daily > a {
   display: inline-flex; align-items: center; gap: .45rem;
   margin-top: 1.25rem; min-height: 2.75rem;
-  font-weight: 700; color: var(--blue); text-decoration: none;
+  font-weight: 700; color: var(--leaf-green); text-decoration: none;
 }
 .daily > a:hover { text-decoration: underline; }
 
-/* About + help — settings-item rows (board) over siapo */
+/* About + help — copy + shadcn Accordion rows */
 .about-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); }
 .about-inner h2 { font-size: var(--text-h2); margin-bottom: 1rem; }
-.about-inner p { color: #2B2B2B; max-width: 52ch; }
+.about-inner p { color: var(--foreground); max-width: 52ch; }
 .about-inner > div > a {
   display: inline-flex; align-items: center; gap: .45rem;
-  min-height: 2.75rem; font-weight: 700; color: var(--blue); text-decoration: none;
+  min-height: 2.75rem; font-weight: 700; color: var(--leaf-green); text-decoration: none;
 }
 .about-inner > div > a:hover { text-decoration: underline; }
 .help details {
-  background: linear-gradient(160deg, rgb(255 255 255 / .74), rgb(255 255 255 / .52));
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / .75); border-radius: var(--radius-lg);
+  background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 .help details + details { margin-top: .75rem; }
@@ -786,18 +786,17 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
   content: "+"; flex: none;
   display: inline-grid; place-items: center;
   width: 1.75rem; height: 1.75rem; border-radius: var(--radius-pill);
-  border: 1px solid var(--line-strong); background: var(--white);
-  car(--white);
-  color: var(--orange-text); font-size: 1.05rem; font-weight: 700; line-height: 1;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--red-text); font-size: 1.05rem; font-weight: 700; line-height: 1;
 }
-.help details[open] summary::before { content: "−"; background: var(--orange); border-color: var(--orange-deep); color: var(--charcoal); }
-.help summary:hover { color: var(--blue); }
-.help details p { padding: 0 1.15rem 1.1rem 3.65rem; color: var(--grey-text); font-size: .9975rem; }
+.help details[open] summary::before { content: "−"; background: var(--teuila-red); border-color: var(--teuila-red-dark); color: var(--white); }
+.help summary:hover { color: var(--leaf-green); }
+.help details p { padding: 0 1.15rem 1.1rem 3.65rem; color: var(--muted-foreground); font-size: .9975rem; }
 
 /* --------------------------------------------------------------------------
    8. History guide — cover over the wallpaper; siapo-backed sections
    -------------------------------------------------------------------------- */
-.history-page main { font-size: 1.0625rem; line-height: 1.7; color: var(--charcoal); }
+.history-page main { font-size: 1.0625rem; line-height: 1.7; color: var(--ink); }
 .history-page main p { margin: 0 0 .9em; }
 .history-page h2 { font-size: var(--text-h2); }
 .history-page h3 { font-size: var(--text-h3); }
@@ -805,32 +804,29 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 .guide-cover {
   position: relative;
   padding-block: clamp(3rem, 6vw, 5.5rem);
-  /* Charcoal scrim baked into the cover so the title stays at AA over any
-     wallpaper frame; the scene still shows through at the right edge. */
-  background: linear-gradient(90deg, rgb(17 19 22 / .88) 0%, rgb(17 19 22 / .68) 52%, rgb(17 19 22 / .38) 100%);
-  color: var(--white);
+  background: var(--background);
+  color: var(--foreground);
 }
+.cover-media { margin-top: clamp(2rem, 5vw, 3.5rem); aspect-ratio: 21 / 9; }
 .guide-intro { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .guide-kicker {
   display: flex; align-items: center; gap: .6rem; margin: 0 0 1.1rem;
   font-size: var(--text-small); font-weight: 750; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--orange);
+  color: var(--red-text);
 }
-.guide-kicker img { width: 1.75rem; height: 1.75rem; }
-.guide-title h1 { font-size: var(--text-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; color: var(--white); }
-.guide-title h1 em { font-style: normal; color: var(--orange); }
-.guide-title p { margin-top: 1.25rem; max-width: 36rem; font-size: 1.1875rem; line-height: 1.55; color: #E8EBEE; }
+.guide-kicker img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.guide-title h1 { font-size: var(--text-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; color: var(--ink); }
+.guide-title h1 em { font-style: normal; color: var(--teuila-red); }
+.guide-title p { margin-top: 1.25rem; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: var(--muted-foreground); }
 .guide-title .tp-button { margin-top: 1.25rem; }
 
 #contents {
   padding: 1.75rem;
   border-radius: var(--radius-xl);
-  background: linear-gradient(160deg, rgb(255 255 255 / .9), rgb(255 255 255 / .8));
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / .65);
-  box-shadow: var(--shadow-lg);
-  color: var(--charcoal);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--foreground);
 }
 #contents h2 { font-size: 1.375rem; margin-bottom: .5rem; }
 #contents a {
@@ -839,13 +835,13 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
   border-top: 1px solid var(--line);
   color: var(--foreground); font-weight: 650; text-decoration: none;
 }
-#contents a span:first-child { flex: none; min-width: 2rem; font-weight: 800; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+#contents a span:first-child { flex: none; min-width: 2rem; font-weight: 800; color: var(--red-text); font-variant-numeric: tabular-nums; }
 #contents a::after {
   content: ""; flex: none; margin-left: auto;
   width: .55em; height: .55em;
-  border: solid var(--blue); border-width: 2px 2px 0 0; transform: rotate(45deg);
+  border: solid var(--leaf-green); border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
-#contents a:hover { color: var(--blue); text-decoration: underline; }
+#contents a:hover { color: var(--leaf-green); text-decoration: underline; }
 
 /* Section rhythm + siapo variants per section (cloth under a white scrim).
    Sections are full-bleed; .intro/.section/.map-band align their content
@@ -869,13 +865,13 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 .history-page .visual { background-image: linear-gradient(rgb(255 255 255 / var(--panel-alpha)), rgb(255 255 255 / var(--panel-alpha))), var(--siapo-right); }
 .history-page .sources { background-image: linear-gradient(rgb(255 255 255 / .96), rgb(255 255 255 / .96)), var(--siapo-centre); }
 .history-page .compare {
-  background-color: var(--charcoal); color: var(--white);
-  background-image: linear-gradient(rgb(30 30 30 / .93), rgb(30 30 30 / .93)), var(--siapo-centre);
+  background-color: var(--ink); color: var(--white);
+  background-image: linear-gradient(rgb(11 11 11 / .94), rgb(11 11 11 / .94)), var(--siapo-centre);
   background-size: cover; background-position: center;
 }
 .history-page .compare h2 { color: var(--white); }
-.history-page .compare .kicker { color: var(--orange); }
-.history-page .compare .section-head p { color: #C9CED4; }
+.history-page .compare .kicker { color: var(--red-text-on-dark); }
+.history-page .compare .section-head p { color: #D8D2C4; }
 
 .section-rule, .visual-inner, .compare-inner, .sources-inner {
   width: min(var(--container), calc(100% - (var(--margin-page) * 2)));
@@ -893,17 +889,17 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
   display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start;
 }
 .section-head, .map-atlas-head { margin-bottom: 2.25rem; }
-.section-head p, .map-atlas-head p { align-self: end; margin: 0; color: var(--grey-text); font-size: 1.0625rem; }
+.section-head p, .map-atlas-head p { align-self: end; margin: 0; color: var(--muted-ink); font-size: 1.0625rem; }
 .intro p { color: #2B2B2B; }
 .section-rule { height: 1px; background: var(--line); margin-block: 0; }
 .tp-band + .intro { padding-top: var(--section-y); }
 .back-contents {
   display: inline-flex; align-items: center; gap: .45rem;
   min-height: 2.75rem; margin-top: 1.75rem;
-  color: var(--blue); font-weight: 700; text-decoration: none;
+  color: var(--leaf-green); font-weight: 700; text-decoration: none;
 }
 .back-contents:hover { text-decoration: underline; }
-.compare .back-contents { color: var(--orange); }
+.compare .back-contents { color: var(--red-text-on-dark); }
 
 /* Grids + cards */
 .history-grid, .history-gallery, .map-grid, .timeline-lanes, .visual-grid, .passage-grid, .translation, .source-list {
@@ -947,13 +943,13 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
   display: inline-grid; place-items: center;
   width: 2rem; height: 2rem; border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong); background: var(--white);
-  color: var(--orange-text); font-size: 1.25rem; font-weight: 700; line-height: 1;
+  color: var(--red-text); font-size: 1.25rem; font-weight: 700; line-height: 1;
 }
 .history-fold[open] > summary::after, .history-fold-card[open] > summary::after,
 .history-gallery-disclosure[open] > summary::after, .map-disclosure[open] > summary::after {
-  content: "−"; background: var(--orange); border-color: var(--orange-deep); color: var(--charcoal);
+  content: "−"; background: var(--teuila-red); border-color: var(--teuila-red-dark); color: var(--white);
 }
-.fold-hint { font-size: var(--text-small); font-weight: 700; color: var(--orange-text); white-space: nowrap; }
+.fold-hint { font-size: var(--text-small); font-weight: 700; color: var(--red-text); white-space: nowrap; }
 .history-fold[open] .fold-hint, .history-fold-card[open] .fold-hint { display: none; }
 .history-fold-content { padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--line); }
 .history-fold-content .history-photo {
@@ -969,13 +965,14 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 /* Vertical timeline */
 .timeline { border-left: 2px solid var(--line-strong); margin: 1.75rem 0 0 .5rem; padding-left: 1.5rem; display: grid; gap: .85rem; }
 .event { position: relative; }
+.timeline .event:nth-child(even)::before { background: var(--leaf-green); }
 .event::before {
   content: ""; position: absolute; left: calc(-1.5rem - 7px); top: 1.5rem;
   width: 12px; height: 12px; border-radius: 50%;
-  background: var(--orange); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--line-strong);
+  background: var(--teuila-red); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--line-strong);
 }
 .timeline .event.history-fold > summary { flex-wrap: wrap; }
-.timeline .event.history-fold > summary time { font-weight: 700; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.timeline .event.history-fold > summary time { font-weight: 700; color: var(--red-text); font-variant-numeric: tabular-nums; }
 .timeline .event.history-fold > summary h3 { margin: 0; flex: 1 1 12rem; }
 .timeline .event.history-fold > p { margin: 0; padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--line); }
 
@@ -985,13 +982,13 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 .timeline-mark {
   flex: none; display: inline-grid; place-items: center;
   min-width: 2.5rem; height: 2.5rem; padding-inline: .5rem;
-  border-radius: var(--radius-md); background: var(--charcoal); color: var(--orange);
+  border-radius: var(--radius-md); background: var(--ink); color: var(--red-text-on-dark);
   font-weight: 800; font-variant-numeric: tabular-nums;
 }
 .timeline-intro h3 { margin-bottom: .25rem; }
-.timeline-intro p { margin: 0; color: var(--grey-text); font-size: .9975rem; }
+.timeline-intro p { margin: 0; color: var(--muted-ink); font-size: .9975rem; }
 .timeline-lane .history-fold-card > summary { display: grid; grid-template-columns: 1fr auto; gap: .4rem .65rem; padding: 1rem 0; border-top: 1px solid var(--line); align-items: start; }
-.timeline-lane .history-fold-card > summary time { grid-column: 1; justify-self: start; font-weight: 700; color: var(--orange-text); }
+.timeline-lane .history-fold-card > summary time { grid-column: 1; justify-self: start; font-weight: 700; color: var(--red-text); }
 .timeline-lane .history-fold-card > summary::after { grid-column: 2; grid-row: 1; margin-left: 0; }
 .timeline-lane .history-fold-card > summary h4 { grid-column: 1 / -1; margin: 0; font-size: 1.0625rem; }
 .timeline-lane .history-fold-card > summary .fold-hint { grid-column: 1 / -1; }
@@ -1001,7 +998,7 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
   border-radius: var(--radius-md); border: 1px solid var(--line); margin-bottom: .75rem;
 }
 .timeline-lane .history-fold-content p { margin: 0 0 .6rem; font-size: .9975rem; color: #2B2B2B; }
-.timeline-lane .history-fold-content a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+.timeline-lane .history-fold-content a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--leaf-green); text-decoration: none; }
 .timeline-lane .history-fold-content a:hover { text-decoration: underline; }
 .timeline-image-grid, .samoa-map-strip { display: grid; gap: .85rem; }
 .samoa-map-strip { margin-bottom: .85rem; }
@@ -1025,58 +1022,49 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 .history-gallery figure { overflow: hidden; }
 .history-gallery figcaption, .map-info { padding: 1rem 1.1rem; font-size: .9975rem; line-height: 1.55; }
 .history-gallery strong, .map-info strong { display: block; font-size: 1.0625rem; }
-.history-gallery a { color: var(--blue); font-weight: 650; }
+.history-gallery a { color: var(--leaf-green); font-weight: 650; }
 .map-atlas {
   padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-xl);
-  background: linear-gradient(160deg, rgb(255 255 255 / .72), rgb(255 255 255 / .52));
-  -webkit-backdrop-filter: blur(16px) saturate(1.45);
-  backdrop-filter: blur(16px) saturate(1.45);
-  border: 1px solid rgb(255 255 255 / .75);
+  background: var(--card);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
 }
-/* See-through glass on the guide's light-section cards (siapo shows
-   through the blur). Passage cards in the dark compare band are
-   deliberately excluded and stay solid white for contrast. */
-.history-page main :is(.history-card, .artifact, .event, .timeline-lane, .timeline-image-card, .map-card, .source-list a, .history-gallery figure, .translation article, .history-gallery-disclosure, .map-disclosure) {
-  background: linear-gradient(160deg, rgb(255 255 255 / .76), rgb(255 255 255 / .54));
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border-color: rgb(255 255 255 / .8);
-}
+/* Light-section cards are solid white Cards (shadcn) over the faint
+   siapo sections; passage cards in the dark compare band stay solid too. */
 .map-band { padding-block: var(--section-y); }
 .map-card { overflow: hidden; text-decoration: none; color: var(--foreground); }
 .map-card:hover { transform: translateY(-2px); }
-.map-info strong { color: var(--charcoal); }
-.map-card:hover .map-info strong { color: var(--blue); text-decoration: underline; }
+.map-info strong { color: var(--ink); }
+.map-card:hover .map-info strong { color: var(--leaf-green); text-decoration: underline; }
 .map-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .map-links a {
   display: inline-flex; align-items: center; gap: .45rem;
   min-height: 2.75rem; padding: .55rem 1rem;
-  border: 1.5px solid var(--charcoal); border-radius: var(--radius-pill);
-  background: var(--white); color: var(--charcoal);
+  border: 1.5px solid var(--ink); border-radius: var(--radius-pill);
+  background: var(--white); color: var(--ink);
   font-size: var(--text-small); font-weight: 700; text-decoration: none;
   transition: background-color .15s ease, color .15s ease;
 }
-.map-links a:hover { background: var(--charcoal); color: var(--white); }
+.map-links a:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
 /* Bilingual compare (dark siapo section) */
 .passage-switch { margin-bottom: 1.5rem; background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .22); }
 .passage-switch button { color: #C9CED4; }
 .passage-switch button:hover { color: var(--white); background: rgb(255 255 255 / .1); }
-.passage-switch button[aria-pressed="true"] { background: var(--white); color: var(--orange-text); border-color: var(--white); }
-.passage { padding: 1.75rem; color: var(--charcoal); border-left: 5px solid var(--blue); }
-.passage.sm { border-left-color: var(--orange); }
+.passage-switch button[aria-pressed="true"] { background: var(--white); color: var(--ink); border-color: var(--white); }
+.passage { padding: 1.75rem; color: var(--ink); border-left: 5px solid var(--leaf-green); }
+.passage.sm { border-left-color: var(--teuila-red); }
 .passage h3 { margin: .9rem 0 .6rem; font-size: 1.375rem; }
 .passage blockquote { margin: 0; font-family: var(--serif); font-size: 1.4375rem; line-height: 1.5; }
-.passage .version { margin-top: 1rem; font-size: var(--text-small); color: var(--grey-text); }
+.passage .version { margin-top: 1rem; font-size: var(--text-small); color: var(--muted-ink); }
 .commentary {
   margin-top: var(--gutter); padding: 1.5rem 1.75rem;
-  border: 1px solid rgb(255 255 255 / .2); border-left: 4px solid var(--orange);
+  border: 1px solid rgb(255 255 255 / .2); border-left: 4px solid var(--teuila-red);
   border-radius: var(--radius-lg); background: rgb(255 255 255 / .08);
   color: #E8EBEE; line-height: 1.7;
 }
 .commentary strong {
   display: block; margin-bottom: .45rem;
-  font-size: var(--text-small); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--orange);
+  font-size: var(--text-small); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--red-text-on-dark);
 }
 .compare-cta { margin-top: 1.75rem; }
 .translation { margin-top: var(--gutter); }
@@ -1084,16 +1072,16 @@ html[lang="sm"] .pathway-copy [lang="sm"] {
 
 /* Sources */
 .source-list a { display: block; padding: 1.15rem 1.35rem; color: var(--foreground); text-decoration: none; font-weight: 700; }
-.source-list a span { display: block; margin-top: .25rem; font-weight: 400; font-size: .9975rem; color: var(--grey-text); }
-.source-list a:hover b { color: var(--blue); text-decoration: underline; }
+.source-list a span { display: block; margin-top: .25rem; font-weight: 400; font-size: .9975rem; color: var(--muted-ink); }
+.source-list a:hover b { color: var(--leaf-green); text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
    9. Bible reader — clean surface only. No wallpaper, no siapo, no motifs
-      behind Scripture (board: highly readable). Layout and hooks are the
-      reader's own; this section only reskins them in the board palette.
+      behind Scripture (sheet: highly readable). Layout and hooks are the
+      reader's own; this section only reskins them in the v2.0 palette.
    -------------------------------------------------------------------------- */
 .reader-page { background: var(--surface); text-align: left; }
-body.night-reader.reader-page { background: #101010; }
+body.night-reader.reader-page { background: var(--background); }
 .reader {
   width: min(var(--container), calc(100% - (var(--margin-page) * 2)));
   margin: 1.5rem auto 3rem;
@@ -1114,23 +1102,23 @@ body.night-reader.reader-page { background: #101010; }
 .reader-message { margin-bottom: 1.25rem; }
 .empty-list { padding: 1rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-md); color: var(--muted-foreground); }
 
-/* Tool row */
+/* Tool row (sheet Reader screen actions) */
 .reading-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
 #bookmarkCurrent { margin-left: auto; }
 .tool-short { display: none; }
 .reader button:focus-visible { border-radius: var(--radius-md); }
 
-/* Chapter band: charcoal bar (board footer black), orange controls */
+/* Chapter band: ink bar, red hover controls */
 .chapter-band {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem;
   padding: 1.1rem clamp(.75rem, 2.5vw, 1.5rem);
-  background: var(--charcoal); color: var(--white);
+  background: var(--ink); color: var(--white);
   border-radius: var(--radius-lg);
 }
 .chapter-heading { text-align: center; padding-inline: .5rem; min-width: 0; }
 #chapLabel {
   font-size: var(--text-small); font-weight: 750; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--orange); margin-bottom: .2rem;
+  color: var(--teuila-red); margin-bottom: .2rem;
 }
 .chapter-band h1 { font-size: clamp(1.625rem, 3.4vw, 2.5rem); color: var(--white); }
 #chapterChoice { display: inline-flex; align-items: center; gap: .35em; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
@@ -1144,14 +1132,14 @@ body.night-reader.reader-page { background: #101010; }
   font-family: var(--sans); font-size: .9375rem; font-weight: 700; cursor: pointer;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.chapter-move:hover { background: var(--orange); border-color: var(--orange); color: var(--charcoal); }
+.chapter-move:hover { background: var(--teuila-red); border-color: var(--teuila-red); color: var(--white); }
 .chapter-move .icon { width: 1.25em; height: 1.25em; }
 
 /* Language switch */
 .reading-options { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem 1.5rem; }
 #viewLabel { font-weight: 700; color: var(--muted-foreground); font-size: var(--text-small); letter-spacing: .08em; text-transform: uppercase; }
 
-/* Scripture columns — Davanti, 62ch measure, left-aligned (board reader) */
+/* Scripture columns — Source Serif/Davanti, 62ch measure, left-aligned */
 .reading-column { --number-width: 2.75rem; max-width: var(--reader-measure); margin-inline: auto; }
 #chapterView[data-reading="both"] .reading-column { max-width: none; }
 .edition-labels {
@@ -1159,9 +1147,9 @@ body.night-reader.reader-page { background: #101010; }
   grid-template-columns: 1fr 1fr; gap: 3rem;
   padding: 0 1.25rem .8rem calc(1.25rem + var(--number-width));
   font-size: var(--text-small); font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--red-text);
 }
-body.night-reader .edition-labels { color: var(--orange); }
+body.night-reader .edition-labels { color: var(--teuila-red); }
 #chapterView[data-reading="both"] .edition-labels { display: grid; }
 .reader [data-reading="sm"] .en,
 .reader [data-reading="en"] .sm,
@@ -1179,19 +1167,19 @@ body.night-reader .edition-labels { color: var(--orange); }
 .reader #chapterView[data-reading="both"] .verse { grid-template-columns: var(--number-width) minmax(0, 1fr) 3rem minmax(0, 1fr); }
 .reader #chapterView[data-reading="both"] .verse .en { grid-column: 4; }
 .reader #chapterView[data-reading="both"] .verse .sm {
-  border-left: 2px solid var(--orange); padding-left: 1rem; margin-left: -.25rem;
+  border-left: 2px solid var(--teuila-red); padding-left: 1rem; margin-left: -.25rem;
 }
 .verse .number {
   font-family: var(--sans); font-size: .8125rem; font-weight: 750;
-  color: var(--orange-text); font-variant-numeric: tabular-nums;
+  color: var(--red-text); font-variant-numeric: tabular-nums;
 }
-body.night-reader .verse .number { color: var(--orange); }
+body.night-reader .verse .number { color: var(--teuila-red); }
 .verse .merged { color: var(--muted-foreground); font-style: italic; }
 .verse:hover { background: var(--surface); }
-.verse:target, .verse.marked { background: var(--highlight); box-shadow: inset 4px 0 0 var(--orange); }
-.verse.user-highlight { background: rgb(245 124 0 / .22); box-shadow: inset 4px 0 0 var(--orange); }
+.verse:target, .verse.marked { background: var(--highlight); box-shadow: inset 4px 0 0 var(--teuila-red); }
+.verse.user-highlight { background: rgb(212 32 47 / .13); box-shadow: inset 4px 0 0 var(--teuila-red); }
 body.night-reader .verse:hover { background: #262626; }
-.reader .verse:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
+.reader .verse:focus { outline: 2px solid var(--leaf-green); outline-offset: -2px; }
 .verse-tools, .note-editor, .verse .note-preview { grid-column: 2 / -1; }
 .reader #chapterView[data-reading="both"] .verse-tools,
 .reader #chapterView[data-reading="both"] .note-editor,
@@ -1208,12 +1196,12 @@ body.night-reader .verse:hover { background: #262626; }
   transition: background-color .15s ease, color .15s ease;
 }
 .verse-tools button:hover, .note-editor button:hover { background: var(--surface); color: var(--foreground); }
-.verse-tools button[aria-pressed="true"] { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
-body.night-reader .verse-tools button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--charcoal); }
+.verse-tools button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+body.night-reader .verse-tools button[aria-pressed="true"] { background: var(--teuila-red); border-color: var(--teuila-red); color: var(--white); }
 .verse-tools button[aria-pressed="true"] .icon { fill: currentColor; }
 .note-editor, .note-preview {
   margin: .7rem 0; padding: .9rem 1.1rem;
-  border: 1px solid var(--line); border-left: 3px solid var(--orange);
+  border: 1px solid var(--line); border-left: 3px solid var(--teuila-red);
   border-radius: var(--radius-md); background: var(--surface);
   font-family: var(--sans); font-size: 1rem; line-height: 1.6;
 }
@@ -1221,7 +1209,7 @@ body.night-reader .verse-tools button[aria-pressed="true"] { background: var(--o
 .note-editor { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
 .note-editor label { flex-basis: 100%; font-weight: 700; }
 .note-editor textarea { width: 100%; min-height: 6em; margin-block: .4rem; resize: vertical; border-radius: var(--radius-md); }
-.note-editor button[type="submit"] { background: var(--orange); border-color: var(--orange-deep); color: var(--charcoal); font-weight: 750; }
+.note-editor button[type="submit"] { background: var(--primary); border-color: var(--teuila-red-dark); color: var(--primary-foreground); font-weight: 650; }
 .note-editor button[type="submit"]:hover { background: var(--primary-hover); }
 
 /* Chapter pager + edition note */
@@ -1230,7 +1218,7 @@ body.night-reader .verse-tools button[aria-pressed="true"] { background: var(--o
 .chapter-pager button:last-of-type { text-align: right; }
 .chapter-pager strong { display: block; }
 .edition-note { margin-top: 1.5rem; font-size: .9975rem; color: var(--muted-foreground); }
-.edition-note summary { min-height: 2.75rem; padding-block: .5rem; font-weight: 700; color: var(--blue); cursor: pointer; }
+.edition-note summary { min-height: 2.75rem; padding-block: .5rem; font-weight: 700; color: var(--leaf-green); cursor: pointer; }
 
 /* Library: testament cards, book list, chapter chips */
 #returnRow, #chooseChapter, #findVerse, #savedPanel, #library { max-width: 62rem; margin-inline: auto; }
@@ -1240,7 +1228,7 @@ body.night-reader .verse-tools button[aria-pressed="true"] { background: var(--o
 }
 .return-row a, #changeBook {
   display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem;
-  font-weight: 700; color: var(--blue); text-decoration: none;
+  font-weight: 700; color: var(--leaf-green); text-decoration: none;
 }
 .return-row a:hover, #changeBook:hover { text-decoration: underline; }
 .book-groups, .book-list, #chapterChips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
@@ -1262,16 +1250,16 @@ html[lang="en"] .book-groups span[lang="en"], html[lang="sm"] .book-groups span[
 html[lang="en"] .book-choice span[lang="en"], html[lang="sm"] .book-choice span[lang="sm"] {
   order: -1; font-size: 1.125rem; font-weight: 750; color: var(--foreground);
 }
-.book-groups a[aria-current="true"] { background: var(--charcoal); border-color: var(--charcoal); color: var(--white); }
-.book-groups a[aria-current="true"] span[lang] { color: #C9CED4; }
+.book-groups a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.book-groups a[aria-current="true"] span[lang] { color: #D8D2C4; }
 .book-choice { justify-content: space-between; width: 100%; }
-.book-choice .icon, .reader-item > .icon { color: var(--orange-text); flex: none; }
-body.night-reader .book-choice .icon { color: var(--orange); }
+.book-choice .icon, .reader-item > .icon { color: var(--red-text); flex: none; }
+body.night-reader .book-choice .icon { color: var(--teuila-red); }
 .chapter-instructions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem 1rem; }
 .chapter-instructions h2 { font-size: 1.5rem; }
 #chapterChips { grid-template-columns: repeat(10, minmax(0, 1fr)); }
 #chapterChips .tp-button { min-height: 2.75rem; padding: .5rem .25rem; font-size: 1rem; }
-#chapterChips .tp-button[aria-current="true"] { background: var(--orange); border-color: var(--orange-deep); color: var(--charcoal); font-weight: 800; }
+#chapterChips .tp-button[aria-current="true"] { background: var(--primary); border-color: var(--teuila-red-dark); color: var(--primary-foreground); font-weight: 700; }
 
 /* Find a verse + search results + saved */
 .lookup {
@@ -1289,13 +1277,13 @@ body.night-reader .book-choice .icon { color: var(--orange); }
 .reader-item { display: grid; grid-template-columns: 1fr auto; align-items: start; width: 100%; padding: 1.05rem 1.2rem; }
 .reader-item > * { grid-column: 1; }
 .reader-item strong { display: flex; align-items: center; gap: .5rem; font-weight: 750; }
-.reader-item strong .icon { color: var(--orange-text); }
-body.night-reader .reader-item strong .icon { color: var(--orange); }
+.reader-item strong .icon { color: var(--red-text); }
+body.night-reader .reader-item strong .icon { color: var(--teuila-red); }
 .reader-item > .icon { grid-column: 2; grid-row: 1; }
 .reader-item p:not(.note-preview) { margin: .35rem 0 0; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.6; }
 .reader-item mark { background: var(--highlight); color: inherit; border-radius: 3px; padding: 0 .15em; }
 .reader-item .item-label { margin-top: .3rem; font-size: .9375rem; font-weight: 500; color: var(--muted-foreground); }
-.reader-item .note-preview strong { display: inline; margin-right: .5rem; font-size: var(--text-small); letter-spacing: .08em; text-transform: uppercase; color: var(--orange-text); }
+.reader-item .note-preview strong { display: inline; margin-right: .5rem; font-size: var(--text-small); letter-spacing: .08em; text-transform: uppercase; color: var(--red-text); }
 
 /* --------------------------------------------------------------------------
    10. Responsive — header steps, home, history, reader (incl. the reader's
@@ -1357,12 +1345,11 @@ body.night-reader .reader-item strong .icon { color: var(--orange); }
   .nav-short { display: inline; }
   .tp-language span { display: none; }
   .type-size::before { display: none; }
-  .welcome-panel { padding: 1.5rem 1.25rem 1.75rem; }
-  .welcome-panel::after { width: 7rem; height: 2.25rem; }
+  .hero-media { aspect-ratio: 4 / 3; }
+  .cover-media { aspect-ratio: 16 / 9; }
   .welcome h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); }
   .welcome-lead { font-size: 1.0625rem; }
   .welcome-actions .tp-button { flex: 1 1 auto; }
-  .backdrop-toggle { position: static; margin: 1rem var(--margin-page) 0 auto; display: flex; }
   .welcome { padding-bottom: 1.5rem; }
   .help details p { padding-left: 1.15rem; }
   .history-gallery, .map-grid { grid-template-columns: 1fr; }
@@ -1457,7 +1444,7 @@ body.night-reader .reader-item strong .icon { color: var(--orange); }
     grid-column: 2; margin-top: .6rem; padding-left: 1rem; margin-left: -.25rem;
     border-left: 2px solid var(--line-strong);
   }
-  .reader #chapterView[data-reading="both"] .verse .sm { border-left-color: var(--orange); }
+  .reader #chapterView[data-reading="both"] .verse .sm { border-left-color: var(--teuila-red); }
   .edition-labels { display: none !important; }
 }
 @container reader (max-width: 41em) {
@@ -1485,7 +1472,7 @@ body.night-reader .reader-item strong .icon { color: var(--orange); }
 @media print {
   .tp-header, .tp-footer, .reading-tools, .chapter-band .chapter-move,
   .reading-options, .verse-tools, .note-editor, .chapter-pager,
-  .edition-note, .backdrop-scrim, #fale-backdrop { display: none !important; }
+  .edition-note, .hero-media, #fale-backdrop { display: none !important; }
   body { background: #fff !important; }
   .reader { border: 0; box-shadow: none; margin: 0; width: 100%; }
   .reader .verse { break-inside: avoid; }

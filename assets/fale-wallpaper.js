@@ -311,8 +311,11 @@ void main(){
       wet += ((rain > .05 ? 1 : 0) - wet) * dt * (rain > .05 ? .15 : .012);
       const target = sunAlt();
       alt = alt === null ? target : alt + (target - alt) * Math.min(dt * 3, 1);
-      const dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(1, 2560 / (innerWidth * dpr));
-      const w = Math.round(innerWidth * dpr * k), h = Math.round(innerHeight * dpr * k);
+      /* Size from the canvas itself (it now sits in a hero media panel,
+         not fullscreen); fall back to the viewport before first layout. */
+      const vw = cv.clientWidth || innerWidth, vh = cv.clientHeight || innerHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(1, 2560 / (vw * dpr));
+      const w = Math.round(vw * dpr * k), h = Math.round(vh * dpr * k);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
       if (t > nextStrike && rain > .55) { strikeAt = t; nextStrike = t + 14 + Math.random() * 20; }
       if (alt < -6 && t > nextMet) { metAt = t; met = [120 + Math.random() * 130, 30 + Math.random() * 50]; if (Math.random() < .4) met = [760 + Math.random() * 60, 30 + Math.random() * 60]; nextMet = t + 25 + Math.random() * 35; }

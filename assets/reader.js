@@ -541,7 +541,7 @@
   function applyTheme(night) {
     document.body.classList.toggle('night-reader', night);
     $('themeBtn').setAttribute('aria-pressed', String(night));
-    document.querySelector('meta[name="theme-color"]').content = night ? '#1C1917' : '#F8F3E6';
+    document.querySelector('meta[name="theme-color"]').content = night ? '#0B0B0B' : '#F3EBDD';
   }
 
   function wire() {

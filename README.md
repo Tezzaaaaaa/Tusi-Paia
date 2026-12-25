@@ -1,7 +1,7 @@
 # Tusi Paʻia
 
 <p align="center">
-  <img src="assets/brand/tusi-paia-official-logo.png" alt="Tusi Paʻia emblem: open Bible, patterned cross and red frond" width="300" />
+  <img src="assets/brand/teuila-cross-primary.png" alt="Tusi Paʻia emblem: the teuila (red ginger) wrapping a cross" width="300" />
 </p>
 
 <p align="center">
@@ -67,49 +67,52 @@
 
 ## Design System
 
-`assets/tusi-paia.css` is the site's single design source. It implements the supplied **Independent Bible App — Visual Design System** board (Adventist identity design language, independently interpreted), archived at [`assets/design/adventist-visual-design-system.jpg`](assets/design/adventist-visual-design-system.jpg). The former sandstone/red palette, brand board, style sheet, and Tailwind token file have been removed; this stylesheet and the board are the whole system. Do not add parallel stylesheets — every HTML page loads `assets/tusi-paia.css`, and design changes belong there.
+`assets/tusi-paia.css` is the site's single design source. It implements the official **Tusi Paʻia — Visual Design System v2.0** sheet (archived at [`assets/design/tusi-paia-design-system-v2.pdf`](assets/design/tusi-paia-design-system-v2.pdf)) in **Shadcn Space style**: shadcn/ui token architecture and component anatomy (Button, Card, Badge, Tabs, Input, Accordion, Navbar, Footer blocks) with Lucide icons, ported to this static site's one stylesheet — there is no framework build step. Do not add parallel stylesheets; every page loads `assets/tusi-paia.css`, and design changes belong there.
 
 ### Colour
 
-Purposeful use of colour, per the board's usage guide: orange carries primary actions, charcoal carries text and icons, blue is the sparing accent, and the greys carry surfaces and borders.
-
 | Token | Value | Role |
 | --- | --- | --- |
-| Advent Orange | `#F57C00` | Primary actions (40–60%) |
-| Charcoal | `#1E1E1E` | Text / icons (20–40%) |
-| Pure White | `#FFFFFF` | Base |
-| Cool Grey | `#E8EEEB` | Surfaces & borders (10–20%) |
-| Mid Grey | `#687280` | Borders |
-| Advent Blue | `#084FBA` | Accent elements (10–20%) |
+| Teuila Red | `#D4202F` | Primary / action (30–40%) |
+| Leaf Green | `#2E7D46` | Accent / links (10–15%) |
+| Cream | `#F3EBDD` | Base / scripture background |
+| Ink Black | `#0B0B0B` | Text / dark-mode base (with Cream, 40–50%) |
+| Mid Grey | `#8A8A86` | Borders / muted (decorative) |
+| White | `#FFFFFF` | Surface |
 
-Two shades are deepened from the board orange only where contrast requires it: `--orange-text` (`#B85C00`, 4.6:1 on white) for small orange text, and `--orange-deep` (`#D96C00`, 3.5:1) for large display accents and button hover. White on Advent Orange is 2.7:1 and fails WCAG AA, so the primary button pairs **Charcoal text on Orange** (6.2:1) — a one-token change (`--primary-foreground`) if the board's white-on-orange pairing is preferred for large labels.
-
-The footer is the board's charcoal bar with the orange/blue diagonal slash and the spaced **READ · STUDY · GROW** line.
+Usage per the sheet: red and green are never placed side by side as text, and every pairing is contrast-checked. Where a sheet colour cannot carry text at AA it is deepened only for text: `--red-text` (`#BE1A28`) for small red text on cream, `--muted-ink` (`#62625D`, 5.2:1 on cream) for secondary text because Mid Grey alone is 3.5:1 on white, and `--red-text-on-dark` (`#FF8A93`) for small red text on ink. Dark derived pairings: white on Teuila Red 5.2:1, Leaf Green on white 5.1:1. The reader's night mode uses the sheet's Ink Black base.
 
 ### Typography
 
-| Role | Face (board) | Implementation |
+| Role | Face (sheet) | Implementation |
 | --- | --- | --- |
-| Site-wide default, headings, interface | Advent Sans | `"Advent Sans", "Inter", …` — Inter variable (100–900), latin + latin-ext |
-| Bible reader / Scripture | Davanti | `"Davanti", "Source Serif 4", …` — Source Serif 4 variable (200–900, + italics) |
+| Site-wide UI, headings, buttons, tabs, navigation | Inter | Inter variable (100–900), latin + latin-ext (`assets/fonts/inter-*.woff2`) |
+| Scripture & verse display only | Source Serif / Davanti | Source Serif 4 variable (200–900, + italics), latin + latin-ext (`assets/fonts/source-serif-4-*.woff2`) |
 
-The licensed Advent Sans and Davanti files were not supplied with the board, so both faces are registered from self-hosted SIL OFL 1.1 substitutes that cover Samoan macrons (ā ē ī ō ū) and ʻokina (U+02BB) offline. The brand names lead each stack in `assets/tusi-paia.css`, so licensed WOFF2 files dropped into `assets/fonts/` take over with no code change. Hierarchy follows the board: H1 page title, H2 section title, H3 card title, body text, small/meta text, and Scripture at 18px / 1.8 leading in a 62ch measure. Font licences are in `assets/fonts/OFL-Inter.txt` and `assets/fonts/OFL-SourceSerif4.txt`.
+Hierarchy follows the sheet: H1 32 bold · H2 24 semibold · H3 18 medium · body 14–16 · verse serif (web default 18px/1.75 in a 62ch measure, scalable with A−/A+). Both self-hosted faces are SIL OFL 1.1 (licences in `assets/fonts/OFL-*.txt`) and cover Samoan macrons and ʻokina (U+02BB) offline; buttons allow ~20% longer Samoan strings. Font files are drop-in replacements if licensed Inter/Source Serif builds are later supplied.
 
 ### Layout, components, principles
 
-- **Grid:** 7 equal columns, 24px gutters, 16px page margins (container `76rem`).
-- **Components (board anatomy):** orange primary, charcoal secondary, and outline buttons; pill tabs (cool-grey track, white active pill); pill search field; cards & lists with coloured icon tiles and chevrons; orange-ruled verse-highlight cards; settings-style rows for help and disclosures; labelled badges and notices.
-- **Principles:** clean and modern · highly readable · purposeful use of colour · consistent spacing · accessible for all. Focus is a 3px Advent Blue outline; motion honours `prefers-reduced-motion` (below).
+- **Grid:** 12 columns desktop / 6 mobile, 24px gutters, 16px margins (container `80rem`). **Spacing:** 4 · 8 · 12 · 16 · 24 · 32. **Radius:** 6 · 8 · 12 · 16. **Elevation:** none · sm · md.
+- **Components (shadcn anatomy):** red primary / ink secondary / outline buttons; muted-track Tabs with inverted active segment (the sheet's EN | SM toggle pattern, also used for the reader's language switch); white inputs with a red focus ring; solid white Cards with icon tiles (red/green/ink); cream verse-highlight panels with a Teuila left rule; accordion-style disclosures; segmented progress; labelled badges and notices. The footer is the sheet's Ink Black bar with the bilingual tagline **Faitau · Suesue · Tupu — Read · Study · Grow**.
+- **Principles:** reverent, clean and modern · highly readable Scripture · bilingual equality (EN | SM) · culturally rooted (teuila motif) · purposeful colour, consistent spacing. Focus is a 2px Teuila Red ring; motion honours `prefers-reduced-motion` (below).
 
-### Backdrops: fale wallpaper + siapo sections
+### Imagery: fale wallpaper + siapo texture
 
-- **Main-page backdrop (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper on a fixed full-page canvas behind the home and history pages. The sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night — on loop. The original control bar and wake-lock were removed for site use. `prefers-reduced-motion` renders a single still frame, the hero's **Pause motion** chip freezes the loop on demand, and WebGL failure falls back to a charcoal ground.
-- **Section backgrounds:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp`, bakes one draped frame, and publishes four crops as CSS variables (`--siapo-main/-left/-right/-centre`). Site sections layer the cloth under translucent white scrims (`--panel-alpha`), so typography always sits on a guaranteed-contrast surface while the pattern shows at the edges. The comparison band uses the dark variant.
-- **Bible reader:** loads neither backdrop. It stays on a clean white/cool-grey (or charcoal night) surface with no imagery behind Scripture.
+- **Fale wallpaper (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper looping inside hero media panels on the home and history pages — the sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night. Each panel carries a caption chip and the **Pause motion** toggle; `prefers-reduced-motion` renders a single still frame, and WebGL failure falls back to the ink panel ground. The original control bar and wake-lock were removed for site use.
+- **Siapo texture:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp` and publishes crops as CSS variables (`--siapo-main/-left/-right/-centre`). The cloth now sits at very low presence under a cream scrim on the verse-of-the-day band and the history sections (the comparison band uses the dark variant); text always sits on a guaranteed-contrast surface.
+- **Bible reader:** loads neither backdrop. Scripture stays on a clean cream/white card (or Ink Black night surface) with no imagery behind the text.
 
-### Official Logo
+### Official Logo — Teuila & Cross
 
-The site keeps the supplied Tusi Paʻia emblem — an open Bible, a tapa-patterned cross and a vivid red frond — unchanged in the header, home masthead, footer cream-line companion, favicons, app icons, and share preview (`assets/brand/tusi-paia-official-logo.png`, `assets/brand/tusi-paia-logo-linen.png`). Keep its proportions and colours intact; the committed icon PNGs are exports of this artwork. The `assets/motifs/` library remains available as a heritage asset set (the history cover uses the linen compass rosette).
+The official mark is a Samoan teuila (red ginger) wrapping a Latin cross — no open book, never gold (`assets/brand/teuila-cross-*`):
+
+- **Primary** (cream on black tile): app icon (centred, 12% padding on maskable), splash/loading.
+- **Black on white**: light surfaces (header on light pages).
+- **Monochrome white**: dark surfaces (footer, night header).
+- **Full colour** (red & green): on cream/white where contrast passes (hero emblem).
+
+Keep clear space equal to the cross arm width and never render below 24px, stretch, or recolour the mark. The committed PNG icons and share preview are exports of the Primary tile; the `assets/motifs/` library remains as a heritage asset set.
 
 ---
 
@@ -143,9 +146,9 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 ### Contrast
 
-Board pairings as implemented: Charcoal on White (16.7:1) and on Cool Grey (14.2:1) for body text; Mid Grey derivatives (`--grey-text`, 5.5:1+) for secondary text; Advent Blue on White (7.4:1) for links; Charcoal on Advent Orange (6.2:1) for primary buttons; deepened orange (`--orange-text`, 4.6:1) for small orange text on light grounds. Verify contrast when introducing new pairings; decorative backdrops never carry text directly — always under a scrimmed surface.
+Sheet pairings as implemented: Ink on Cream (16.6:1) and on White (19.7:1) for body text; `--muted-ink` (5.2:1 on cream) for secondary text; Leaf Green on White (5.1:1) for links; white on Teuila Red (5.2:1) for primary buttons; deepened `--red-text` for small red text on light grounds. Verify contrast when introducing new pairings; decorative imagery never carries text directly — always inside its own panel or under a scrimmed surface.
 
-`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The home and history pages sit over the motion wallpaper in both day and night frames.
+`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The fale wallpaper loops inside the home/history hero panels in both day and night frames.
 
 ## Run Locally
 
