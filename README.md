@@ -100,7 +100,7 @@ Hierarchy follows the sheet: H1 32 bold · H2 24 semibold · H3 18 medium · bod
 
 ### Imagery: fale wallpaper + siapo texture
 
-- **Fale wallpaper (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper on loop — the sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night. On the **homepage it fills the entire page background** (fixed canvas under a cream legibility scrim; welcome wording sits directly on it with transparent backgrounds and a soft halo, home sections are transparent, cards stay solid). On the history page it sits inside the cover media panel. The **Pause motion** toggle freezes the loop on demand; `prefers-reduced-motion` renders a single still frame, and WebGL failure falls back to the cream/ink grounds. The original control bar and wake-lock were removed for site use.
+- **Fale wallpaper (motion):** `assets/fale-wallpaper.js` renders the supplied Samoan fale wallpaper on loop — the sky follows the real sun over the Gold Coast, with gentle passing showers, drifting mist, and candlelit story silhouettes at night. On the **homepage it fills the entire page background** (fixed canvas under a barely-there cream veil; welcome wording sits directly on it with transparent backgrounds and a soft halo that carries legibility, home sections are transparent, cards stay solid). On the history page it sits inside the cover media panel. The **Pause motion** toggle freezes the loop on demand; `prefers-reduced-motion` renders a single still frame, and WebGL failure falls back to the cream/ink grounds. The original control bar and wake-lock were removed for site use.
 - **Siapo texture:** `assets/siapo.js` weaves the supplied siapo (tapa) cloth off-screen from `assets/siapo/siapo-sprite.webp` and publishes crops as CSS variables (`--siapo-main/-left/-right/-centre`). It sits at very low presence under the history sections (the comparison band uses the dark variant); text always sits on a guaranteed-contrast surface.
 - **Bible reader:** loads neither backdrop. Scripture stays on a clean cream/white card (or Ink Black night surface) with no imagery behind the text.
 
@@ -149,7 +149,7 @@ Icons inherit `currentColor` and are sized in `em`, so they follow the type and 
 
 Sheet pairings as implemented: Ink on Cream (16.6:1) and on White (19.7:1) for body text; `--muted-ink` (5.2:1 on cream) for secondary text; Leaf Green on White (5.1:1) for links; white on Teuila Red (5.2:1) for primary buttons; deepened `--red-text` for small red text on light grounds. Verify contrast when introducing new pairings; decorative imagery never carries text directly — always inside its own panel or under a scrimmed surface.
 
-`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The fale wallpaper fills the homepage background (history keeps its cover panel) in both day and night frames, always under the cream legibility scrim.
+`assets/site-header.js` handles behaviour (language, text size, service worker), not visual design. The reader uses the device's light or dark preference initially; its night-mode button saves an override for the reader only. The fale wallpaper fills the homepage background (history keeps its cover panel) in both day and night frames, under only a light cream veil with text halos for legibility.
 
 ## Run Locally
 

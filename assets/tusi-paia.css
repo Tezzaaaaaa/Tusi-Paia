@@ -466,17 +466,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Homepage: the motion wallpaper fills the entire page background */
 body.home-page #fale-backdrop { position: fixed; z-index: 0; }
 body.home-page main { position: relative; z-index: 1; }
-/* Cream scrim over the moving scene: keeps ink text at AA over every
-   frame (day garden, golden hour, candlelit night) while the motion
-   stays clearly visible across the whole homepage. */
+/* Barely-there cream veil over the moving scene — just enough to take
+   the edge off busy frames. Legibility over the wallpaper is carried
+   by the soft halo behind display text (see .welcome), so the motion,
+   colour and detail of the fale scene stay clearly visible across the
+   whole homepage instead of hiding under a heavy overlay. */
 .backdrop-scrim { display: none; }
 body.home-page .backdrop-scrim {
   display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(180deg,
-    rgb(243 235 221 / .82) 0%,
-    rgb(243 235 221 / .64) 34%,
-    rgb(243 235 221 / .72) 62%,
-    rgb(243 235 221 / .87) 100%);
+    rgb(243 235 221 / .34) 0%,
+    rgb(243 235 221 / .12) 34%,
+    rgb(243 235 221 / .14) 62%,
+    rgb(243 235 221 / .26) 100%);
 }
 body.backdrop-ready #fale-backdrop { animation: backdrop-in 1.2s ease-out both; }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
@@ -750,6 +752,11 @@ body.night-reader .tp-footer { background: #000000; border-top: 1px solid var(--
 }
 .welcome h1, .welcome-lead, .welcome .greeting, .hero-tagline {
   text-shadow: 0 1px 14px rgb(243 235 221 / .95), 0 0 3px rgb(243 235 221 / .85);
+}
+/* Section copy that sits directly on the wallpaper gets the same halo */
+.section-intro h2, .section-intro p,
+.about-inner h2, .about-inner p, .daily h2 {
+  text-shadow: 0 1px 12px rgb(243 235 221 / .9), 0 0 3px rgb(243 235 221 / .75);
 }
 .welcome h1 { font-size: var(--text-display); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
 .welcome h1 em { font-style: normal; color: var(--teuila-red); }
