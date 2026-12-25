@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F3EBDD">
 <title>Tusi Paʻia — Bible Reader</title>
 <meta name="description" content="A free bilingual (Gagana Samoa / English) Bible reader: the complete King James Version and the complete 1887 Samoan Bible side by side, with search in both languages, chapter navigation, three reading modes, study tools and offline support.">
 <meta property="og:title" content="Tusi Paʻia — English &amp; Samoan Bible Reader">
@@ -18,6 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="Tusi Paʻia">
 <script src="assets/site-header.js" defer></script>
 <script src="assets/reader.js" defer></script>
+  <link rel="preload" as="font" href="assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/source-serif-4-latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tusi-paia.css">
 </head>
 <body class="reader-page" id="top">
@@ -25,7 +27,7 @@
 <header class="tp-header">
   <div class="tp-header-inner tp-wrap">
     <a class="tp-brand" href="index.html">
-      <img src="assets/brand/tusi-paia-official-logo.png" data-night-src="assets/brand/tusi-paia-logo-linen.png" alt="" width="64" height="64">
+      <img src="assets/brand/teuila-cross-black.png" data-night-src="assets/brand/teuila-cross-mono.png" alt="" width="64" height="64">
       <span lang="sm">Tusi Paʻia <small lang="en">The Samoan Bible</small></span>
       <span class="sr-only" data-sm="Itulau autū">Home</span>
     </a>
@@ -77,7 +79,7 @@
 
 <main id="main" class="tp-wrap reader" tabindex="-1">
   <div class="reader-state" id="loading" role="status">
-    <img src="assets/brand/tusi-paia-official-logo.png" data-night-src="assets/brand/tusi-paia-logo-linen.png" alt="" width="96" height="96">
+    <img src="assets/brand/teuila-cross-primary.png" data-night-src="assets/brand/teuila-cross-primary.png" alt="" width="96" height="96">
     <h1 data-sm="O loo tatala le Tusi Paʻia…">Opening the Bible…</h1>
     <p data-sm="Faatali seʻi maua gagana uma e lua.">Please wait while both translations load.</p>
   </div>
@@ -239,7 +241,7 @@
 <footer class="tp-footer">
   <div class="tp-wrap">
     <div class="tp-footer-row">
-      <a class="tp-brand" href="index.html" lang="sm"><img src="assets/brand/tusi-paia-logo-linen.png" alt="" width="52" height="52">Tusi Paʻia</a>
+      <a class="tp-brand" href="index.html" lang="sm"><img src="assets/brand/teuila-cross-mono.png" alt="" width="52" height="52">Tusi Paʻia</a>
       <nav aria-label="Footer" data-sm-label="Soʻotaga">
         <a href="bible.html" data-sm="Faitau le Tusi Paʻia">Bible Reader</a>
         <a href="history.html" data-sm="Talaʻaga">Our History</a>
@@ -253,7 +255,7 @@
         <a href="https://github.com/Tezzaaaaaa/Tusi-Paia" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="tp-footer-tagline">Read<span class="dot">•</span>Study<span class="dot">•</span>Grow</p>
+    <p class="tp-footer-tagline"><span lang="sm">Faitau · Suesue · Tupu</span><span class="dot">•</span><span lang="en">Read · Study · Grow</span></p>
   </div>
 </footer>
 </body>
